@@ -47,3 +47,18 @@ then configure and build.
 export PKG_CONFIG_PATH=/gpfs/u/software/bgq/netcdf/4.3.2/lib64/pkgconfig/:/gpfs/u/software/bgq/zlib/1.2.8/lib/pkgconfig/:$PKG_CONFIG_PATH
     ../configure CC=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlc CXX=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlC --prefix=/gpfs/u/software/bgq/netcdf/4.3.2 CXXFLAGS="`pkg-config netcdf --cflags`" CFLAGS="`pkg-config netcdf --cflags`" LDFLAGS="-L/gpfs/u/software/bgq/hdf5/1.8.13/lib/ `pkg-config zlib netcdf --libs-only-L`" LIBS="`pkg-config zlib netcdf --libs-only-l`" --disable-shared
     make install
+
+# Configure the SCOREC stack for netcdf on AMOS
+
+Modules for netcdf and friends are coming soon.  For now use the following:
+
+    module load xl cmake parmetis/xl/4.0.2 zoltan/xl/3.7
+    export CMAKE_PREFIX_PATH=/gpfs/u/software/bgq/netcdf/4.3.2:/gpfs/u/software/bgq/hdf5/1.8.13:/gpfs/u/software/bgq/zlib/1.2.8:$CMAKE_PREFIX_PATH
+    cmake .. \
+     -DCMAKE_C_COMPILER=mpicc \
+     -DCMAKE_CXX_COMPILER=mpicxx \
+     -DCMAKE_C_FLAGS="$CFLAGS" \
+     -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+     -DENABLE_THREADS=ON \
+     -DENABLE_ZOLTAN=ON \
+  -DENABLE_MPAS=ON
