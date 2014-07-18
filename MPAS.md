@@ -37,7 +37,7 @@ Apply the following patch to `liblib/CMakeLists.txt`
 then configure and build.
 
     export CMAKE_PREFIX_PATH=/gpfs/u/software/bgq/hdf5/1.8.13:/gpfs/u/software/bgq/zlib/1.2.8:$CMAKE_PREFIX_PATH
-    cmake -DCMAKE_C_COMPILER=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlC -DCMAKE_C_COMPILER=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlc -DCMAKE_INSTALL_PREFIX=/gpfs/u/software/bgq/netcdf/4.3.2 -DENABLE_DAP=OFF -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=RELEASE -DENABLE_EXAMPLES=OFF -DENABLE_TESTS=OFF -DCMAKE_SKIP_INSTALL_RPATH=ON ../
+    cmake -DCMAKE_C_COMPILER=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlC -DCMAKE_C_COMPILER=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlc -DCMAKE_INSTALL_PREFIX=/gpfs/u/software/bgq/netcdf/4.3.2 -DENABLE_DAP=OFF -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=RELEASE -DENABLE_EXAMPLES=OFF -DENABLE_TESTS=OFF -DCMAKE_SKIP_INSTALL_RPATH=ON -DENABLE_EXAMPLE_TESTS=OFF -DBUILD_UTILITIES=OFF ../
     make install -j8
 
 
