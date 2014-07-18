@@ -44,8 +44,13 @@ then configure and build.
 ## netcdf-cxx4
     module load xl
     cd /gpfs/u/home/CCNI/CCNIsmth/barn/netcdf/netcdf-cxx4/build
-export PKG_CONFIG_PATH=/gpfs/u/software/bgq/netcdf/4.3.2/lib64/pkgconfig/:/gpfs/u/software/bgq/zlib/1.2.8/lib/pkgconfig/:$PKG_CONFIG_PATH
-    ../configure CC=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlc CXX=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlC --prefix=/gpfs/u/software/bgq/netcdf/4.3.2 CXXFLAGS="`pkg-config netcdf --cflags`" CFLAGS="`pkg-config netcdf --cflags`" LDFLAGS="-L/gpfs/u/software/bgq/hdf5/1.8.13/lib/ `pkg-config zlib netcdf --libs-only-L`" LIBS="`pkg-config zlib netcdf --libs-only-l`" --disable-shared
+    export PKG_CONFIG_PATH=/gpfs/u/software/bgq/netcdf/4.3.2/lib64/pkgconfig/:/gpfs/u/software/bgq/zlib/1.2.8/lib/pkgconfig/:$PKG_CONFIG_PATH
+    ../configure CC=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlc \
+    CXX=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlC \
+    --prefix=/gpfs/u/software/bgq/netcdf/4.3.2 \
+    CXXFLAGS="`pkg-config netcdf --cflags`" CFLAGS="`pkg-config netcdf --cflags`" \
+    LDFLAGS="-L/gpfs/u/software/bgq/hdf5/1.8.13/lib/ `pkg-config zlib netcdf --libs-only-L`" \
+    LIBS="`pkg-config zlib netcdf --libs-only-l`" --disable-shared
     make install
 
 # Configure the SCOREC stack for netcdf on AMOS
