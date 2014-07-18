@@ -61,4 +61,4 @@ Modules for netcdf and friends are coming soon.  For now use the following:
      -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
      -DENABLE_THREADS=ON \
      -DENABLE_ZOLTAN=ON \
-  -DENABLE_MPAS=ON
+     -DENABLE_MPAS=ON
