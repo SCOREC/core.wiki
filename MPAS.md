@@ -5,13 +5,13 @@ The MPAS branch requires NetCDF.  Here we go....
 ## zlib
     module load xl
     cd /gpfs/u/home/CCNI/CCNIsmth/barn/zlib-1.2.8
-    ./configure --prefix=/gpfs/u/software/bgq/zlib/1.2.8 --static
+    ./configure --prefix=/gpfs/u/software/bgq/zlib/xl/1.2.8 --static
     make install -j8
 
 ## hdf5
     module load xl
     cd /gpfs/u/home/CCNI/CCNIsmth/barn/hdf5/hdf5-1.8.13
-    ./configure FC=/opt/ibmcmp/xlf/bg/14.1/bin/bgxlf90 --prefix=/gpfs/u/software/bgq/hdf5/1.8.13 --with-zlib=/gpfs/u/software/bgq/zlib/1.2.8/include/,/gpfs/u/software/bgq/zlib/1.2.8/lib --disable-shared
+    ./configure FC=/opt/ibmcmp/xlf/bg/14.1/bin/bgxlf90 --prefix=/gpfs/u/software/bgq/hdf5/xl/1.8.13 --with-zlib=/gpfs/u/software/bgq/zlib/xl/1.2.8/include/,/gpfs/u/software/bgq/zlib/xl/1.2.8/lib --disable-shared
     make install -j8
 
 ## netcdf
@@ -36,8 +36,8 @@ Apply the following patch to `liblib/CMakeLists.txt`
 
 then configure and build.
 
-    export CMAKE_PREFIX_PATH=/gpfs/u/software/bgq/hdf5/1.8.13:/gpfs/u/software/bgq/zlib/1.2.8:$CMAKE_PREFIX_PATH
-    cmake -DCMAKE_C_COMPILER=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlC -DCMAKE_C_COMPILER=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlc -DCMAKE_INSTALL_PREFIX=/gpfs/u/software/bgq/netcdf/4.3.2 -DENABLE_DAP=OFF -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=RELEASE -DENABLE_EXAMPLES=OFF -DENABLE_TESTS=OFF -DCMAKE_SKIP_INSTALL_RPATH=ON -DENABLE_EXAMPLE_TESTS=OFF -DBUILD_UTILITIES=OFF ../
+    export CMAKE_PREFIX_PATH=/gpfs/u/software/bgq/hdf5/xl/1.8.13:/gpfs/u/software/bgq/zlib/xl/1.2.8/:$CMAKE_PREFIX_PATH
+    cmake -DCMAKE_C_COMPILER=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlc -DCMAKE_C_FLAGS="-DWORDS_BIGENDIAN=1 " -DCMAKE_INSTALL_PREFIX=/gpfs/u/software/bgq/netcdf/xl/4.3.2 -DENABLE_DAP=OFF -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=RELEASE -DENABLE_EXAMPLES=OFF -DENABLE_TESTS=OFF -DCMAKE_SKIP_INSTALL_RPATH=ON ../
     make install -j8
 
 
@@ -45,20 +45,14 @@ then configure and build.
     module load xl
     cd /gpfs/u/home/CCNI/CCNIsmth/barn/netcdf/netcdf-cxx4/build
     export PKG_CONFIG_PATH=/gpfs/u/software/bgq/netcdf/4.3.2/lib64/pkgconfig/:/gpfs/u/software/bgq/zlib/1.2.8/lib/pkgconfig/:$PKG_CONFIG_PATH
-    ../configure CC=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlc \
-    CXX=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlC \
-    --prefix=/gpfs/u/software/bgq/netcdf/4.3.2 \
-    CXXFLAGS="`pkg-config netcdf --cflags`" CFLAGS="`pkg-config netcdf --cflags`" \
-    LDFLAGS="-L/gpfs/u/software/bgq/hdf5/1.8.13/lib/ `pkg-config zlib netcdf --libs-only-L`" \
-    LIBS="`pkg-config zlib netcdf --libs-only-l`" --disable-shared
+    ../configure CC=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlc CXX=/opt/ibmcmp/vacpp/bg/12.1/bin/bgxlC --prefix=/gpfs/u/software/bgq/netcdf/4.3.2 CPPFLAGS="`pkg-config netcdf --cflags`" CXXFLAGS="`pkg-config netcdf --cflags`" CFLAGS="`pkg-config netcdf --cflags`" LDFLAGS="-L/gpfs/u/software/bgq/hdf5/1.8.13/lib/ `pkg-config zlib netcdf --libs-only-L`" LIBS="`pkg-config zlib netcdf --libs-only-l`" --disable-shared
     make install
 
 # Configure the SCOREC stack for netcdf on AMOS
 
 Modules for netcdf and friends are coming soon.  For now use the following:
 
-    module load xl cmake parmetis/xl/4.0.2 zoltan/xl/3.7
-    export CMAKE_PREFIX_PATH=/gpfs/u/software/bgq/netcdf/4.3.2:/gpfs/u/software/bgq/hdf5/1.8.13:/gpfs/u/software/bgq/zlib/1.2.8:$CMAKE_PREFIX_PATH
+    module load xl cmake parmetis/xl/4.0.2 zoltan/xl/3.7 netcdf
     cmake .. \
      -DCMAKE_C_COMPILER=mpicc \
      -DCMAKE_CXX_COMPILER=mpicxx \
