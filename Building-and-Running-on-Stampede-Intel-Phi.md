@@ -4,6 +4,7 @@
 # Setup
   module swap mvapich2 impi 
   module load cmake
+
 Create a configure file 'configPhi.sh' with the following contents and execute permissions:
 <pre>#!/bin/bash -ex
 cmake \
