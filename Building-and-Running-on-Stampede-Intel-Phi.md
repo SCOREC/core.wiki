@@ -40,8 +40,9 @@ svn co http://redmine.scorec.rpi.edu/anonsvn/meshes
 <pre>mkdir $SCRATCH/testBalance
 cd $SCRATCH/testBalance
 </pre>
-Create an executable run script 'balance.sh':
-<pre>export MIC_MY_NSLOTS=4
+Create an executable run script 'balance.sh' with the following contents:
+<pre>#!/bin/bash -ex
+export MIC_MY_NSLOTS=4
 export MIC_PPN=60
 ibrun.symm  -m "$WORK/core/build/test/balance  $SCRATCH/meshes/torus/torus.dmg $SCRATCH/meshes/torus/4imb/torus.smb torusBal4p/"
 </pre>
