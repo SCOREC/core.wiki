@@ -3,7 +3,8 @@
 git clone git@github.com:SCOREC/core.git 
 </pre>
 # Setup
-<pre>module swap mvapich2 impi 
+<pre>cd core
+module swap mvapich2 impi 
 module load cmake
 </pre>
 
@@ -21,8 +22,7 @@ cmake \
 </pre>
 
 # Configure
-<pre>cd core
-mkdir build
+<pre>mkdir build
 cd build
 ../configPhi.sh
 </pre>
