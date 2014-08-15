@@ -1,11 +1,9 @@
 # Download 
-<pre>
-cd $WORK/
+<pre>cd $WORK/
 git clone git@github.com:SCOREC/core.git 
 </pre>
 # Setup
-<pre>
-module swap mvapich2 impi 
+<pre>module swap mvapich2 impi 
 module load cmake
 </pre>
 
@@ -23,11 +21,10 @@ cmake \
 </pre>
 
 # Configure
-<pre>
-  cd core
-  mkdir build
-  cd build
-  ../configPhi.sh
+<pre>cd core
+mkdir build
+cd build
+../configPhi.sh
 </pre>
 # Build
 <pre>
@@ -35,22 +32,21 @@ make balance -j 8
 </pre>
 
 # Download the test meshes
-<pre>
-  cd $SCRATCH/
-  svn co http//redmine.scorec.rpi.edu/anonsvn/meshes 
+<pre>cd $SCRATCH/
+svn co http//redmine.scorec.rpi.edu/anonsvn/meshes 
 </pre>
 
 # Run 
-<pre>
-  mkdir $SCRATCH/testBalance
-  cd $SCRATCH/testBalance
+<pre>mkdir $SCRATCH/testBalance
+cd $SCRATCH/testBalance
 </pre>
 Create an executable run script 'balance.sh':
 <pre>export MIC_MY_NSLOTS=4
-  export MIC_PPN=60
-  ibrun.symm  -m "$WORK/core/build/test/balance  $SCRATCH/meshes/torus/torus.dmg $SCRATCH/meshes/torus/4imb/torus.smb torusBal4p/"
+export MIC_PPN=60
+ibrun.symm  -m "$WORK/core/build/test/balance  $SCRATCH/meshes/torus/torus.dmg $SCRATCH/meshes/torus/4imb/torus.smb torusBal4p/"
 </pre>
-  sbatch -N 1 -n 1 -p development -t 5 ./balance.sh
+Submit the job:
+<pre>sbatch -N 1 -n 1 -p development -t 5 ./balance.sh</pre>
 
 # Expected output
 <pre>model ../../meshes/torus/torus.dmg loaded in 0.000230 seconds
