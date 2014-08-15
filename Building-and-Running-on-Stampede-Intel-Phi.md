@@ -35,8 +35,10 @@ make balance -j 8
 </pre>
 
 # Download the test meshes
+<pre>
   cd $SCRATCH/
   svn co http//redmine.scorec.rpi.edu/anonsvn/meshes 
+</pre>
 
 # Run 
 <pre>
