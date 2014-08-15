@@ -1,9 +1,13 @@
-# Download  
-  cd $WORK/
-  git clone git@github.com:SCOREC/core.git 
+# Download 
+<pre>
+cd $WORK/
+git clone git@github.com:SCOREC/core.git 
+</pre>
 # Setup
-  module swap mvapich2 impi 
-  module load cmake
+<pre>
+module swap mvapich2 impi 
+module load cmake
+</pre>
 
 Create a configure file 'configPhi.sh' with the following contents and execute permissions:
 <pre>#!/bin/bash -ex
@@ -19,21 +23,26 @@ cmake \
 </pre>
 
 # Configure
+<pre>
   cd core
   mkdir build
   cd build
   ../configPhi.sh
-
+</pre>
 # Build
-  make balance -j 8
+<pre>
+make balance -j 8
+</pre>
 
 # Download the test meshes
   cd $SCRATCH/
   svn co http//redmine.scorec.rpi.edu/anonsvn/meshes 
 
 # Run 
+<pre>
   mkdir $SCRATCH/testBalance
   cd $SCRATCH/testBalance
+</pre>
 Create an executable run script 'balance.sh':
 <pre>export MIC_MY_NSLOTS=4
   export MIC_PPN=60
