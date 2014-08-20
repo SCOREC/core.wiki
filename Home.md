@@ -6,3 +6,5 @@ For more information on compiling the code, see
 To check the nightly CDash status, visit our
 [[CDash page|http://my.cdash.org/index.php?project=SCOREC]]
 
+New SCOREC people should read
+[[this primer|Getting-Started-at-SCOREC]]
