@@ -84,7 +84,7 @@ To install the libraries and headers after defining CMAKE_INSTALL_PREFIX, run
 
 Download the test meshes
 
-  svn co http://redmine.scorec.rpi.edu/svn/meshes
+  svn co https://redmine.scorec.rpi.edu/anonsvn/meshes
 
 Reconfigure with MESHES and IS_TESTING defined
 
