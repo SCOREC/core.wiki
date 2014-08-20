@@ -3,7 +3,8 @@ Welcome to the SCOREC core wiki!
 For more information on compiling the code, see
 [[Build Instructions|General-Build-Instructions]]
 
-Our latest API documentation is [[here|http://scorec.rpi.edu/~dibanez/core/index.html]]
+To use the code, look over our nightly-generated
+[[API Documentation|http://scorec.rpi.edu/~dibanez/core/index.html]]
 
 To check the nightly CDash status, visit our
 [[CDash page|http://my.cdash.org/index.php?project=SCOREC]]
