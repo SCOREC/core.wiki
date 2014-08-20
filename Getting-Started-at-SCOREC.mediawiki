@@ -1,8 +1,6 @@
-h1. Getting Started - Code
-
 This page introduces new users to getting an environment set up on SCOREC workstations. It covers the most basic Linux configurations needed to compile the SCOREC software stack and begin development.
 
-h2. Logging in
+== Logging in ==
 
 After getting an account on SCOREC systems you should have a username and password. To access scorec systems, you must first go through the gateway machine at SCOREC called jumpgate. Running this from a terminal on your home computer will access jumpgate.
 
@@ -12,7 +10,7 @@ Enter your password at the prompt and you should end up logged into jumpgate. Fr
 
   ssh othello
 
-h2. File Systems
+== File Systems ==
 
 There are several directories at SCOREC where you can put your files. The two most important ones are your home directory and your fasttmp directory. Your home directory is a safe place for important but not too large files. After logging in to a SCOREC machine your are in your home directory.
 
@@ -24,7 +22,7 @@ The fasttmp directory is a much bigger space suitable for keeping a copy of the 
 
 These directories are conveniently available on all SCOREC machines, so they look the same no matter where you log in and changes made on one machine show up in another.
 
-h2. Moving Files
+== Moving Files ==
 
 To move files to and from the SCOREC systems, a program similar to ssh called scp is useful. For example, to copy a file called mydata.txt from your home computer to your SCOREC home directory, run this on your home computer.
 
@@ -36,7 +34,7 @@ Similarly, to copy the same file from your SCOREC home directory onto your home 
 
 As you can see, scp is a lot like cp except the source and destination files can be on different machines.
 
-h2. Modules
+== Modules ==
 
 There are several pieces of third-party software required to compile SCOREC code, as well as other programs that you may find useful in development. For various reasons these are not available by default, and need to be activated through the module system. We have prepared a basic set of modules necessary to compile the code 
 attachment:env-scorec.sh. This script should be executed once right after logging in to a workstation.
@@ -49,13 +47,13 @@ After logging into a SCOREC machine you can download this file into your home di
 
 where the '~/' is equivalent to the <code>/users/myusername/</code> directory.
 
-h2. Subversion and Redmine
+== Subversion and Redmine ==
 
 Git is SCOREC's source code repository management program. It is used to synchronize changes made by programmers to and from a central source code repository, as well as individual distributed copies of it. Github is SCOREC's project hosting provider. It provides web pages, wikis, permission control, and activity logs for each SCOREC project, and contains each project's source code repository. Here is the command that will checkout a copy of all the code from git. It is recommended that you run this in your fasttmp directory on a SCOREC workstation.
 
   git clone https://github.com/SCOREC/core.git stack
 
-h2. Compiling the Stack
+== Compiling the Stack ==
 
 After running the above subversion command, you have a new directory called stack containing the code. Move into it.
 
