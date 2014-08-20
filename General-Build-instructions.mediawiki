@@ -1,0 +1,102 @@
+{{toc}}
+
+== Download the code ==
+
+You will need `git` installed for this.
+
+  git clone https://github.com/SCOREC/core.git scorec
+
+== Install dependencies ==
+
+MPI is a required third-party library, there are two good implementations:
+http://www.mpich.org/
+http://www.open-mpi.org/
+Also, SCOREC uses the MPI_THREAD_MULTIPLE feature, which is not always enabled.
+For example, OpenMPI may need to be recompiled with --enable-mpi-thread-multiple
+to enable this feature.
+Zoltan and ParMetis are strongly recommended third-party libraries.
+http://glaros.dtc.umn.edu/gkhome/metis/parmetis/download
+http://www.cs.sandia.gov/~web1400/1400_download.html
+
+It is recommended that you add the installation paths of
+third-party libraries to the environment variable
+
+  CMAKE_PREFIX_PATH
+
+which will make the following step go a lot smoother
+
+== Configure ==
+
+You will need `cmake` installed for this.
+An example configure script is provided
+
+<pre>
+cd scorec
+mkdir build
+cd build
+source ../config.sh
+</pre>
+
+For more advanced configuration, here is a description of some
+available options:
+
+* *Required*: Set <code>-DCMAKE_C_COMPILER</code> to /path/to/C/mpi/compiler/wrapper
+* *Required*: Set <code>-DCMAKE_CXX_COMPILER</code> to /path/to/C++/mpi/compiler/wrapper
+* *Optional*: Set <code>-DCMAKE_INSTALL_PREFIX</code> to the directory where headers, libs, and binary files are installed when 'make install' is ran.
+* *Optional*: Specifying CMake dependency install locations 
+** Set <code>-DCMAKE_PREFIX_PATH</code> to the prefix directories for optional components instead of setting the INSTALL_PREFIX for each component.
+* *Optional*: Build all executables and prepare for testing
+** Set <code>-DIS_TESTING=True</code>
+* *Optional*: Disable MPI_THREAD_MULTIPLE use: this will severely limit what you can do!
+** Set <code>-DENABLE_THREADS=OFF</code>
+* *Optional*: Build shared libraries (static libs are built by default)
+** Set <code>-DBUILD_SHARED_LIBS=True</code>
+* *Optional*: Specifying ParMETIS and ZOLTAN install locations
+** Set <code>-DMETIS_LIBRARY</code> to /path/to/lib/libmetis.a
+** Set <code>-DPARMETIS_LIBRARY</code> to /path/to/lib/libparmetis.a
+** Set <code>-DPARMETIS_INCLUDE_DIR</code> to /path/to/parmetis/include where parmetis.h is located
+** Set <code>-DZOLTAN_LIBRARY</code> to /path/to/lib/libzoltan.a
+** Set <code>-DZOLTAN_INCLUDE_DIR</code> to /path/to/zoltan/include where zoltan.h is located
+
+
+== Compile ==
+
+To compile all the libraries, use
+
+  make -j 4
+
+To compile executables, list them as make targets:
+
+  make split zsplit balance
+
+You can also just set IS_TESTING=True in CMake and
+all executables will build by default.
+
+The executables are then available in
+
+  scorec/build/test/
+
+To install the libraries and headers after defining CMAKE_INSTALL_PREFIX, run
+
+  make install
+
+== Running tests ==
+
+Download the test meshes
+
+  svn co http://redmine.scorec.rpi.edu/svn/meshes
+
+Reconfigure with MESHES and IS_TESTING defined
+
+<pre>
+-DIS_TESTING=True
+-DMESHES="/path/to/meshes"
+</pre>
+
+Rebuild
+
+  make -j 4
+
+Run CTest
+
+  ctest -VV
