@@ -36,16 +36,14 @@ As you can see, scp is a lot like cp except the source and destination files can
 
 == Modules ==
 
-There are several pieces of third-party software required to compile SCOREC code, as well as other programs that you may find useful in development. For various reasons these are not available by default, and need to be activated through the module system. We have prepared a basic set of modules necessary to compile the code 
-attachment:env-scorec.sh. This script should be executed once right after logging in to a workstation.
+There are several pieces of third-party software required to compile SCOREC code, as well as other programs that you may find useful in development. For various reasons these are not available by default, and need to be activated through the module system. We have prepared a basic set of modules necessary to compile the code. This script should be executed once right after logging in to a workstation.
 
   source env-scorec.sh
 
-After logging into a SCOREC machine you can download this file into your home directory using the following command:
-  
-  wget https://raw.githubusercontent.com/SCOREC/core/master/env-scorec.sh ~/.
+The file is available here: https://raw.githubusercontent.com/SCOREC/core/master/env-scorec.sh
 
-where the '~/' is equivalent to the <code>/users/myusername/</code> directory.
+It will also be in the SCOREC code repository at core/env-scorec.sh if you download that with Git, see
+the next step:
 
 == Git and Github ==
 
