@@ -1,0 +1,91 @@
+This page introduces new users to getting an environment set up on SCOREC workstations. It covers the most basic Linux configurations needed to compile the SCOREC software stack and begin development.
+
+== Logging in ==
+
+After getting an account on SCOREC systems you should have a username and password. To access scorec systems, you must first go through the gateway machine at SCOREC called jumpgate. Running this from a terminal on your home computer will access jumpgate.
+
+  ssh myusername@jumpgate.scorec.rpi.edu
+
+Enter your password at the prompt and you should end up logged into jumpgate. From here you can log in to any other SCOREC workstation. A list of workstations and their specs can be found "here":https://www.scorec.rpi.edu/wiki/List_of_Computers. Since you're already inside SCOREC systems, you don't need to repeat your username or scorec.rpi.edu.
+
+  ssh othello
+
+== File Systems ==
+
+There are several directories at SCOREC where you can put your files. The two most important ones are your home directory and your fasttmp directory. Your home directory is a safe place for important but not too large files. After logging in to a SCOREC machine your are in your home directory.
+
+  /users/myusername/
+
+The /lore directory is a much bigger space suitable for keeping a copy of the SCOREC code for compiling and testing, as well as input and output data for your programs. However, any important code changes should be committed to the source code repository and important files should be moved to your home directory if possible. Here is the command to move to your /lore directory.
+
+  cd /lore/myusername/
+
+These directories are conveniently available on all SCOREC machines, so they look the same no matter where you log in and changes made on one machine show up in another.
+
+== Moving Files ==
+
+To move files to and from the SCOREC systems, a program similar to ssh called scp is useful. For example, to copy a file called mydata.txt from your home computer to your SCOREC home directory, run this on your home computer.
+
+  scp mydata.txt myusername@jumpgate.scorec.rpi.edu:mydata.txt
+
+Similarly, to copy the same file from your SCOREC home directory onto your home computer, run this on your home computer.
+
+  scp myusername@jumpgate.scorec.rpi.edu:mydata.txt mydata.txt
+
+As you can see, scp is a lot like cp except the source and destination files can be on different machines.
+
+== Modules ==
+
+There are several pieces of third-party software required to compile SCOREC code, as well as other programs that you may find useful in development. For various reasons these are not available by default, and need to be activated through the module system. We have prepared a basic set of modules necessary to compile the code 
+attachment:env-scorec.sh. This script should be executed once right after logging in to a workstation.
+
+  source env-scorec.sh
+
+After logging into a SCOREC machine you can download this file into your home directory using the following command:
+  
+  wget https://raw.githubusercontent.com/SCOREC/core/master/env-scorec.sh ~/.
+
+where the '~/' is equivalent to the <code>/users/myusername/</code> directory.
+
+== Git and Github ==
+
+Git is SCOREC's source code repository management program. It is used to synchronize changes made by programmers to and from a central source code repository, as well as individual distributed copies of it. Github is SCOREC's project hosting provider. It provides web pages, wikis, permission control, and activity logs for each SCOREC project, and contains each project's source code repository. Here is the command that will checkout a copy of all the code from git. It is recommended that you run this in your /lore directory on a SCOREC workstation.
+
+  git clone https://github.com/SCOREC/core.git core
+
+== Compiling the Stack ==
+
+After running the above subversion command, you have a new directory called core containing the code. Move into it.
+
+  cd core
+
+If this copy is left alone for a while, chances are new changes are made by other programmers that you are not aware of. To update and get all the latest changes, run this.
+
+  git pull
+
+Now to compile the code for the first time. In the core directory, make a build directory to contain the compiled files and move into it
+
+<pre>
+mkdir build
+cd build
+</pre>
+
+Next you will need to configure some options related to how the code is compiled. There is already an example script setting default options:
+
+  source ../config.sh
+
+If all goes well CMake will configure the code and print output that ends like this:
+
+<pre>
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /lore/myusername/core/build
+</pre>
+
+Now compiling all the code is as simple as running the following command.
+
+  make -j 4
+
+The -j 4 option tells the compilation system to compile 4 files at a time, which makes things faster on machines that have multiple cores. Most SCOREC workstations do.
+
+Again, if all goes well you will not see any compilation errors.
