@@ -12,7 +12,7 @@ To check the nightly CDash status, visit our
 New SCOREC people should read
 [[this primer|Getting-Started-at-SCOREC]]
 
-These presentations covers some of what the SCOREC core can do
+These presentations cover some of what SCOREC core can do
 * [[ATPESC 2013|https://www.youtube.com/watch?v=-CnzBq2JABs]]
 * [[ATPESC 2014 (1 of 2)|http://youtu.be/_ldMWFvXH8c]]
 * [[ATPESC 2014 (2 of 2)|http://youtu.be/kiv1rPsQTAM]]
