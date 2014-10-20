@@ -14,5 +14,5 @@ New SCOREC people should read
 
 These presentations covers some of what the SCOREC core can do
 * [[ATPESC 2013|https://www.youtube.com/watch?v=-CnzBq2JABs]]
-* [[ATPESC 2014 1 of 2|http://youtu.be/_ldMWFvXH8c]]
-* [[ATPESC 2014 2 of 2|http://youtu.be/kiv1rPsQTAM]]
+* [[ATPESC 2014 (1 of 2)|http://youtu.be/_ldMWFvXH8c]]
+* [[ATPESC 2014 (2 of 2)|http://youtu.be/kiv1rPsQTAM]]
