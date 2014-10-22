@@ -57,3 +57,54 @@ centroid balanced to 1.100000 in 0.156038 seconds
 mesh torusBal4p/ written in 0.031354 seconds
 </pre>
 
+# Dependencies
+
+Example configure script for ParMETIS (call it <code>config.sh</code>)
+<pre>
+srcDir=/path/to/parmetis-4.0.2
+installDir=/path/to/install/dir
+cmake \
+-DCMAKE_INSTALL_PREFIX=$installDir \
+-DMETIS_PATH=$srcDir/metis/ \
+-DGKLIB_PATH=$srcDir/metis/GKlib/ \
+-DCMAKE_C_COMPILER=mpicc \
+-DCMAKE_CXX_COMPILER=mpicxx \
+-DCMAKE_BUILD_TYPE=None \
+-DCMAKE_C_FLAGS='-O2 -mmic' \
+-DCMAKE_CXX_FLAGS='-O2 -mmic' \
+..</pre>
+
+Build
+<pre>
+mkdir build
+cd build
+../config.sh
+make install 
+cp libmetis/libmetis.* /path/to/install/dir/lib/                                            
+cp ../metis/include/metis.h /path/to/install/dir/include/</pre>
+
+Example configure script for Zoltan (call it <code>config.sh</code>)
+<pre>
+depDir=/path/to/install/dir
+unset CXXCPP
+../configure \
+--prefix=$depDir \
+--with-parmetis \
+--with-parmetis-libdir=$depDir/lib \
+--with-parmetis-incdir=$depDir/include \
+--enable-mpi \
+--disable-examples \
+--with-gnumake \
+--with-id-type=ulong \
+CXXCPP='mpicxx -E ' \
+CC=mpicc \
+CXX=mpicxx \
+--with-cxxflags='-mmic ' \
+--with-cflags='-mmic '</pre>
+
+Build
+<pre>
+mkdir build
+cd build
+../config.sh
+make install</pre>
