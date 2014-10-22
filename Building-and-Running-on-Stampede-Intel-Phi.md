@@ -79,6 +79,7 @@ cmake \
 -DENABLE_THREADS=ON \
 ../
 </pre>
+Optionally pass <code>-DENABLE_ZOLTAN=ON</code> to enable Zoltan support with the <code>CMAKE_PREFIX_PATH</code> environment variable pointing at the Zoltan and ParMETIS install directory.
 
 ## Configure
 <pre>mkdir build
