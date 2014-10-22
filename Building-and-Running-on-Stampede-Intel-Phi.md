@@ -1,8 +1,9 @@
-# Dependencies
+# Optional Dependencies
 
-Example configure script for ParMETIS (call it <code>config.sh</code>)
+## Parmetis
+Create a configure script (call it <code>config.sh</code>)
 <pre>
-srcDir=/path/to/parmetis-4.0.2
+srcDir=/path/to/parmetis
 installDir=/path/to/install/dir
 cmake \
 -DCMAKE_INSTALL_PREFIX=$installDir \
@@ -13,7 +14,8 @@ cmake \
 -DCMAKE_BUILD_TYPE=None \
 -DCMAKE_C_FLAGS='-O2 -mmic' \
 -DCMAKE_CXX_FLAGS='-O2 -mmic' \
-..</pre>
+..
+</pre>
 
 Build
 <pre>
@@ -22,9 +24,11 @@ cd build
 ../config.sh
 make install 
 cp libmetis/libmetis.* /path/to/install/dir/lib/                                            
-cp ../metis/include/metis.h /path/to/install/dir/include/</pre>
+cp ../metis/include/metis.h /path/to/install/dir/include/
+</pre>
 
-Example configure script for Zoltan (call it <code>config.sh</code>)
+## Zoltan
+Create a configure script (call it <code>config.sh</code>)
 <pre>
 depDir=/path/to/install/dir
 unset CXXCPP
@@ -41,21 +45,24 @@ CXXCPP='mpicxx -E ' \
 CC=mpicc \
 CXX=mpicxx \
 --with-cxxflags='-mmic ' \
---with-cflags='-mmic '</pre>
+--with-cflags='-mmic '
+</pre>
 
 Build
 <pre>
 mkdir build
 cd build
 ../config.sh
-make install</pre>
+make install
+</pre>
 
-# Download 
+# Core
 
+## Download
 <pre>cd $WORK/
 git clone git@github.com:SCOREC/core.git 
 </pre>
-# Setup
+## Setup
 <pre>cd core
 module swap mvapich2 impi 
 module load cmake
@@ -74,7 +81,7 @@ cmake \
 ../
 </pre>
 
-# Configure
+## Configure
 <pre>mkdir build
 cd build
 ../configPhi.sh
@@ -84,12 +91,12 @@ cd build
 make balance -j 8
 </pre>
 
-# Download the test meshes
+## Download the test meshes
 <pre>cd $SCRATCH/
 svn co http://redmine.scorec.rpi.edu/anonsvn/meshes 
 </pre>
 
-# Run 
+## Run 
 <pre>mkdir $SCRATCH/testBalance
 cd $SCRATCH/testBalance
 </pre>
@@ -102,7 +109,7 @@ ibrun.symm  -m "$WORK/core/build/test/balance  $SCRATCH/meshes/torus/torus.dmg $
 Submit the job with the proper allocation identifier:
 <pre>sbatch -A <Allocation ID> -N 1 -n 1 -p development -t 5 ./balance.sh</pre>
 
-# Expected output
+## Expected output
 <pre>model ../../meshes/torus/torus.dmg loaded in 0.000230 seconds
 mesh ../../meshes/torus/4imb/torus.smb loaded in 0.052261 seconds
 mesh entity counts: v 3816 e 22043 f 34884 r 16661
