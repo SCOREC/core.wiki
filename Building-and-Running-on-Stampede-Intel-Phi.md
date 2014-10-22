@@ -1,7 +1,7 @@
 # Optional Dependencies
 
-## Parmetis
-Create a configure script (call it <code>config.sh</code>)
+## Parmetis And Zoltan
+Create a ParMETIS configure script (call it <code>config.sh</code>)
 <pre>
 srcDir=/path/to/parmetis
 installDir=/path/to/install/dir
@@ -17,7 +17,7 @@ cmake \
 ..
 </pre>
 
-Build
+Build ParMETIS
 <pre>
 mkdir build
 cd build
@@ -27,8 +27,7 @@ cp libmetis/libmetis.* /path/to/install/dir/lib/
 cp ../metis/include/metis.h /path/to/install/dir/include/
 </pre>
 
-## Zoltan
-Create a configure script (call it <code>config.sh</code>)
+Create a Zoltan configure script (call it <code>config.sh</code>)
 <pre>
 depDir=/path/to/install/dir
 unset CXXCPP
@@ -48,7 +47,7 @@ CXX=mpicxx \
 --with-cflags='-mmic '
 </pre>
 
-Build
+Build Zoltan
 <pre>
 mkdir build
 cd build
