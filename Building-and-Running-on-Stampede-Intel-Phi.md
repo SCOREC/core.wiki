@@ -1,5 +1,3 @@
-
-
 # Dependencies
 
 Example configure script for ParMETIS (call it <code>config.sh</code>)
@@ -53,6 +51,7 @@ cd build
 make install</pre>
 
 # Download 
+
 <pre>cd $WORK/
 git clone git@github.com:SCOREC/core.git 
 </pre>
