@@ -92,7 +92,7 @@ cd build
 # Build
 <pre>
 make -j 8
-make split vtxBalance
+make balance
 </pre>
 
 ## Download the test meshes
@@ -108,7 +108,7 @@ Create an executable run script 'balance.sh' with the following contents:
 <pre>#!/bin/bash -ex
 export MIC_MY_NSLOTS=4
 export MIC_PPN=60
-ibrun.symm  -m "$WORK/core/build/test/vtxBalance  $SCRATCH/meshes/torus/torus.dmg $SCRATCH/meshes/torus/4imb/torus.smb torusBal4p/"
+ibrun.symm  -m "$WORK/core/build/test/balance  $SCRATCH/meshes/torus/torus.dmg $SCRATCH/meshes/torus/4imb/torus.smb torusBal4p/"
 </pre>
 Submit the job with the proper allocation identifier:
 <pre>sbatch -A <Allocation ID> -N 1 -n 1 -p development -t 5 ./balance.sh</pre>
