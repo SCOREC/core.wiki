@@ -1,3 +1,9 @@
+# Setup
+<pre>cd core
+module swap mvapich2 impi 
+module load cmake
+</pre>
+
 # Optional Dependencies
 
 ## Parmetis And Zoltan
@@ -61,11 +67,7 @@ make install
 <pre>cd $WORK/
 git clone git@github.com:SCOREC/core.git 
 </pre>
-## Setup
-<pre>cd core
-module swap mvapich2 impi 
-module load cmake
-</pre>
+
 
 Create a configure file 'configPhi.sh' with the following contents and execute permissions:
 <pre>#!/bin/bash -ex
