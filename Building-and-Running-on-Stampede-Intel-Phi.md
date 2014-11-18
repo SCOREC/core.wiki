@@ -8,6 +8,10 @@ module load cmake
 # Optional Dependencies
 
 ## Parmetis And Zoltan
+Edit metis.h for 64bit indices:
+<pre>
+sed -i 's/IDXTYPEWIDTH 32/IDXTYPEWIDTH 64/g' metis/include/metis.h
+</pre>
 Create a ParMETIS configure script (call it <code>config.sh</code>)
 <pre>
 srcDir=/path/to/parmetis
