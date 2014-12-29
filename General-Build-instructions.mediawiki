@@ -45,18 +45,18 @@ source ../config.sh
 For more advanced configuration, here is a description of some
 available options:
 
-* *Required*: Set <code>-DCMAKE_C_COMPILER</code> to /path/to/C/mpi/compiler/wrapper
-* *Required*: Set <code>-DCMAKE_CXX_COMPILER</code> to /path/to/C++/mpi/compiler/wrapper
-* *Optional*: Set <code>-DCMAKE_INSTALL_PREFIX</code> to the directory where headers, libs, and binary files are installed when 'make install' is ran.
-* *Optional*: Specifying CMake dependency install locations 
+* Required: Set <code>-DCMAKE_C_COMPILER</code> to /path/to/C/mpi/compiler/wrapper
+* Required: Set <code>-DCMAKE_CXX_COMPILER</code> to /path/to/C++/mpi/compiler/wrapper
+* Optional: Set <code>-DCMAKE_INSTALL_PREFIX</code> to the directory where headers, libs, and binary files are installed when 'make install' is ran.
+* Optional: Specifying CMake dependency install locations 
 ** Set <code>-DCMAKE_PREFIX_PATH</code> to the prefix directories for optional components instead of setting the INSTALL_PREFIX for each component.
-* *Optional*: Build all executables and prepare for testing
+* Optional: Build all executables and prepare for testing
 ** Set <code>-DIS_TESTING=True</code>
-* *Optional*: Disable MPI_THREAD_MULTIPLE use: this will severely limit what you can do!
+* Optional: Disable MPI_THREAD_MULTIPLE use: this will severely limit what you can do!
 ** Set <code>-DENABLE_THREADS=OFF</code>
-* *Optional*: Build shared libraries (static libs are built by default)
+* Optional: Build shared libraries (static libs are built by default)
 ** Set <code>-DBUILD_SHARED_LIBS=True</code>
-* *Optional*: Specifying ParMETIS and ZOLTAN install locations
+* Optional: Specifying ParMETIS and ZOLTAN install locations
 ** Set <code>-DMETIS_LIBRARY</code> to /path/to/lib/libmetis.a
 ** Set <code>-DPARMETIS_LIBRARY</code> to /path/to/lib/libparmetis.a
 ** Set <code>-DPARMETIS_INCLUDE_DIR</code> to /path/to/parmetis/include where parmetis.h is located
