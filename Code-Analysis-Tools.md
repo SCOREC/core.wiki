@@ -34,9 +34,8 @@ Some useful arguments are:
     valgrind --leak-check=full --show-reachable=yes --track-origins=yes --gen-suppressions=all --suppressions=myfile.supp ./program <program arguments>
 
 Don't use all the arguments above as shown.
-`leak-check=full` will work to detect "indirect" and "reachable" memory
-leaks, the kind where there is still a pointer to the memory that is
-accessible but it has not been deallocated.
+`leak-check=full` will print detailed information about where the
+leaked memory was allocated.
 `show-reachable=yes` will then provide output for "reachable" leaks.
 `track-origins=yes` is useful for determining the cause of "uninitialized variable"
 errors, it will show the origin of those variables.
