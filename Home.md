@@ -1,4 +1,7 @@
-Welcome to the SCOREC core wiki!
+Welcome to the SCOREC **P**arallel **U**nstructured **M**esh **I**nfrastructure, wiki!
+
+Software overview:
+[[PUMI|http://www.scorec.rpi.edu/pumi/]]
 
 For more information on compiling the code, see
 [[Build Instructions|General-Build-Instructions]]
@@ -12,7 +15,7 @@ To check the nightly CDash status, visit our
 New SCOREC people should read
 [[this primer|Getting-Started-at-SCOREC]]
 
-These presentations cover some of what SCOREC core can do
+These presentations cover some of what SCOREC PUMI can do
 * [[ATPESC 2013|https://www.youtube.com/watch?v=-CnzBq2JABs]]
 * [[ATPESC 2014 (1 of 2)|http://youtu.be/_ldMWFvXH8c]]
 * [[ATPESC 2014 (2 of 2)|http://youtu.be/kiv1rPsQTAM]]
