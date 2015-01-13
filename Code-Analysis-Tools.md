@@ -53,14 +53,17 @@ Massif is a tool for measuring memory usage and
 identifying which parts of the code are allocating
 memory.
 Running this tool is fairly straightforward:
+
     rm -f massif.out.*
     valgrind --tool=massif ./program <arguments>
     ms_print massif.out.* > output.txt
+
 Then take a look at the `output.txt` file.
 
 ## DRD
 
 The Data Race Detector spots problems in multi-threaded programs
+
     valgrind --tool=drd ./program <arguments>
 
 # Linux Perf
