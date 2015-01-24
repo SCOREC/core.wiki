@@ -22,6 +22,10 @@ execute Valgrind which in turn executes your program:
 For most of these, except DRD, if your program is multi-threaded,
 you can get better performance by giving `--fair-sched=yes` to Valgrind.
 
+The following option writes one log file per-process:
+
+    --log-file=valgrindLog.%p
+
 ## Memcheck
 
 Memcheck is a tool for detecting misuse of the memory system.
