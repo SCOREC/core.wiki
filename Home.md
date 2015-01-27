@@ -20,5 +20,5 @@ These presentations cover some of what SCOREC PUMI can do
 * [[ATPESC 2014 (1 of 2)|http://youtu.be/_ldMWFvXH8c]]
 * [[ATPESC 2014 (2 of 2)|http://youtu.be/kiv1rPsQTAM]]
 
-Subscribe to the mailing list:
-https://lists.sympa.rpi.edu/wws/subscribe/scorec-pumi
+Subscribe to the mailing list: 
+[[ scorec-pumi | https://lists.sympa.rpi.edu/wws/subscribe/scorec-pumi ]]
