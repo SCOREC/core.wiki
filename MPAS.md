@@ -61,3 +61,7 @@ Modules for netcdf and friends are coming soon.  For now use the following:
      -DENABLE_THREADS=ON \
      -DENABLE_ZOLTAN=ON \
      -DENABLE_MPAS=ON
+
+# Writing the MPAS partition 
+
+Run mpas_write on the pumi partition to produce a series of files containing the MPAS partition data.  These files can be combined with 'cat'.
