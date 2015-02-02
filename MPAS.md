@@ -66,4 +66,4 @@ Modules for netcdf and friends are coming soon.  For now use the following:
 
 Run mpas_write on the pumi partition to produce a series of files containing the MPAS primal element assignments data.  These files can be combined with 'cat' as follows:
  
-   cat graph.* >>  graph
+     cat graph.* >>  graph
