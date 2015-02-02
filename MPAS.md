@@ -64,4 +64,6 @@ Modules for netcdf and friends are coming soon.  For now use the following:
 
 # Writing the MPAS partition 
 
-Run mpas_write on the pumi partition to produce a series of files containing the MPAS partition data.  These files can be combined with 'cat'.
+Run mpas_write on the pumi partition to produce a series of files containing the MPAS primal element assignments data.  These files can be combined with 'cat' as follows:
+ 
+   cat graph.* >>  graph
