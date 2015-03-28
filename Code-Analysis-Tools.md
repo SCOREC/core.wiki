@@ -70,3 +70,24 @@ The Data Race Detector spots problems in multi-threaded programs
     valgrind --tool=drd ./program <arguments>
 
 # Linux Perf
+
+Brendan Gregg's page is a good place to start learning about perf:
+http://www.brendangregg.com/perf.html
+
+Compile the stack with '-fno-omit-frame-pointer' (for clang at least) to resolve 'unknown' function calls in perf's stack.  More hints on resolving the stack are here:
+http://www.brendangregg.com/perf.html#StackTraces
+
+To profile a threaded partitioning+parma program I do the following: 
+
+  args="cube/cube.dmg cube/pumi7k/cube.smb crap/ 2 pmetis ptn 1"
+  perf record -F 2997 -g ./ptnParma $args
+  perf script | stackcollapse-perf.pl | flamegraph.pl > threadCube.svg
+
+and the mpi only program:
+
+  args="cube/cube.dmg cube/pumi7k/cube.smb crap/ 2 pmetis ptn 1"
+  perf record -F 2997 -g mpirun -np 2 ./ptnParma_nothread $args
+  perf script | stackcollapse-perf.pl | flamegraph.pl > mpiCube.svg
+  
+Stats can be collected with:
+
