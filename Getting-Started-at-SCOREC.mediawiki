@@ -6,7 +6,9 @@ After getting an account on SCOREC systems you should have a username and passwo
 
   ssh myusername@jumpgate.scorec.rpi.edu
 
-Enter your password at the prompt and you should end up logged into jumpgate. From here you can log in to any other SCOREC workstation. A list of workstations and their specs can be found "here":https://www.scorec.rpi.edu/wiki/List_of_Computers. Since you're already inside SCOREC systems, you don't need to repeat your username or scorec.rpi.edu.
+Enter your password at the prompt and you should end up logged into jumpgate. From here you can log in to any other SCOREC workstation. A list of workstations and their specs can be found here: https://www.scorec.rpi.edu/wiki/List_of_Computers.
+
+Since you're already inside SCOREC systems, you don't need to repeat your username or scorec.rpi.edu.
 
   ssh othello
 
