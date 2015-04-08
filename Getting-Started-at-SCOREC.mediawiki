@@ -89,3 +89,11 @@ Now compiling all the code is as simple as running the following command.
 The -j 4 option tells the compilation system to compile 4 files at a time, which makes things faster on machines that have multiple cores. Most SCOREC workstations do.
 
 Again, if all goes well you will not see any compilation errors.
+
+== Additional Documentation ==
+
+Addition documentation is in each source directory in .tex files. These serve as a tie in between the mathematics and algorithms and the implementation. To generate PDFs from these files, run the script latex.sh from the build directory. 
+
+  source ../latex.sh
+
+There should now be a doc folder in the build directory containing all of these documents.
