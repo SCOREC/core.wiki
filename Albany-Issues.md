@@ -14,6 +14,11 @@ In this case, we would expect convergence rates to
 be the same. Andrew has confirmed that they are not
 (Null Creep converges linearly while J2 does not).
 
+Further testing has confirmed that the Null Creep
+model will converge quadratically when below the
+yield strength and convergence becomes linear
+above the yield strength.
+
 ## Convergence depends on Jacobian
 
 We are assuming that the different convergence
