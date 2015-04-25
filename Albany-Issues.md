@@ -98,7 +98,7 @@ In the eqps output, the J2 model showed zero
 values and zero derivatives, while the Creep
 model showed non-zero derivatives.
 This seems to be because the J2 model programmers
-were careful to prevent separate derivates
+were careful to separate derivates
 when using the `LocalNonlinearSolver`, which
 has a method called `computeFadInfo`.
 Specifically, in J2, `eqps = alpha = eqpsold(cell,pt) + sq23 * X[0]`,
