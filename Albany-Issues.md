@@ -57,8 +57,40 @@ condition is reached, i.e. (f > epsilon).
 
 The diagonal values of the output `stress` had
 different derivatives.
+In both models, `stress = p * I + s / J(cell,pt)`.
+The values and derivatives for `p` and `J(cell,pt)`
+are the same, `I` is the identity matrix,
+so the problem is traced to `s`.
+The diagonal values of `s` have different derivatives,
+and come from different formulas.
+In both models, there is an initial value for `s`
+and also an `N = s / norm(s)`, which are identical.
+In Creep, the new value is `s = smag_new * N`.
+In J2, the new value is `s = s - 2 * mubar * dgam * N`.
+Although both formulas result in the same `s` values,
+the derivatives in Creep's `smag_new` are not
+aligned with the derivatives in J2's
+`mubar` and `dgam`, such that the resulting `s`
+derivatives are different.
 
 ### Fp
+
+Like `stress`, `Fp` had different diagonal derivatives.
+In both models, `Fp = expA * N`, and `N` is the same
+and `expA` has different derivatives.
+Furthermore, `expA = exp(A)` where `A = dgam * N`,
+so the whole issue traces to `dgam`.
+Note that `dgam` is also involved in the `stress`
+derivatives for J2.
+In this case, J2 does have derivatives for `dgam`
+while Creep does not.
+J2 has derivatives because it gets its `dgam` directly
+from `X[0]` after getting `X[0]` from
+`solver.computeFadInfo` (see below).
+Creep has zero derivatives because it computes
+`dgam = (smag_new - smag) / (-2 * mubar)`,
+and in our Null Creep test case `smag_new = smag`,
+derivatives and all, so their derivatives cancel.
 
 ### eqps
 
@@ -67,18 +99,49 @@ values and zero derivatives, while the Creep
 model showed non-zero derivatives.
 This seems to be because the J2 model programmers
 were careful to prevent separate derivates
-when using the LocalNonlinearSolver.
+when using the `LocalNonlinearSolver`, which
+has a method called `computeFadInfo`.
 Specifically, in J2, `eqps = alpha = eqpsold(cell,pt) + sq23 * X[0]`,
 and to prevent `alpha` from having derivatives,
 `X[0]` needs to not have them.
 In the Creep model, `alpha = eqpsold(cell,pt) + sq23 * dgam_plastic`,
 and `dgam_plastic` has derivatives.
 One less than elegant solution is simply
-to strip the derivatives from alpha before
+to strip the derivatives from `alpha` before
 using it further.
 This solution did result in identical `eqps`
 zero derivatives, but is not sufficient
 for convergence, `stress` and `Fp` must also be resolved.
+
+### Resources
+
+The above details were obtained using specially modified
+versions of both models. Three modifications were made:
+1) a timer was inserted and a conditional check written
+that trips only during the first divergent computation
+2) overloaded print functions were written that print
+either normal scalars or value/derivative automatic
+differentiation types. this function is especially
+constructed so that a textual diff shows only significant
+changes in values.
+3) a type-generic function to strip derivatives
+was written and used on `alpha` in Creep.
+
+The modified model files can be copied from here:
+
+`/lore/dibanez/trilinos/cube_2x2x2/CreepModel_Def.hpp`
+`/lore/dibanez/trilinos/cube_2x2x2/J2Model_Def.hpp`
+
+Likewise, there is an execution script and log files there:
+
+`/lore/dibanez/trilinos/cube_2x2x2/good_run4/Creep_log.txt`
+`/lore/dibanez/trilinos/cube_2x2x2/good_run4/J2_log.txt`
+`/lore/dibanez/trilinos/cube_2x2x2/run.sh`
+
+The recommended workflow is to run the execution script
+and then use
+
+`vimdiff J2_log.txt Creep_log.txt`
 
 ## Performance sensitive to parameters
 
@@ -109,4 +172,8 @@ these values to the exact same experiment
 run with J2 instead of Null Creep.
 2. 04/25/2015 - extensive use of this simple 2x2x2
 test case is revealing in detail where the
-problems are.
+problems are. there are a few specific variables
+that either have derivatives and shouldn't
+or vice versa. we should ask Andrew Bradley
+about computeFadInfo and then work out the
+mathematics to fix the derivatives.
