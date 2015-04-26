@@ -152,15 +152,101 @@ resolved.
 
 ## Condition number sensitive to Essential BCs
 
-There are parts of the problem definition
-affecting linear system conditioning that
-should not need to affect it.
-Brian can elaborate.
+Dirichlet boundary conditions are treated as
+degrees of freedom in every Albany simulation.
+This means that rows in the Jacobian that are
+associated with a DBC degree of freedom will
+be replaced by a row with a one on the diagonal
+and zeros everywhere else. Every other row in
+the Jacobian matrix is generally on the order
+of some material parameter or parameters. For
+instance, for linear elasticity, the Jacobian
+gets multiplied through by the elastic modulus
+E, which is typically on the order of GPa, or
+10^9 Pa. The difference between DBC rows ~O(1)
+and the other rows in the Jacobian ~O(E) will
+increase the condition number of the matrix by 
+~O(E).
 
 ## Left versus Right precoditioning
 
-Andrew mentioned this actually matters.
-Clarification is needed on why.
+Consider the Jacobian A formed by Albany in block
+form.
+
+<pre>
+A = [V B;
+     0 D]
+</pre>
+
+where D implements the Dirichlet boundary conditions,
+V is associated with non-DBC degrees of freedom, and
+B is the coupling between B and D. We'll assume that
+the norms of the sub matrices are of the following
+order
+
+<pre>
+||V|| ~ O(E)
+||B|| ~ O(E)
+||D|| ~ O(1)
+</pre>
+where E >> 1.
+
+Let's assume we are just interested in left vs. right
+preconditioning to perform a scaling of the matrix A,
+so that everything is O(1).
+
+#### Right preconditiong 
+
+Consider the block matrix R such that
+
+<pre>
+R = [ R<sub>1</sub>   0;
+      0    R<sub>2</sub>]
+</pre>
+
+If we are interested in performing scaling
+by multiplying the Jacobian A by the matrix
+R on the right, we get
+
+<pre>
+R A = [R<sub>1</sub> V   R<sub>1</sub> B;
+         0    R<sub>2</sub> D]
+</pre>
+
+<pre>
+||R<sub>1</sub> V|| ~ O(1)
+||R<sub>1</sub> B|| ~ O(1)
+||R<sub>2</sub> D|| ~ O(1)
+</pre>
+
+and everyone is happy
+
+#### Left preconditioning
+
+Consider the block matrix C such that
+
+<pre>
+C = [ C<sub>1</sub>   0;
+      0    C<sub>2</sub>]
+</pre>
+
+If we are interested in trying to perform scaling
+by multiplying the Jacobian A by the matrix C on
+the left, we get
+
+<pre>
+A C = [V C<sub>1</sub>    B C<sub>2</sub>;
+         0     D C<sub>2</sub>]
+</pre>
+
+Clearly, it's not possible for both
+
+<pre>
+||B C<sub>2</sub>|| ~ O(1)
+||D C<sub>2</sub>|| ~ O(1)
+</pre>
+to be satisfied at the same time, and now nobody
+is happy.
 
 # Plan of Action
 
