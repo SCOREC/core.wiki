@@ -219,8 +219,6 @@ R A = [R<sub>1</sub> V   R<sub>1</sub> B;
 ||R<sub>2</sub> D|| ~ O(1)
 </pre>
 
-and everyone is happy
-
 #### Right preconditioning
 
 Consider the block matrix C such that
@@ -245,8 +243,7 @@ Clearly, it's not possible for both
 ||B C<sub>2</sub>|| ~ O(1)
 ||D C<sub>2</sub>|| ~ O(1)
 </pre>
-to be satisfied at the same time, and now nobody
-is happy.
+to be satisfied at the same time.
 
 # Plan of Action
 
