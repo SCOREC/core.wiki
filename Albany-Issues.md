@@ -195,7 +195,7 @@ Let's assume we are just interested in left vs. right
 preconditioning to perform a scaling of the matrix A,
 so that everything is O(1).
 
-#### Right preconditiong 
+#### Left preconditioning 
 
 Consider the block matrix R such that
 
@@ -206,7 +206,7 @@ R = [ R<sub>1</sub>   0;
 
 If we are interested in performing scaling
 by multiplying the Jacobian A by the matrix
-R on the right, we get
+R on the left, we get
 
 <pre>
 R A = [R<sub>1</sub> V   R<sub>1</sub> B;
@@ -221,7 +221,7 @@ R A = [R<sub>1</sub> V   R<sub>1</sub> B;
 
 and everyone is happy
 
-#### Left preconditioning
+#### Right preconditioning
 
 Consider the block matrix C such that
 
@@ -232,7 +232,7 @@ C = [ C<sub>1</sub>   0;
 
 If we are interested in trying to perform scaling
 by multiplying the Jacobian A by the matrix C on
-the left, we get
+the right, we get
 
 <pre>
 A C = [V C<sub>1</sub>    B C<sub>2</sub>;
