@@ -260,3 +260,8 @@ that either have derivatives and shouldn't
 or vice versa. we should ask Andrew Bradley
 about computeFadInfo and then work out the
 mathematics to fix the derivatives.
+3. 04/26/2015 - Andrew Bradley has added an option
+for left preconditioning in Stratimikos. This has
+been tested using various pre conditioners (ML,
+MueLu, Ifpack2) and does indeed improve the
+conditioning of the Jacobian.
