@@ -15,6 +15,9 @@ To check the nightly CDash status, visit our
 New users should read this introductory
 [[document|http://scorec.rpi.edu/~shephard/FEP/notes-2015/pumi_intro.pdf]]
 
+Another useful introduction can be found
+[[here|http://scorec.rpi.edu/~dibanez/crean_intro.pdf]]
+
 New SCOREC people should read
 [[this primer|Getting-Started-at-SCOREC]]
 
