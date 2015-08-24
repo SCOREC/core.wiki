@@ -44,7 +44,7 @@ Nektar++ is currently modified to call APF for mesh queries. This is achieved us
 
 ## Current Work
 
-Current work is on implementing adaptive quality checks, using the convergence property of the Bezier control points to calculate the bounds Jacobian determinant, and thus determine validity of curved triangles and tetrahedra.
+Current work is on implementing adaptive quality checks, using the convergence property of the Bezier control points to calculate the bounds of Jacobian determinant, and thus determine validity of curved triangles and tetrahedra.
 
 ## To do list
 
