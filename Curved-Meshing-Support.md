@@ -4,7 +4,20 @@ This wiki will describe the current status of curved meshing in APF, and the cur
 
 ## Status
 
-Given a linear mesh and a geometry (Parasolid File, analytic geometry definition), boundary edges and triangles can be snapped to the geometry at node locations in parametric space. The current set of points used are from Chen and Babuska, 1995, and are better for interpolating than evenly spaced locations. For Bezier entities, interpolating point locations are converted to Bezier control points. On the interior, the mesh remains linear, thus only meshes with convex domains can be safely curved at this time.
+Given a linear mesh and a geometry (Parasolid File, analytic geometry definition), boundary edges and triangles can be snapped to the geometry at node locations in parametric space. 
+
+The current set of points used are from Chen and Babuska, 1995, and are better for interpolating than evenly spaced locations. 
+
+For Bezier entities, interpolating point locations are converted to Bezier control points. On the interior, the mesh remains linear, thus only meshes with convex domains can be safely curved at this time.
+
+The algorithm is as follows for Bezier entities:
+1. For each entity on the boundary, snap the nodes to the CAD geometry, resulting in each high order node interpolating the geometry. This is done hierarchically, edges then faces.
+2. Synchronize all part boundaries across cores.
+3. Convert the interpolating points to Bezier control points using the transformation matrix going downward, with internal nodes on the tetrahedron, followed by internal nodes on the triangle and finally edge nodes converted to control points.
+4. Synchronize all part boundaries across cores.
+
+This procedure works reasonably well in parallel. There are still several questions about how often this needs to be done, but once other operations (shape correction, refinement, coarsening), the time spent in the initialization of the curved mesh will be less critical.
+
 
 ## Curved Types.
 
