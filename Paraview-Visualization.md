@@ -3,7 +3,7 @@ An embarrassingly parallel part surface extraction script using a MPI enabled bu
 ```
 mpirun -np numProcesses pvpython ./extractSurface.py /path/to/input/dir/someMesh.pvtu /path/to/output/dir
 ```
-Assuming all goes well ```pvtp``` file and directories containing ```vtp``` files will be created in the ```/path/to/output/dir``` directory.  Note, it is critical that pvpython have MPI support.[See the CCI wiki for info on the ParaView install.](https://secure.cci.rpi.edu/wiki/index.php/ParaView)
+Assuming all goes well ```pvtp``` file and directories containing ```vtp``` files will be created in the ```/path/to/output/dir``` directory.  **It is critical that pvpython have MPI support.**  [See the CCI wiki for info on the ParaView install.](https://secure.cci.rpi.edu/wiki/index.php/ParaView)
 
 Follow the [CCI wiki instructions](https://secure.cci.rpi.edu/wiki/index.php/ParaView) to visualize the ```*vtp``` files in Parallel on the CCI.
 
