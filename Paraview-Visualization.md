@@ -1,4 +1,4 @@
-An embarrassingly parallel part surface extraction script using a MPI enabled build of ```pvpython``` follows.  Copy this code into a file named ```extractSurface.py``` and run it with the command:
+An embarrassingly parallel part surface extraction script using a MPI enabled build of ```pvpython``` follows.  Download [extractSurface.py](https://gist.github.com/cwsmith/72343a4038f9c0918607) run it with the command:
 
 ```
 mpirun -np numProcesses pvpython ./extractSurface.py /path/to/input/dir/someMesh.pvtu /path/to/output/dir
