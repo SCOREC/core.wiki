@@ -47,3 +47,22 @@ https://github.com/trilinos/trilinos/blob/master/packages/intrepid/core/src/Disc
 publicTrilinos/packages/intrepid/core/src/Discretization/FunctionSpaceTools/Intrepid_FunctionSpaceToolsDef.hpp line 1336
 
 We should look into whether we are communicating tet vertex orderings in the order that Intrepid expects them (this is for triangles, I didn’t check tets)
+
+The Intrepid setJacobian method seems to be consistent with APF's Jacobian formula, modulo a transpose maybe:
+
+https://github.com/trilinos/trilinos/blob/master/packages/intrepid/core/src/Cell/Intrepid_CellToolsDef.hpp#L1197
+https://github.com/SCOREC/core/blob/master/apf/apfVectorElement.cc#L51
+
+Their linear triangle basis also seems consistent with APF's triangle basis:
+
+https://github.com/trilinos/trilinos/blob/master/packages/intrepid/core/src/Discretization/Basis/Intrepid_HGRAD_TRI_C1_FEMDef.hpp#L134
+https://github.com/SCOREC/core/blob/master/apf/apfShape.cc#L111
+
+The two things above should just amount to getting the v0-v1 and v0-v2 vectors of a triangle.
+Here is their determinant code (which is only copy pasted like five times):
+
+https://github.com/trilinos/trilinos/blob/master/packages/intrepid/core/src/Shared/Intrepid_RealSpaceToolsDef.hpp#L1577
+
+The 3D case has some pivoting and uses a sub-matrix determinant, while the 2D case is straightforward but can be negative. Contrast this with APF's determinant math, which is set up such that 2D determinants are always positive (via sqrt(d^2) in the simple case):
+
+https://github.com/SCOREC/core/blob/master/apf/apfVectorElement.cc#L84
