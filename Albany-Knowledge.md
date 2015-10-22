@@ -18,7 +18,7 @@ https://github.com/gahansen/Albany/blob/master/src/evaluators/PHAL_GatherSolutio
 
 The whole evaluator system can be seen as a graph, the output of one evaluator is plugged in as the input to another one. Adding this line:
 
-<Parameter name="Phalanx Graph Visualization Detail" type="int" value="2"/>
+`<Parameter name="Phalanx Graph Visualization Detail" type="int" value="2"/>`
 
 To the “Problem” ParameterList in the Albany input file will output the evaluator graph(s) in GraphViz format.
 
