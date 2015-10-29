@@ -228,6 +228,7 @@ was just installed in ~/scratch
 export TRILINOS_INSTALL_DIR=../publicTrilinos/install-trilinos
 cmake \
   -D ALBANY_TRILINOS_DIR:FILEPATH="$TRILINOS_INSTALL_DIR" \
+  -DUSE_PUBLICTRILINOS:BOOL=True \
   -D ENABLE_LCM:BOOL=ON \
   -D ENABLE_QCAD:BOOL=OFF \
   -D ENABLE_LCM_SPECULATIVE:BOOL=OFF \
