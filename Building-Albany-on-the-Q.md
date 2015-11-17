@@ -33,7 +33,7 @@ On a SCOREC workstation, cd into a working
 directory of your choosing and obtain
 Trilinos, Albany, and SCOREC/core by typing
 <pre>
-git clone https://software.sandia.gov/trilinos/repositories/publicTrilinos
+git clone https://github.com/trilinos/Trilinos.git
 git clone https://github.com/gahansen/Albany.git
 git clone https://github.com/SCOREC/core.git
 </pre>
