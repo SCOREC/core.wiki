@@ -23,7 +23,7 @@ cd scratch
 Create three bare repositories for Trilinos,
 Albany, and core, respectively
 <pre>
-git init --bare publicTrilinos.git
+git init --bare Trilinos.git
 git init --bare Albany.git
 git init --bare core.git
 </pre>
@@ -37,7 +37,7 @@ git clone https://github.com/trilinos/Trilinos.git
 git clone https://github.com/gahansen/Albany.git
 git clone https://github.com/SCOREC/core.git
 </pre>
-Cloning publicTrilinos and Albany will take while,
+Cloning Trilinos and Albany will take while,
 so do be patient.
 
 Now we are going to add
@@ -45,8 +45,8 @@ Now we are going to add
 to each of these newly cloned repositories
 
 <pre>
-cd publicTrilinos
-git remote add cci USER@lp02.ccni.rpi.edu:scratch/publicTrilinos.git
+cd Trilinos
+git remote add cci USER@lp02.ccni.rpi.edu:scratch/Trilinos.git
 cd ../Albany
 git remote add cci USER@lp02.ccni.rpi.edu:scratch/Albany.git
 cd ../core
@@ -57,7 +57,7 @@ Now that we have remote repositories added to our local
 repositories, we are going to push up-to-date versions to the
 remote repository (the repository created on the Q)
 <pre>
-cd ../publicTrilinos
+cd ../Trilinos
 git pull
 git push cci master
 cd ../Albany
@@ -71,8 +71,8 @@ git push cci master
 ## build Trillions
 Log back onto the Q and cd into ~/scratch.
 <pre>
-git clone publicTrilinos.git
-cd publicTrilinos
+git clone Trilinos.git
+cd Trilinos
 git clone ../core.git SCOREC
 mkdir build
 cd build
@@ -225,10 +225,10 @@ was just installed in ~/scratch
 
 <pre>
 #!/bin/sh
-export TRILINOS_INSTALL_DIR=../publicTrilinos/install-trilinos
+export TRILINOS_INSTALL_DIR=../Trilinos/install-trilinos
 cmake \
   -D ALBANY_TRILINOS_DIR:FILEPATH="$TRILINOS_INSTALL_DIR" \
-  -DUSE_PUBLICTRILINOS:BOOL=True \
+  -DUSE_PUBLICTRILINOS:BOOL=False \
   -D ENABLE_LCM:BOOL=ON \
   -D ENABLE_QCAD:BOOL=OFF \
   -D ENABLE_LCM_SPECULATIVE:BOOL=OFF \
