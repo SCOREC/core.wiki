@@ -29,3 +29,6 @@ These presentations cover some of what SCOREC PUMI can do
 
 Subscribe to the mailing list: 
 [[ scorec-pumi | https://lists.sympa.rpi.edu/wws/subscribe/scorec-pumi ]]
+
+If you use these tools, please cite the following paper:
+https://www.scorec.rpi.edu/reports/view_report.php?id=627
