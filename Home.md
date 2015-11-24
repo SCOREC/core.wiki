@@ -31,4 +31,5 @@ Subscribe to the mailing list:
 [[ scorec-pumi | https://lists.sympa.rpi.edu/wws/subscribe/scorec-pumi ]]
 
 If you use these tools, please cite the following paper:
-https://www.scorec.rpi.edu/reports/view_report.php?id=627
+
+Seegyoung Seol; Smith, C.W.; Ibanez, D.A.; Shephard, M.S., [["A Parallel Unstructured Mesh Infrastructure"|https://www.scorec.rpi.edu/reports/view_report.php?id=627]], in High Performance Computing, Networking, Storage and Analysis (SCC), 2012 SC Companion: , vol., no., pp.1124-1132, 10-16 Nov. 2012, doi: 10.1109/SC.Companion.2012.135
