@@ -80,20 +80,14 @@ http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html
 Compile the stack with '-fno-omit-frame-pointer' (for clang at least) to resolve 'unknown' function calls in perf's stack.  More hints on resolving the stack are here:
 http://www.brendangregg.com/perf.html#StackTraces
 
-To profile a threaded partitioning+parma program do the following: 
+To profile a mpi only program:
 
-    args="cube/cube.dmg cube/pumi7k/cube.smb crap/ 2 pmetis ptn 1"
-    perf record -F 2997 -g ./ptnParma $args
-    perf script | stackcollapse-perf.pl | flamegraph.pl > threadCube.svg
-    perf stat -r 5 -d --output $script.stats $script
-
-and the mpi only program:
-
+    git clone git@github.com:brendangregg/FlameGraph.git flamegraph
     args="cube/cube.dmg cube/pumi7k/cube.smb crap/ 2 pmetis ptn 1"
     run="mpirun -np 2 ./ptnParma_nothread $args"
+    case=mpiCube
     perf record -F 2997 -g $run
-    perf script | stackcollapse-perf.pl | flamegraph.pl > mpiCube.svg
-    perf stat -r 5 -d --output $script.stats $run
+    perf script | flamegraph/stackcollapse-perf.pl | flamegraph/flamegraph.pl > ${case}.svg
+    perf stat -r 5 -d --output ${case}.stats $run
   
 The last line of the above outputs average and std deviation statistics over five runs.  These stats include instructions per cycle, stall counts, branch counts, and cache misses.
-
