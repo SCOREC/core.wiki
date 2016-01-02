@@ -36,7 +36,7 @@ An example configure script is provided
 cd scorec
 mkdir build
 cd build
-source ../config.sh
+source ../example_config.sh
 </pre>
 
 For more advanced configuration, here is a description of some
