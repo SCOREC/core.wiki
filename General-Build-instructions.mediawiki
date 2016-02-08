@@ -49,8 +49,6 @@ available options:
 ** Set <code>-DCMAKE_PREFIX_PATH</code> to the prefix directories for optional components instead of setting the INSTALL_PREFIX for each component.
 * Optional: Build all executables and prepare for testing
 ** Set <code>-DIS_TESTING=True</code>
-* Optional: Enable MPI_THREAD_MULTIPLE use
-** Set <code>-DENABLE_THREADS=ON</code>
 * Optional: Build shared libraries (static libs are built by default)
 ** Set <code>-DBUILD_SHARED_LIBS=True</code>
 * Optional: Specifying ParMETIS and ZOLTAN install locations
