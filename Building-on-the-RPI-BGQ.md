@@ -25,6 +25,7 @@ cmake .. \
   -DCMAKE_CXX_FLAGS="-O2 -g " \
   -DENABLE_ZOLTAN=ON \
   -DPCU_COMPRESS=ON \
+  -DIS_TESTING=ON
 ```
 
 make a build directory and run the configure script
