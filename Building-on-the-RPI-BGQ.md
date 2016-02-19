@@ -21,8 +21,8 @@ create the file `config.xl.sh` with the following contents
 cmake .. \
   -DCMAKE_C_COMPILER="mpicc" \
   -DCMAKE_CXX_COMPILER="mpicxx" \
-  -DCMAKE_C_FLAGS="-O2 -g " \
-  -DCMAKE_CXX_FLAGS="-O2 -g " \
+  -DCMAKE_C_FLAGS="-O2 -g -qminimaltoc" \
+  -DCMAKE_CXX_FLAGS="-O2 -g -qminimaltoc" \
   -DENABLE_ZOLTAN=ON \
   -DPCU_COMPRESS=ON \
   -DIS_TESTING=ON
