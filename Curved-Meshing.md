@@ -8,17 +8,18 @@ Doxygen exists for all header files in the crv directory, using make doc from th
 
 ## Curved Shapes
 
-Only simplices are supported at this time for 2D (x-y) and 3D meshes. There is no support for surface meshes at this time.
+Only simplices are supported at this time for 2D (x-y) and 3D meshes. There is no support for surface meshes at this time. 2D (x-y) support exists solely for debugging purposes.
 
-The following curved entities are supported
+The following curved entities are supported:
+
 * 2nd order Lagrange, all shapes
 * 2nd-6th order Full Bezier Simplices
 * 2nd-6th order Blended Bezier Simplices
 * 4th order Full G1 tetrahedra (G1 Triangles on the model boundaries, Bezier Tetrahedra elsewhere)
 * 4th order Blended G1 tetrahedra (G1 Triangles on the model boundaries, Blended Tetrahedra elsewhere)
+* 1st order Bezier Simplices (This exists largely to check the infrastructure surrounding bezier, and is identical to 1st order Lagrange)
 
 In theory, up to 18th order Bezier Simplices are supported, however the integration points only go up to 6th order, so there would be an error when trying to measure areas or volumes.
-
 
 ## Curved Meshing Algorithm
 
@@ -30,7 +31,7 @@ For Bezier entities, interpolating point locations are converted to Bezier contr
 
 The algorithm is as follows for Bezier entities:
 
-1. For each entity on the boundary, snap the nodes to the CAD geometry, resulting in each high order node interpolating the geometry. This is done hierarchically, edges then faces. A
+1. For each entity on the boundary, snap the nodes to the CAD geometry, resulting in each high order node interpolating the geometry. This is done hierarchically, edges then faces.
 2. Synchronize all part boundaries across cores.
 3. Convert the interpolating points to Bezier control points using the transformation matrix going downward, with internal nodes on the tetrahedron, followed by internal nodes on the triangle and finally edge nodes converted to control points. Shape blending is used for entities on the boundary (see docs)
 4. Synchronize all part boundaries across cores.
@@ -43,17 +44,5 @@ Nektar++ is currently modified to call APF for mesh queries. This is achieved us
 * Flow between two plates, domain is a cube.
 * Poisson's Equation on a sphere.
 * Hagen-Poiseuille Flow through a Cylinder
-
-## Current Work
-
-Current work is on implementing adaptive quality checks, using the convergence property of the Bezier control points to calculate the bounds of Jacobian determinant, and thus determine validity of curved triangles and tetrahedra.
-
-## To do list
-
-The current to do list consists of porting mesh modification operations from FMDB to APF, See Kai's 2014 paper.
-
-* Entity Reshaping
-* Refinement
-* Coarsening
 
 
