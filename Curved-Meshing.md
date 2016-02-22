@@ -134,10 +134,12 @@ There are currently 6 main test files, which contain examples of code usage:
 * bezierSubdivision - This tests subdivision functionality, which is used in refinement and validity and quality assessment
 * bezierValidity - This tests the validity assessment of curved elements, using a mesh that is invalid at certain orders
 
-## Nektar++
+## Thoughts
 
-Nektar++ is currently modified to call APF for mesh queries. This is achieved using a Nektar++ input XML file with information about the APF mesh and Parasolid Geometry. All spatial location and Jacobian queries are made through APF, with information such as surface normals calculated from the Jacobian matrix. 
+* Matrix inversion is one cost of inaccuracy at this time. Rather than use an external tool for inverting matrices, several functions in `crvMath.h` are used. These lose accuracy for large matrix inversions, for example, the transformation matrix for an 8th order bezier tetrahedron is 165x165, and the inversion loses about 8 digits of accuracy. This is relevant for transforming Jacobian determinants, where the order of the Jacobian determinant shape is 3*(order-1), and the transformation matrix can get very large.
+* Only one order is supported at a time. Since shape functions are static in implementation, this approach was chosen. When variable order fields are supported in apf, this will need to be changed.
+* Checking validity/measuring quality is the single biggest computational cost at this time. Operations such as coarsening and swapping, where the best quality configuration is chosen (or no configuration is deemed valid, and the operation is not performed) are significantly more expensive in the curved case
 
-* Flow between two plates, domain is a cube.
-* Poisson's Equation on a sphere.
-* Hagen-Poiseuille Flow through a Cylinder
+## Work to be done
+* Improve shape correction so ALL invalid elements can be fixed. There is room in coarsening/swapping to tweak these operations to improve their success rate. Repositioning can be examined as well. An optimizer may be necessary at some point.
+* ???
