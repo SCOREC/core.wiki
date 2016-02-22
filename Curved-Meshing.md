@@ -56,7 +56,7 @@ For bezier shapes, `changeMeshShape` is done internally. It is as simple as
 
 where `order` is the order of Bezier shape, and `blending_order` is the order of shape blending to be used (see bezier.tex in docs repo for more info), with `blending_order = 0` resulting in a full bezier representation. 
 
-If blending is used, note that only orders of 1 and 2 exactly preserve linear elements, and that higher than 2, while supported, will take a high-order mesh of linear elements and give strange results.
+If blending is used, note that only orders of 1 and 2 exactly preserve linear elements, and thus only up to that order is currently supported.
 
 Shape correction (fixing invalid elements) after curving can be done with
 
