@@ -4,7 +4,7 @@ This wiki will describe the current status of curved meshing in CRV, and the cur
 
 ## Documentation
 
-Doxygen exists for all header files in the crv directory, using make doc from the build directory. Mathematical details are found in bezier.tex in the crv directory, and can be compiled from the build directory using bash ../latex.sh
+Doxygen exists for all header files in the crv directory, using make doc from the build directory. Mathematical details and other notes and thoughts are in [bezier.tex](https://github.com/SCOREC/docs/tree/master/bezier_notes) which is in the SCOREC/docs repository.
 
 ## Curved Shapes
 
@@ -29,14 +29,12 @@ The current set of points used are from Chen and Babuska, 1995, and are better f
 For Bezier entities, interpolating point locations are converted to Bezier control points. On the interior, the mesh remains linear, thus only meshes with convex domains can be safely curved at this time.
 
 The algorithm is as follows for Bezier entities:
-1. For each entity on the boundary, snap the nodes to the CAD geometry, resulting in each high order node interpolating the geometry. This is done hierarchically, edges then faces.
+
+1. For each entity on the boundary, snap the nodes to the CAD geometry, resulting in each high order node interpolating the geometry. This is done hierarchically, edges then faces. A
 2. Synchronize all part boundaries across cores.
-3. Convert the interpolating points to Bezier control points using the transformation matrix going downward, with internal nodes on the tetrahedron, followed by internal nodes on the triangle and finally edge nodes converted to control points.
+3. Convert the interpolating points to Bezier control points using the transformation matrix going downward, with internal nodes on the tetrahedron, followed by internal nodes on the triangle and finally edge nodes converted to control points. Shape blending is used for entities on the boundary (see docs)
 4. Synchronize all part boundaries across cores.
-
-This procedure works reasonably well in parallel. There are still several questions about how often this needs to be done, but once other operations (shape correction, refinement, coarsening), the time spent in the initialization of the curved mesh will be less critical.
-
-
+5. (optional) Attempt to fix all invalid entities.
 
 ## Nektar++
 
