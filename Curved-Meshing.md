@@ -63,15 +63,36 @@ This will work for any interpolating shape, with the object simply snapping to t
 
 For bezier shapes, `changeMeshShape` is done internally. It is as simple as
 
-      crv::BezierCurver bc(mesh,order,blending_order);
-      bc.run();
+    crv::BezierCurver bc(mesh,order,blending_order);
+    bc.run();
+
+where `order` is the order of Bezier shape, and `blending_order` is the order of shape blending to be used (see bezier.tex in docs repo for more info), with `blending_order = 0` resulting in a full bezier representation. 
+
+If blending is used, note that only orders of 1 and 2 exactly preserve linear elements, and that higher than 2, while supported, will take a high-order mesh of linear elements and give strange results.
 
 Shape correction (fixing invalid elements) after curving can be done with
 
     ma::Input* shapeFixer = crv::configureShapeCorrection(mesh);
     crv::adapt(shapeFixer);
 
-`crv countNumberInvalidElements(mesh)` can be used to check for invalid elements, or the shape correction can just be run. There is no current guarantee all invalid elements will be eliminated
+`crv countNumberInvalidElements(mesh)` can be used to check for invalid elements, or the shape correction can just be run. There is no current guarantee all invalid elements will be eliminated, and again, more details are in the tex file mentioned.
+
+There is also a way to convert a mesh from a curved interpolating shape to a Bezier shape.
+
+    apf::changeMeshShape(m,apf::getLagrange(2),true);
+    crv::InterpolatingCurver ic(mesh,2);
+    ic.run();
+    crv::BezierCurver bc(mesh,order,0);
+    bc.run();
+
+Meshes can also easily be changed in order this way (no guarantee the resulting mesh has all valid elements), with
+
+    crv::BezierCurver bc1(mesh,order,0);
+    bc1.run();
+    crv::BezierCurver bc2(mesh,new_order,0);
+    bc2.run();
+
+Going to a higher order is much more accurate than going downward in order, which uses an approximation everywhere.
 
 ## Visualization
 
