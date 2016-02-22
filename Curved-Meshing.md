@@ -39,18 +39,6 @@ The algorithm is as follows for Bezier entities:
 4. Synchronize all part boundaries across cores.
 5. (optional) Attempt to fix all invalid entities.
 
-
-## Tests
-
-There are currently 6 main test files:
-
-* bezierElevation - This tests the elevation functionality, increasing the order of Bezier shapes. Elevation is used mostly for validity and quality assessment, but can also be used to increase the order of a mesh.
-* bezierMesh - This tests the overall functionality of curving a mesh, contains usage and checks increasing and decreasing orders of a mesh
-* bezierMisc - This tests math and ordering used to support bezier functionality
-* bezierRefine - This tests the refinement operations and shape correction
-* bezierSubdivision - This tests subdivision functionality, which is used in refinement and validity and quality assessment
-* bezierValidity - This tests the validity assessment of curved elements, using a mesh that is invalid at certain orders
-
 ## Usage
 
 The main usage is in `crv.h`, the only installed header at this time. Curving the mesh is done using a `MeshCurver` object. For example, to switch to second order lagrange,
@@ -134,6 +122,17 @@ control points are, and what interpolating location their xi corresponds to.
 
 A general approach to looking at invalid elements and determining causes of invalidity is to load the tet mesh with
 `crv::writeCurvedVtuFiles(mesh,apf::Mesh::TET,order+2,"curvedMesh")` and then in Paraview, Threshold by minDetJacobian to look at elements with minDetJacobian < 0. Then switch the data to look at to detJacobian to see the scaled Jacobian determinant in each invalid element.
+
+## Tests
+
+There are currently 6 main test files, which contain examples of code usage:
+
+* bezierElevation - This tests the elevation functionality, increasing the order of Bezier shapes. Elevation is used mostly for validity and quality assessment, but can also be used to increase the order of a mesh.
+* bezierMesh - This tests the overall functionality of curving a mesh, contains usage and checks increasing and decreasing orders of a mesh
+* bezierMisc - This tests math and ordering used to support bezier functionality
+* bezierRefine - This tests the refinement operations and shape correction
+* bezierSubdivision - This tests subdivision functionality, which is used in refinement and validity and quality assessment
+* bezierValidity - This tests the validity assessment of curved elements, using a mesh that is invalid at certain orders
 
 ## Nektar++
 
