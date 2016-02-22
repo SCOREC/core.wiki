@@ -63,6 +63,7 @@ Shape correction (fixing invalid elements) after curving can be done with
     ma::Input* shapeFixer = crv::configureShapeCorrection(mesh);
     crv::adapt(shapeFixer);
 
+Of note is the input parameters `shouldSnap` and `shouldTransferParametric` which should be both true if the geometry file (CAD model) is present.
 `crv countNumberInvalidElements(mesh)` can be used to check for invalid elements, or the shape correction can just be run. There is no current guarantee all invalid elements will be eliminated, and again, more details are in the tex file mentioned.
 
 There is also a way to convert a mesh from a curved interpolating shape to a Bezier shape.
