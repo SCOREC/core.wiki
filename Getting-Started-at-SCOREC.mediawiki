@@ -49,7 +49,9 @@ the next step:
 
 == Git and Github ==
 
-Git is SCOREC's source code repository management program. It is used to synchronize changes made by programmers to and from a central source code repository, as well as individual distributed copies of it. Github is SCOREC's project hosting provider. It provides web pages, wikis, permission control, and activity logs for each SCOREC project, and contains each project's source code repository. Here is the command that will checkout a copy of all the code from git. It is recommended that you run this in your /lore directory on a SCOREC workstation.
+Git is SCOREC's source code repository management program. It is used to synchronize changes made by programmers to and from a central source code repository, as well as individual distributed copies of it. A great interactive tutorial is here https://pcottle.github.io/learnGitBranching/ .
+
+Github is SCOREC's project hosting provider. It provides web pages, wikis, permission control, and activity logs for each SCOREC project, and contains each project's source code repository. Here is the command that will checkout a copy of all the code from git. It is recommended that you run this in your /lore directory on a SCOREC workstation.
 
   git clone https://github.com/SCOREC/core.git core
 
