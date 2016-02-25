@@ -144,3 +144,4 @@ There are currently 6 main test files, which contain examples of code usage:
 ## Work to be done
 * Improve shape correction so ALL invalid elements can be fixed. There is room in coarsening/swapping to tweak these operations to improve their success rate. Repositioning can be examined as well. An optimizer may be necessary at some point.
 * Curved Adaptation is NOT supported for G1 Meshes. This needs to be looked at, but the problem largely stems from that variable order meshes are not supported, and as such G1 triangles on boundary results in the G1 point structure on the interior, and there is no current support for handling the three additional points (probably not hard to implement).
+* Currently, APF Fields do not have their shape written out into the file. As a result, when reading in a quadratic mesh in our format, we cannot distinguish between Lagrange and Bezier shapes.
