@@ -4,7 +4,7 @@ This wiki will describe the current status of curved meshing in CRV, and the cur
 
 ## Documentation
 
-Doxygen exists for all header files in the crv directory, using make doc from the build directory. Mathematical details and other notes and thoughts are in [bezier.tex](https://github.com/SCOREC/docs/tree/master/bezier_notes) which is in the SCOREC/docs repository.
+Doxygen exists for all header files in the crv directory, using make doc from the build directory. Mathematical details and other notes and thoughts are in [bezier.tex](https://github.com/SCOREC/docs/tree/master/bezier_notes) which is in the SCOREC/docs repository. You may want to use pdflatex twice to build the table of contents in the document.
 
 ## Curved Shapes
 
