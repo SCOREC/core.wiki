@@ -58,14 +58,6 @@ where `order` is the order of Bezier shape, and `blending_order` is the order of
 
 If blending is used, note that only orders of 1 and 2 exactly preserve linear elements, and thus only up to that order is currently supported.
 
-Shape correction (fixing invalid elements) after curving can be done with
-
-    ma::Input* shapeFixer = crv::configureShapeCorrection(mesh);
-    crv::adapt(shapeFixer);
-
-Of note is the input parameters `shouldSnap` and `shouldTransferParametric` which should be both true if the geometry file (CAD model) is present.
-`crv countNumberInvalidElements(mesh)` can be used to check for invalid elements, or the shape correction can just be run. There is no current guarantee all invalid elements will be eliminated, and again, more details are in the tex file mentioned.
-
 There is also a way to convert a mesh from a curved interpolating shape to a Bezier shape.
 
     apf::changeMeshShape(m,apf::getLagrange(2),true);
@@ -82,6 +74,17 @@ Meshes can also easily be changed in order this way (no guarantee the resulting 
     bc2.run();
 
 Going to a higher order is much more accurate than going downward in order, which uses an approximation everywhere.
+## Curved Adaptation (Shape Correction)
+
+To fix invalid elements or adapt to sizing fields, extensions of standard operations are implemented: refinement, coarsening, swapping, and repositioning. Repositioning only works for second order meshes.
+
+Shape correction (fixing invalid elements) after curving can be done with
+
+    ma::Input* shapeFixer = crv::configureShapeCorrection(mesh);
+    crv::adapt(shapeFixer);
+
+Of note is the input parameters `shouldSnap` and `shouldTransferParametric` which should be both true if the geometry file (CAD model) is present.
+`crv countNumberInvalidElements(mesh)` can be used to check for invalid elements, or the shape correction can just be run. There is no current guarantee all invalid elements will be eliminated, and again, more details are in the tex file mentioned.
 
 ## Visualization
 
