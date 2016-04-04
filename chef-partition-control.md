@@ -13,9 +13,13 @@ chef's main procedures that require are illustrated below.  Square brackets indi
 
 ## Balance and Split Method Control 
 The following options will give users control over the splitting method, the balancing applied prior to uniform refinement and tetrahedronization, and the balancing method applied before pre-processing.  Default options are in bold.
+
 ```splitMethod``` = {graph,**scorec-rib**,zoltan-rib}
+
 ```isSplitLocal``` = {**true**,false}
+
 ```preAdaptBalanceMethod``` = {**graph**,rib,parma,none}
+
 ```prePhastaBalanceMethod``` = {graph,rib,parma,**parma-gap**,none}
 
 The chef ```preAdaptBalanceMethod``` flag requires a new meshAdapt flag, ```zoltanMethod``` =  {graph, rib} to control the Zoltan pre-balance method.
