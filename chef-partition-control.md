@@ -25,11 +25,11 @@ The following options will give users control over the splitting method, the bal
 The chef ```preAdaptBalanceMethod``` flag requires a new meshAdapt flag, ```zoltanMethod``` =  {graph, rib} to control the Zoltan pre-balance method.
 
 ## Imbalance Target Parameters
-By default the graph and RIB balance and split methods will target a one percent element imbalance.  ParMA's imbalance targets will be controlled through the following parameters:
-```parmaElementImbalance```
-```parmaVtxImbalance```
+By default the graph and RIB balance and split methods will target a one percent element imbalance.  ParMA's imbalance targets will be controlled through the ```parmaElementImbalance``` and ```parmaVtxImbalance```.  Imbalance is defined as maximum part load divided by the average part load.
 
 ## Auxillary ParMA Parameters
 The following parameters provide control over parma with ```prePhastaBalanceMethod``` set to parma or parma-gap.
+
 ```parmaLoops``` - specify how many times ParMA balaning is applied - additional loops can increase quality at the expense of run time
+
 ```parmaVerbosity``` - specify the output level of parma - the higher the value the more output is produced
