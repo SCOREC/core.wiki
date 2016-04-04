@@ -6,8 +6,10 @@ pre-process - the creation of phasta input data structures
 ## Workflow
 chef's main procedures that require are illustrated below.  Square brackets indicate an optional procedure.
 
+```
          |------------Adapt---------|-------Phasta--------|
 [split]  ------->[ UR ] ----> [ tet ] ----->  pre-process 
+```
 
 ## Balance and Split Method Control 
 The following options will give users control over the splitting method, the balancing applied prior to uniform refinement and tetrahedronization, and the balancing method applied before pre-processing.  Default options are in bold.
