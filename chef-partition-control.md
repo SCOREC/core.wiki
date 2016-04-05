@@ -1,14 +1,16 @@
 ## Terminology
 split - increase part count
+
 balance - balance the computational load while reducing inter process communications
+
 pre-process - the creation of phasta input data structures
 
 ## Workflow
 chef's main procedures that require are illustrated below.  Square brackets indicate an optional procedure.
 
 ```
-         |------------Adapt---------|-------Phasta--------|
-[split]  ------->[ UR ] ----> [ tet ] ----->  pre-process 
+|------------Adapt---------|--------------|-------Phasta--------|
+[ UR ] ----> [ tet ] ----->  [split] ---->  pre-process 
 ```
 
 ## Balance and Split Method Control 
