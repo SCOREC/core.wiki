@@ -18,7 +18,7 @@ The following options will give users control over the splitting method, the bal
 
 ```splitMethod``` = {graph,**scorec-rib**,zoltan-rib}
 
-```isSplitLocal``` = {**true**,false}
+```localSplit``` = {**true**,false}
 
 ```preAdaptBalanceMethod``` = {**graph**,rib,parma,none}
 
