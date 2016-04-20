@@ -20,9 +20,9 @@ The following options will give users control over the splitting method, the bal
 
 ```localPtn``` = {**true**,false} 
 
-```preAdaptBalanceMethod``` = {graph,rib,**parma**,none}
+```preAdaptBalanceMethod``` = {graph,zrib,**parma**,none}
 
-```prePhastaBalanceMethod``` = {graph,rib,parma,**parma-gap**,none}
+```prePhastaBalanceMethod``` = {graph,zrib,parma,**parma-gap**,none}
 
 The chef ```preAdaptBalanceMethod``` flag requires a new meshAdapt flag, ```shouldRunPreZoltanRib``` =  {true,false}.  The meshAdapt logic will simply run both graph and rib pre-balancing if both ```shouldRunPreZoltanRib``` and ```shouldRunPreZoltan``` are true.
 
