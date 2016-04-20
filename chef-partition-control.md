@@ -20,7 +20,7 @@ The following options will give users control over the splitting method, the bal
 
 ```localPtn``` = {**true**,false} 
 
-```preAdaptBalanceMethod``` = {**graph**,rib,parma,none}
+```preAdaptBalanceMethod``` = {graph,rib,**parma**,none}
 
 ```prePhastaBalanceMethod``` = {graph,rib,parma,**parma-gap**,none}
 
