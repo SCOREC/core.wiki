@@ -14,11 +14,11 @@ chef's main procedures that require are illustrated below.  Square brackets indi
 ```
 
 ## Balance and Split Method Control 
-The following options will give users control over the splitting method, the balancing applied prior to uniform refinement and tetrahedronization, and the balancing method applied before pre-processing.  Default options are in bold.
+The following options will give users control over the splitting method, the balancing applied prior to uniform refinement and tetrahedronization, and the balancing method applied before pre-processing.  Default options are in bold.  ```partitionMethod``` and ```localPtn``` already existed so we'll keep those names for backward compatibility.
 
-```splitMethod``` = {graph,**scorec-rib**,zoltan-rib}
+```partitionMethod``` = {graph,**scorec-rib**,zoltan-rib}
 
-```localSplit``` = {**true**,false}
+```localPtn``` = {**true**,false} 
 
 ```preAdaptBalanceMethod``` = {**graph**,rib,parma,none}
 
