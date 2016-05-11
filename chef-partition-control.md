@@ -18,7 +18,7 @@ The following options will give users control over the splitting method, the bal
 
 ```partitionMethod``` = {graph,**rib**,zrib}  
 
-```LocalPtn``` = {**true**,false} 
+```LocalPtn``` = {1=**true**,0=false} 
 
 ```preAdaptBalanceMethod``` = {graph,zrib,**parma**,none}
 
