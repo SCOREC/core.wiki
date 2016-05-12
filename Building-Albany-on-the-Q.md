@@ -66,7 +66,7 @@ for building Albany
 
 <pre>
 # Modify these paths for your system.
-TOOLS=/gpfs/u/home/PGES/PGESgnzw/scratch/trilinos/tpls
+TOOLS=/gpfs/u/home/PGES/PGESgnzw/barn-share/tpls
 TRILINSTALLDIR=../install
 BOOSTDIR=$TOOLS
 NETCDFDIR=$TOOLS
