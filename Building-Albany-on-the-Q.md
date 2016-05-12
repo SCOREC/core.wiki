@@ -3,77 +3,54 @@ Albany on the Blue Gene Q (AMOS) in the
 PGES directory. Trilinos third party
 libraries (TPLs) are already installed
 in the PGES project, so the installation
-of those will not be covered. Because
-the Q is a closed network, we will be
-pushing local Trilinos / Albany / and
-core repositories from SCOREC workstations
-to the Q to easily maintain up-to-date
-versions of the software. 
+of those will not be covered.
 
-## Create bare git repositories on the Q
-Log onto the Blue Gene Q
+## Getting git to work on the Q
+If you haven't already done so, modify your
+~/.bash_profile script to include the
+following two lines
 <pre>
-ssh USER@lp02.ccni.rpi.edu
-ssh q
+export http_proxy=http://proxy:8888
+export https_proxy=$http_proxy
 </pre>
-and cd into your scratch directory
-<pre>
-cd scratch
-</pre>
-Create three bare repositories for Trilinos,
-Albany, and core, respectively
-<pre>
-git init --bare Trilinos.git
-git init --bare Albany.git
-git init --bare core.git
-</pre>
+Log out and then back onto the Q if you've
+just added these lines
 
 ## Get the necessary software
-On a SCOREC workstation, cd into a working
-directory of your choosing and obtain
-Trilinos, Albany, and SCOREC/core by typing
+We will need to grab the Trilinos, Albany, and SCOREC repositories
+from GitHub. We'll start with the Trilinos repository
+cd ~/scratch
 <pre>
-git clone https://github.com/trilinos/Trilinos.git
-git clone https://github.com/gahansen/Albany.git
-git clone https://github.com/SCOREC/core.git
-</pre>
-Cloning Trilinos and Albany will take while,
-so do be patient.
-
-Now we are going to add
-[remote repositories](https://help.github.com/articles/about-remote-repositories/)
-to each of these newly cloned repositories
-
-<pre>
-cd Trilinos
-git remote add cci USER@lp02.ccni.rpi.edu:scratch/Trilinos.git
-cd ../Albany
-git remote add cci USER@lp02.ccni.rpi.edu:scratch/Albany.git
-cd ../core
-git remote add cci USER@lp02.ccni.rpi.edu:scratch/core.git
+mkdir trilinos
+cd trilinos
+git clone https://github.com/trilinos/Trilinos.git src
 </pre>
 
-Now that we have remote repositories added to our local
-repositories, we are going to push up-to-date versions to the
-remote repository (the repository created on the Q)
+Next we will want to grab the SCOREC/core repository and place
+it inside the trilinos src directory
 <pre>
-cd ../Trilinos
-git pull
-git push cci master
-cd ../Albany
-git pull
-git push cci master
-cd ../core
-git pull
-git push cci master
+cd ~/scratch/trilinos/src
+git clone https://github.com/SCOREC/core.git SCOREC
 </pre>
 
-## build Trillions
-Log back onto the Q and cd into ~/scratch.
+Finally, we will want to grab the Albany repository
 <pre>
-git clone Trilinos.git
-cd Trilinos
-git clone ../core.git SCOREC
+cd ~/scratch
+git clone https://github.com/gahansen/Albany.git albany
+</pre>
+
+## Load some useful modules
+Before configuring and building the software, it will be
+useful to load some modules
+<pre>
+module load gnu-4.7.2
+module load cmake/3.0.0
+module load bzip2/gnu-4.7.2
+</pre>
+
+## Configure and build Trilinos
+<pre>
+cd ~/scratch/trilinos
 mkdir build
 cd build
 **make configTrilinos.sh**
@@ -89,34 +66,33 @@ for building Albany
 
 <pre>
 # Modify these paths for your system.
-TOOLS=/gpfs/u/home/PGES/PGESgnzw/barn-shared/tpls
-TRILINSTALLDIR=../install-trilinos
+TOOLS=/gpfs/u/home/PGES/PGESgnzw/scratch/trilinos/tpls
+TRILINSTALLDIR=../install
 BOOSTDIR=$TOOLS
 NETCDFDIR=$TOOLS
 HDF5DIR=$TOOLS
 ZLIBDIR=$TOOLS
-SUPERLUDIR=$TOOLS/superlu
+SUPERLUDIR=$TOOLS
 PARMETISDIR=$TOOLS
 BLASDIR=$TOOLS
 LAPACKDIR=$TOOLS
 HAVE_LL=ON
 
-rm -f CMakeCache.txt;
-
 cmake \
- -D Trilinos_DISABLE_ENABLED_FORWARD_DEP_PACKAGES=ON \
  -D CMAKE_INSTALL_PREFIX:PATH=${TRILINSTALLDIR} \
  -D CMAKE_BUILD_TYPE:STRING=NONE \
- -D TPL_ENABLE_MPI:BOOL=ON \
  -D CMAKE_C_FLAGS:STRING="-O2 -g" \
  -D CMAKE_CXX_FLAGS:STRING="-O2 -g -Wno-deprecated-declarations -Wno-sign-compare" \
- -D Trilinos_EXTRA_LINK_FLAGS:STRING="-ldl" \
  -D CMAKE_VERBOSE_MAKEFILE:BOOL=OFF \
  -D BUILD_SHARED_LIBS:BOOL=OFF \
- -D Trilinos_ENABLE_SECONDARY_TESTED_CODE:BOOL=OFF \
 \
+ -D Trilinos_EXTRA_LINK_FLAGS:STRING="-ldl -lgfortran" \
  -D Trilinos_ENABLE_ALL_PACKAGES:BOOL=OFF \
  -D Trilinos_WARNINGS_AS_ERRORS_FLAGS:STRING="" \
+ -D Trilinos_ENABLE_SECONDARY_TESTED_CODE:BOOL=OFF \
+ -D Trilinos_ENABLE_EXPORT_MAKEFILES:BOOL=OFF \
+ -D Trilinos_ASSERT_MISSING_PACKAGES:BOOL=OFF \
+\
  -D Trilinos_ENABLE_Teuchos:BOOL=ON \
  -D Trilinos_ENABLE_Shards:BOOL=ON \
  -D Trilinos_ENABLE_Sacado:BOOL=ON \
@@ -130,72 +106,84 @@ cmake \
  -D Trilinos_ENABLE_ML:BOOL=ON \
  -D Trilinos_ENABLE_Phalanx:BOOL=ON \
  -D Trilinos_ENABLE_Intrepid:BOOL=ON \
+ -D Trilinos_ENABLE_Intrepid2:BOOL=ON \
  -D Trilinos_ENABLE_NOX:BOOL=ON \
  -D Trilinos_ENABLE_Stratimikos:BOOL=ON \
  -D Trilinos_ENABLE_Thyra:BOOL=ON \
  -D Trilinos_ENABLE_Rythmos:BOOL=ON \
- -D Trilinos_ENABLE_MOOCHO:BOOL=ON \
  -D Trilinos_ENABLE_Stokhos:BOOL=ON \
  -D Trilinos_ENABLE_Piro:BOOL=ON \
  -D Trilinos_ENABLE_Teko:BOOL=ON \
-\
  -D Trilinos_ENABLE_STKIO:BOOL=ON \
  -D Trilinos_ENABLE_STKMesh:BOOL=ON \
- -D TPL_ENABLE_Boost:BOOL=ON \
- -D Boost_INCLUDE_DIRS:FILEPATH="$BOOSTDIR/include" \
- -D Boost_LIBRARY_DIRS:FILEPATH="$BOOSTDIR/lib" \
- -D TPL_ENABLE_BoostLib:BOOL=ON \
- -D BoostLib_INCLUDE_DIRS:FILEPATH="$BOOSTDIR/include" \
- -D BoostLib_LIBRARY_DIRS:FILEPATH="$BOOSTDIR/lib" \
-\
  -D Trilinos_ENABLE_SEACAS:BOOL=ON \
- -D TPL_ENABLE_X11:BOOL=OFF \
- -D TPL_ENABLE_Matio:BOOL=OFF \
  -D Trilinos_ENABLE_SEACASIoss:BOOL=ON \
  -D Trilinos_ENABLE_SEACASExodus:BOOL=ON \
- -D TPL_ENABLE_Netcdf:BOOL=ON \
- -D Netcdf_INCLUDE_DIRS:PATH="$NETCDFDIR/include" \
- -D Netcdf_LIBRARY_DIRS:PATH="$NETCDFDIR/lib" \
- -D TPL_Netcdf_LIBRARIES:STRING="$NETCDFDIR/lib64/libnetcdf.a;$HDF5DIR/lib/libhdf5_hl.a;$HDF5DIR/lib/libhdf5.a;$ZLIBDIR/lib/libz.a" \
- -D TPL_ENABLE_HDF5:BOOL=ON \
- -D HDF5_INCLUDE_DIRS:PATH="$HDF5DIR/include" \
- -D HDF5_LIBRARY_DIRS:PATH="$HDF5DIR/lib" \
- -D TPL_HDF5_LIBRARIES:STRING="$HDF5DIR/lib/libhdf5.a;$ZLIBDIR/lib/libz.a" \
- -D TPL_ENABLE_Zlib:STRING=ON \
- -D Zlib_INCLUDE_DIRS:PATH="$ZLIBDIR/include" \
- -D Zlib_LIBRARY_DIRS:PATH="$ZLIBDIR/lib" \
-\
- -D TPL_ENABLE_BLAS:STRING=ON \
- -D TPL_BLAS_LIBRARIES:FILEPATH="$BLASDIR/lib/libblas.a" \
- -D TPL_ENABLE_LAPACK:STRING=ON \
- -D TPL_LAPACK_LIBRARIES:FILEPATH="$LAPACKDIR/lib/liblapack.a" \
-\
  -D Trilinos_ENABLE_Tpetra:BOOL=ON \
  -D Trilinos_ENABLE_Kokkos:BOOL=ON \
  -D Trilinos_ENABLE_Ifpack2:BOOL=ON \
  -D Trilinos_ENABLE_Amesos2:BOOL=ON \
  -D Trilinos_ENABLE_Zoltan2:BOOL=ON \
  -D Trilinos_ENABLE_MueLu:BOOL=ON \
+ -D Trilinos_ENABLE_SCOREC:BOOL=ON \
+\
  -D Amesos2_ENABLE_KLU2:BOOL=ON \
 \
- -D Trilinos_ENABLE_SCOREC:BOOL=ON \
  -D PCU_COMPRESS:BOOL=ON \
  -D SCOREC_DISABLE_STRONG_WARNINGS:BOOL=ON \
- -D Trilinos_ENABLE_EXPORT_MAKEFILES:BOOL=OFF \
- -D Trilinos_ASSERT_MISSING_PACKAGES:BOOL=OFF \
+\
+ -D Zoltan_ENABLE_ULLONG_IDS:BOOL=ON \
+\
+ -D Teuchos_ENABLE_LONG_LONG_INT:BOOL=$HAVE_LL \
+\
+ -D TPL_ENABLE_MPI:BOOL=ON \
+\
+ -D TPL_ENABLE_Boost:BOOL=ON \
+ -D Boost_INCLUDE_DIRS:FILEPATH="$BOOSTDIR/include" \
+ -D Boost_LIBRARY_DIRS:FILEPATH="$BOOSTDIR/lib" \
+\
+ -D TPL_ENABLE_BoostLib:BOOL=ON \
+ -D BoostLib_INCLUDE_DIRS:FILEPATH="$BOOSTDIR/include" \
+ -D BoostLib_LIBRARY_DIRS:FILEPATH="$BOOSTDIR/lib" \
+\
+ -D TPL_ENABLE_Netcdf:BOOL=ON \
+ -D Netcdf_INCLUDE_DIRS:PATH="$NETCDFDIR/include" \
+ -D Netcdf_LIBRARY_DIRS:PATH="$NETCDFDIR/lib" \
+ -D TPL_Netcdf_LIBRARIES:STRING="$NETCDFDIR/lib/libnetcdf.a;$HDF5DIR/lib/libhdf5_hl.a;$HDF5DIR/lib/libhdf5.a;$ZLIBDIR/
+lib/libz.a" \
+\
+ -D TPL_ENABLE_HDF5:BOOL=ON \
+ -D HDF5_INCLUDE_DIRS:PATH="$HDF5DIR/include" \
+ -D HDF5_LIBRARY_DIRS:PATH="$HDF5DIR/lib" \
+ -D TPL_HDF5_LIBRARIES:STRING="$HDF5DIR/lib/libhdf5.a;$ZLIBDIR/lib/libz.a" \
+\
+ -D TPL_ENABLE_Zlib:STRING=ON \
+ -D Zlib_INCLUDE_DIRS:PATH="$ZLIBDIR/include" \
+ -D Zlib_LIBRARY_DIRS:PATH="$ZLIBDIR/lib" \
+\
+ -D TPL_ENABLE_SuperLU:STRING=ON \
+ -D SuperLU_INCLUDE_DIRS:PATH="$SUPERLUDIR/include" \
+ -D SuperLU_LIBRARY_DIRS:PATH="$SUPERLUDIR/lib" \
+\
+ -D TPL_ENABLE_BLAS:STRING=ON \
+ -D TPL_BLAS_LIBRARIES:FILEPATH="$BLASDIR/lib64/libblas.a" \
+ -D TPL_ENABLE_LAPACK:STRING=ON \
+ -D TPL_LAPACK_LIBRARIES:FILEPATH="$LAPACKDIR/lib64/liblapack.a" \
 \
  -D TPL_ENABLE_ParMETIS:STRING=ON \
  -D ParMETIS_INCLUDE_DIRS:PATH="$PARMETISDIR/include" \
  -D ParMETIS_LIBRARY_DIRS:PATH="$PARMETISDIR/lib" \
+\
  -D TPL_ENABLE_METIS:STRING=ON \
  -D METIS_INCLUDE_DIRS:PATH="$PARMETISDIR/include" \
  -D METIS_LIBRARY_DIRS:PATH="$PARMETISDIR/lib" \
- -D Zoltan_ENABLE_ULLONG_IDS:BOOL=ON \
- -D Teuchos_ENABLE_LONG_LONG_INT:BOOL=$HAVE_LL \
+\
+ -D TPL_ENABLE_X11:BOOL=OFF \
+ -D TPL_ENABLE_Matio:BOOL=OFF \
 \
  -D Trilinos_ENABLE_EXPLICIT_INSTANTIATION:BOOL=ON \
  -D Tpetra_INST_FLOAT=OFF \
- -D Tpetra_INST_INT_INT=ON \
+ -D Tpetra_INST_INT_INT=OFF \
  -D Tpetra_INST_DOUBLE=ON \
  -D Tpetra_INST_COMPLEX_FLOAT=OFF \
  -D Tpetra_INST_COMPLEX_DOUBLE=OFF \
@@ -203,14 +191,13 @@ cmake \
  -D Tpetra_INST_INT_UNSIGNED=OFF \
  -D Tpetra_INST_INT_LONG_LONG=$HAVE_LL \
 \
- ..
+ ../src
 </pre>
 
-## build Albany
+## Configure and build Albany
 <pre>
-cd ~/scratch
-git clone Albany.git
-cd Albany
+cd ~/scratch/albany
+mkdir build
 cd build
 ** make configAlbany.sh **
 chmod +x configAlbany.sh
