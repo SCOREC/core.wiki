@@ -11,3 +11,4 @@ Host uploadPumiTarball
 ```
 cat new_meshes.tar.gz | ssh uploadPumiTarball
 ```
+4. Email **ibaned** so he can update the nightly directory
