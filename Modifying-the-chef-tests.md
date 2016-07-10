@@ -1,7 +1,7 @@
 ## Changing chef input files
 0. starting with a clean ```meshes``` directory
 1. edit the ```.inp``` files as needed in ```meshes```
-2. back this directory up to ```modified-inp```
+2. ```cp -r meshes modified-inp```
 3. run the test
 4. if all tests pass then 
  0. ```rm -rf meshes``` 
