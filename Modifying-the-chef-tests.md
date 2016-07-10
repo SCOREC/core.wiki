@@ -8,7 +8,10 @@
  1. ```cp -r modified-inp meshes```
  2. ```tar czf pumi_test_meshes.tar.gz meshes```
  3. [upload the tarball](https://github.com/SCOREC/core/wiki/Uploading-Test-Meshes)
-5. if mesh comparison tests fail
- 0. copy the meshes directory to ```meshes_working```
- 1. restore the 'modified-inp' meshes directory
- 2. copy the new 'good' outputs to a clean tarball (no outputs)ehhh, that got broken...i'm going to put the sequence on our wiki
+5. if a mesh comparison test fails
+ 0. check if the newly generated mesh is correct
+ 1. ```cp -r meshes meshes_working```
+ 2. ```cp -r modified-inp meshes```
+ 3. copy the newly generated mesh to ```meshes/phasta/path/to/test/good_mesh```
+ 4. ```cp -r meshes modified-inp-and-mesh```
+ 5. goto 3
