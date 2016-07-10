@@ -7,19 +7,19 @@
  * ```ctest``` 
 4. if all tests pass then 
  0. delete the dirty directory 
-  * ```rm -rf meshes``` 
+   * ```rm -rf meshes``` 
  1. restore the clean directory 
-  * ```cp -r modified-inp meshes```
+   * ```cp -r modified-inp meshes```
  2. create the tarball 
-  * ```tar czf pumi_test_meshes.tar.gz meshes```
+   * ```tar czf pumi_test_meshes.tar.gz meshes```
  3. [upload the tarball](https://github.com/SCOREC/core/wiki/Uploading-Test-Meshes)
 5. if a mesh comparison test fails
  0. check if the newly generated mesh is correct
  1. backup the dirty directory 
-  * ```cp -r meshes meshes_dirty```
+   * ```cp -r meshes meshes_dirty```
  2. restore the clean directory 
-  * ```cp -r modified-inp meshes```
+   * ```cp -r modified-inp meshes```
  3. copy the newly generated mesh from ```meshes_dirty/phasta/path/to/test/*out_mesh``` to ```meshes/phasta/path/to/test/good_mesh```
  4. backup the clean directory
-  * ```cp -r meshes modified-inp-and-mesh```
+   * ```cp -r meshes modified-inp-and-mesh```
  5. goto 4
