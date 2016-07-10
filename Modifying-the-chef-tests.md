@@ -14,4 +14,4 @@
  2. ```cp -r modified-inp meshes```
  3. copy the newly generated mesh to ```meshes/phasta/path/to/test/good_mesh```
  4. ```cp -r meshes modified-inp-and-mesh```
- 5. goto 3
+ 5. goto 4
