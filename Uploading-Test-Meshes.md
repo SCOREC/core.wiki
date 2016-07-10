@@ -1,4 +1,4 @@
-1. Contact @cwsmith for permission
+1. Contact **cwsmith** for permission
 2. Add the following to your `~/.ssh/config` file:
 ```
 Host uploadPumiTarball
