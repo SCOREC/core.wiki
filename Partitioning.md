@@ -14,7 +14,7 @@ The `method` argument sets Zoltan's partitioning algorithm.  The following optio
 * `hg` for hyper-graph
 * `pmetis` for ParMETIS (see below for options)
 
-The `approach` argument controls the application of the selected partitioning algorithm.  The following options are available [see the Zoltan Manual](http://www.cs.sandia.gov/zoltan/ug_html/ug_alg_parmetis.html):
+The `approach` argument controls the application of the selected partitioning algorithm.  The following options are available ([see the Zoltan Manual](http://www.cs.sandia.gov/zoltan/ug_html/ug_alg_parmetis.html)):
 * `ptn` partition without consideration of the initial distribution
 * `reptn` limit the migration costs to build the new partition
 * `refine` reduces the cut weight
