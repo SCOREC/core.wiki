@@ -16,13 +16,13 @@ chef's main procedures that require are illustrated below.  Square brackets indi
 ## Balance and Split Method Control 
 The following options will give users control over the splitting method, the balancing applied prior to uniform refinement and tetrahedronization, and the balancing method applied before pre-processing.  Default options are in bold.  ```partitionMethod``` and ```LocalPtn``` already existed so we'll keep those names for backward compatibility.  Note, ```rib``` is SCOREC's RIB and ```zrib``` is Zoltan's RIB.
 
-```partitionMethod``` = {graph,**rib**,zrib}  
+```partitionMethod``` {graph,**rib**,zrib}  
 
-```LocalPtn``` = {1=**true**,0=false} 
+```LocalPtn``` {1=**true**,0=false} 
 
-```preAdaptBalanceMethod``` = {graph,zrib,**parma**,none}
+```preAdaptBalanceMethod``` {graph,zrib,**parma**,none}
 
-```prePhastaBalanceMethod``` = {graph,zrib,parma,**parma-gap**,none}
+```prePhastaBalanceMethod``` {graph,zrib,parma,**parma-gap**,none}
 
 The chef ```preAdaptBalanceMethod``` flag requires a new meshAdapt flag, ```shouldRunPreZoltanRib``` =  {true,false}.  The meshAdapt logic will simply run both graph and rib pre-balancing if both ```shouldRunPreZoltanRib``` and ```shouldRunPreZoltan``` are true.
 
