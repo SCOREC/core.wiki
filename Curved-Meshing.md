@@ -127,6 +127,10 @@ control points are, and what interpolating location their xi corresponds to.
 A general approach to looking at invalid elements and determining causes of invalidity is to load the tet mesh with
 `crv::writeCurvedVtuFiles(mesh,apf::Mesh::TET,order+2,"curvedMesh")` and then in Paraview, Threshold by minDetJacobian to look at elements with minDetJacobian < 0. Then switch the data to look at to detJacobian to see the scaled Jacobian determinant in each invalid element.
 
+## Visualization Examples
+
+For starters, let's say we have a second-order Tet mesh. Using apf::writeVtkFiles we can write a vtk-file which in addition to showing the vertex nodes also shows the mid-edge nodes. So, instead of straight sided Tets, we will have Tets with broken edges, e.g. see the images below.
+
 ## Tests
 
 There are currently 6 main test files, which contain examples of code usage:
