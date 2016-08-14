@@ -130,6 +130,12 @@ A general approach to looking at invalid elements and determining causes of inva
 ## Visualization Examples
 
 For example, assume that we have a second-order Tet Mesh. Using `apf::writeVtkFiles` we can write a vtk-file which in addition to showing the vertex nodes also shows the mid-edge nodes. So, instead of straight sided Tets, we will have Tets with broken edges, e.g. the following image shows a straight-sided Tet along with a 10-point Tet in Paraview. 
+![linear_tet](linear.url)
+![quadratic_tet](quadratic.url)
+
+As can be seen in the figures, even though Paraview shows the mid-edge nodes in the case of quadratic elements, it does not have the capability to actually visualize curved edges and faces. Hence the reason for the curved visualization tools described in the previous section. The following figure shows the same quadratic element, but with different subdivision levels, to better visualize the curved edges and faces.
+
+![quadratic_tet_curved](quadratic_curved.url)  
 
 ## Tests
 
