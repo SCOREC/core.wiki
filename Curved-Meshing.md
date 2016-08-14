@@ -129,7 +129,7 @@ A general approach to looking at invalid elements and determining causes of inva
 
 ## Visualization Examples
 
-For starters, let's say we have a second-order Tet mesh. Using apf::writeVtkFiles we can write a vtk-file which in addition to showing the vertex nodes also shows the mid-edge nodes. So, instead of straight sided Tets, we will have Tets with broken edges, e.g. see the images below.
+For example, assume that we have a second-order Tet Mesh. Using `apf::writeVtkFiles` we can write a vtk-file which in addition to showing the vertex nodes also shows the mid-edge nodes. So, instead of straight sided Tets, we will have Tets with broken edges, e.g. the following image shows a straight-sided Tet along with a 10-point Tet in Paraview. 
 
 ## Tests
 
