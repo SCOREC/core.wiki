@@ -56,7 +56,8 @@ For bezier shapes, `changeMeshShape` is done internally. It is as simple as
 
 where `order` is the order of Bezier shape, and `blending_order` is the order of shape blending to be used (see bezier.tex in docs repo for more info), with `blending_order = 0` resulting in a full bezier representation. 
 
-If blending is used, note that only orders of 1 and 2 exactly preserve linear elements, and thus only up to that order is currently supported.
+If blending is used, note that only orders of 1 and 2 exactly preserve linear ![linear_tet](linear.url)
+![quadratic_tet](quadratic.url)elements, and thus only up to that order is currently supported.
 
 There is also a way to convert a mesh from a curved interpolating shape to a Bezier shape.
 
@@ -130,12 +131,12 @@ A general approach to looking at invalid elements and determining causes of inva
 ## Visualization Examples
 
 For example, assume that we have a second-order Tet Mesh. Using `apf::writeVtkFiles` we can write a vtk-file which in addition to showing the vertex nodes also shows the mid-edge nodes. So, instead of straight sided Tets, we will have Tets with broken edges, e.g. the following image shows a straight-sided Tet along with a 10-point Tet in Paraview. 
-![linear_tet](linear.url)
-![quadratic_tet](quadratic.url)
+
+![Linear_vs_Quadratic](https://github.com/SCOREC/core/wiki/images/curved_visualization/paraview_linear_quadratic_comparision.svg.png)
 
 As can be seen in the figures, even though Paraview shows the mid-edge nodes in the case of quadratic elements, it does not have the capability to actually visualize curved edges and faces. Hence the reason for the curved visualization tools described in the previous section. The following figure shows the same quadratic element, but with different subdivision levels, to better visualize the curved edges and faces.
 
-![quadratic_tet_curved](quadratic_curved.url)  
+![Face_Subdivision](https://github.com/SCOREC/core/wiki/images/curved_visualization/curved_face_subdivision.svg.png) 
 
 ## Tests
 
