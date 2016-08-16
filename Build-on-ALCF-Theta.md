@@ -14,3 +14,24 @@ cmake \
 -DCMAKE_CXX_FLAGS="-O2 -static " \
 ..
 ```
+
+## Zoltan
+
+```
+#!/bin/bash -ex
+unset CXXCPP
+../configure \
+--prefix=$1 \
+--with-parmetis \
+--with-parmetis-libdir=$PARMETIS_INSTALL_DIR/lib \
+--with-parmetis-incdir=$PARMETIS_INSTALL_DIR/include \
+--enable-mpi \
+--disable-examples \
+--host=x86_64-unknown-linux-gnu \
+--with-gnumake \
+--with-id-type=ulong \
+CXXCPP='CC -E ' \
+FC=ftn \
+CC=cc \
+CXX=CC
+```
