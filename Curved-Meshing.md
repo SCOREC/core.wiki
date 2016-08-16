@@ -56,8 +56,7 @@ For bezier shapes, `changeMeshShape` is done internally. It is as simple as
 
 where `order` is the order of Bezier shape, and `blending_order` is the order of shape blending to be used (see bezier.tex in docs repo for more info), with `blending_order = 0` resulting in a full bezier representation. 
 
-If blending is used, note that only orders of 1 and 2 exactly preserve linear ![linear_tet](linear.url)
-![quadratic_tet](quadratic.url)elements, and thus only up to that order is currently supported.
+If blending is used, note that only orders of 1 and 2 exactly preserve linear elements, and thus only up to that order is currently supported.
 
 There is also a way to convert a mesh from a curved interpolating shape to a Bezier shape.
 
