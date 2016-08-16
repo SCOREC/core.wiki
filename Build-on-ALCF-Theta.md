@@ -1,3 +1,15 @@
+## Setup
+
+Using Intel Compilers and MPICH (currently the only MPI choice available through modules).
+
+```
+Currently Loaded Modulefiles:
+  1) modules/3.2.10.4                  5) craype/2.5.6                      9) pmi/5.0.10-1.0000.11050.0.0.ari  13) job/1.5.5-3.58                   17) atp/2.0.2
+  2) eswrap/2.0.9-2.1                  6) cray-libsci/16.07.1              10) dmapp/7.1.0-12.37                14) dvs/2.7_0.9.0-2.148              18) PrgEnv-intel/6.0.3
+  3) intel/16.0.3.210                  7) udreg/2.3.2-4.6                  11) gni-headers/5.0.7-3.1            15) alps/6.1.6-20.1                  19) craype-mic-knl
+  4) craype-network-aries              8) ugni/6.0.12-2.1                  12) xpmem/0.1-4.5                    16) rca/1.0.0-6.21                   20) cray-mpich/7.4.2
+```
+
 ## ParMETIS
 
 ````
@@ -44,4 +56,3 @@ make CC=cc clean
 make bzip2 CC=cc CFLAGS="$flags"
 make install PREFIX=$prefix
 ```
-
