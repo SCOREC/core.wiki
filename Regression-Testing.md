@@ -1,10 +1,10 @@
 Testing is crucial to developing reliable software.
 SCOREC/core testing comes in two main forms:
 1. Regression tests that developers are encouraged
-to run locally on their own machines after making
-changes.
+   to run locally on their own machines after making
+   changes.
 2. Nightly testing which runs those same regression
-tests and more.
+   tests and more.
 
 ## CTest and CDash
 
@@ -60,6 +60,7 @@ like a repository:
   i.e. there should be no ambiguity about which files to use.
 * With proper access controls, users should be able to change
   the mesh files as needed to reflect changes in the software.
+
 However, here are some reasons why it would be bad to
 put them in today's source code repositories:
 * Mesh files are large, typically consuming orders of magnitude
