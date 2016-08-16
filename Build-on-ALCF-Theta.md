@@ -1,6 +1,6 @@
 ## Setup
 
-Using Intel Compilers and MPICH (currently the only MPI choice available through modules).
+Using Intel Compilers and MPICH (currently the only MPI choice available through modules) and Ben's cmake build (`/gpfs/theta-fs1/projects/UnsAdaptCFD_tesp/kjansen/cmake/v3.6.1/bin`).
 
 ```
 Currently Loaded Modulefiles:
