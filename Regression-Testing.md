@@ -1,5 +1,6 @@
 Testing is crucial to developing reliable software.
 SCOREC/core testing comes in two main forms:
+
 1. Regression tests that developers are encouraged
    to run locally on their own machines after making
    changes.
