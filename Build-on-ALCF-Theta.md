@@ -35,3 +35,13 @@ FC=ftn \
 CC=cc \
 CXX=CC
 ```
+
+## BZip2
+
+```
+flags="-Wall -Winline -O2 -g -D_FILE_OFFSET_BITS=64 "
+make CC=cc clean
+make bzip2 CC=cc CFLAGS="$flags"
+make install PREFIX=$prefix
+```
+
