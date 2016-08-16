@@ -44,7 +44,7 @@ Specifically, the `add_test` command [creates a test][7].
 We have also created our own `mpi_test` command which
 handles two things:
 * MPI parallel tests
-* Running the Valgrind memory bug detector
+* Running the [Valgrind][19] memory bug detector
 
 ## Test Meshes
 
@@ -202,3 +202,4 @@ the result back sometime near the weekend.
 [17]: https://github.com/SCOREC/core/blob/master/cdash/nightly.cmake
 [18]: http://www.coverity.com/
 [18]: https://scan.coverity.com/
+[19]: http://valgrind.org/
