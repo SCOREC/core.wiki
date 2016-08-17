@@ -58,3 +58,22 @@ make CC=cc clean
 make bzip2 CC=cc CFLAGS="$flags"
 make install PREFIX=$prefix
 ```
+
+## Core
+
+```
+#!/bin/bash -ex
+export CMAKE_PREFIX_PATH=/lus/theta-fs0/home/cwsmith/develop/deps/install-intel:$CMAKE_PREFIX_PATH
+flags="-O3 -Wall"
+cmake \
+-DCMAKE_C_FLAGS="${flags} " \
+-DCMAKE_CXX_FLAGS="${flags} " \
+-DCMAKE_CXX_LINK_FLAGS="${flags} " \
+-DCMAKE_CXX_COMPILER=CC \
+-DCMAKE_C_COMPILER=cc \
+-DENABLE_ZOLTAN=ON \
+-DPCU_COMPRESS=ON \
+-DMDS_SET_MAX=1024 \
+-DMDS_ID_TYPE=long \
+../
+```
