@@ -61,6 +61,7 @@ make install PREFIX=$prefix
 
 ## Core
 
+cmake configuration script using Intel compilers `doConfigureIntel.sh`
 ```
 #!/bin/bash -ex
 export CMAKE_PREFIX_PATH=/lus/theta-fs0/home/cwsmith/develop/deps/install-intel:$CMAKE_PREFIX_PATH
@@ -75,5 +76,25 @@ cmake \
 -DPCU_COMPRESS=ON \
 -DMDS_SET_MAX=1024 \
 -DMDS_ID_TYPE=long \
+-DMPIRUN=/lus/theta-fs0/home/cwsmith/develop/core/runTheta.sh \
+-DMPIRUN_PROCFLAG="" \
+-DIS_TESTING=True \
+-DMESHES=/lus/theta-fs0/home/cwsmith/develop/meshes \
 ../
+```
+
+cobalt job submission script for ctest `submitCtest.sh`
+```
+#!/bin/bash -ex
+rundir=/lus/theta-fs0/home/cwsmith/develop/core/buildintel
+qsub --cwd $rundir -q cache-quad -n 1 -t 10 -A UnsAdaptCFD_tesp /lus/theta-fs0/home/cwsmith/tools/cmake/v3.6.1/bin/ctest -VV
+```
+
+cray job execution script for each test
+```
+#!/bin/bash -x
+processes=$1
+exe=$2
+myparam=${@:3}
+aprun -n $processes -N $processes -j 1 $exe $myparam
 ```
