@@ -109,4 +109,81 @@ The following tests FAILED:
           5 - bezierMisc (Failed)  
           6 - bezierRefine (Failed)  
           8 - bezierValidity (Failed)
+
+test 5
+      Start  5: bezierMisc
+
+5: Test command: /lus/theta-fs0/home/cwsmith/develop/core/runTheta.sh "1" "./bezierMisc"
+5: Test timeout computed to be: 1500 
+5: + processes=1
+5: + exe=./bezierMisc
+5: + myparam=
+5: + aprun -n 1 -N 1 -j 1 ./bezierMisc
+5: bezierMisc: /lus/theta-fs0/home/cwsmith/develop/core/test/bezierMisc.cc:158: void testMatrixInverse(): Assertion `fabs(AiQR(i,j) - a_invdata[i][j]) < 1e-14' failed.
+5: _pmiu_daemon(SIGCHLD): [NID 03044] [c3-1c2s9n0] [Thu Aug 18 19:41:37 2016] PE RANK 0 exit signal Aborted
+5: Application 1583631 exit codes: 134
+5: Application 1583631 resources: utime ~0s, stime ~1s, Rss ~11228, inblocks ~0, outblocks ~0
+ 5/68 Test  #5: bezierMisc .......................***Failed    5.39 sec
+
+
+test 6
+      Start  6: bezierRefine
+
+6: Test command: /lus/theta-fs0/home/cwsmith/develop/core/runTheta.sh "1" "./bezierRefine"
+6: Test timeout computed to be: 1500
+6: + processes=1
+6: + exe=./bezierRefine
+6: + myparam=
+6: + aprun -n 1 -N 1 -j 1 ./bezierRefine
+6: mesh verified in 0.000122 seconds
+6:
+6: MeshAdapt: version 2.0 !
+6:
+6: MeshAdapt: iteration 0
+6:
+6: MeshAdapt: refined 5 edges in 0.000260 seconds
+6:
+6: MeshAdapt: snapped in 0.000186 seconds: 2 targets, 2 non-layer snaps
+6:
+6: MeshAdapt: bad shapes down from 1 to 0 in 0.000210 seconds
+6:
+6: MeshAdapt: worst element quality is 7.500000e-01
+
+... //omitted
+
+6: MeshAdapt: Swapped 0 bad edges in 0.265236 seconds
+6:
+6: MeshAdapt: worst element quality is -7.993898e-01
+6:
+6: MeshAdapt: mesh adapted in 0.368478 seconds
+6: number of tet 8 hex 0 prism 0 pyramid 0
+6: mesh entity counts: v 10 e 25 f 24 r 8
+6: bezierRefine: /lus/theta-fs0/home/cwsmith/develop/core/test/bezierRefine.cc:272: void test3D(): Assertion `numinvalid == 0' failed.
+6: _pmiu_daemon(SIGCHLD): [NID 03044] [c3-1c2s9n0] [Thu Aug 18 19:41:45 2016] PE RANK 0 exit signal Aborted
+6: Application 1583632 exit codes: 134
+6: Application 1583632 resources: utime ~3s, stime ~1s, Rss ~14636, inblocks ~0, outblocks ~0
+ 6/68 Test  #6: bezierRefine .....................***Failed    8.57 sec
+
+test 8
+      Start  8: bezierValidity
+
+8: Test command: /lus/theta-fs0/home/cwsmith/develop/core/runTheta.sh "1" "./bezierValidity"
+8: Test timeout computed to be: 1500
+8: + processes=1
+8: + exe=./bezierValidity
+8: + myparam=
+8: + aprun -n 1 -N 1 -j 1 ./bezierValidity
+8: mesh verified in 0.000137 seconds
+8: mesh verified in 0.000064 seconds
+8: mesh verified in 0.000063 seconds
+8: mesh verified in 0.000063 seconds
+8: mesh verified in 0.000064 seconds
+8: mesh verified in 0.000085 seconds
+8: mesh verified in 0.000065 seconds
+8: bezierValidity: /lus/theta-fs0/home/cwsmith/develop/core/test/bezierValidity.cc:391: void test3D(): Assertion `validityTag == 1' failed.
+8: _pmiu_daemon(SIGCHLD): [NID 03044] [c3-1c2s9n0] [Thu Aug 18 19:41:56 2016] PE RANK 0 exit signal Aborted
+8: Application 1583636 exit codes: 134
+8: Application 1583636 resources: utime ~1s, stime ~1s, Rss ~11228, inblocks ~0, outblocks ~0
+ 8/68 Test  #8: bezierValidity ...................***Failed    5.59 sec
 ``` 
+
