@@ -98,3 +98,15 @@ exe=$2
 myparam=${@:3}
 aprun -n $processes -N $processes -j 1 $exe $myparam
 ```
+
+All but three tests pass:
+```
+96% tests passed, 3 tests failed out of 68
+
+Total Test time (real) = 490.48 sec
+
+The following tests FAILED:
+          5 - bezierMisc (Failed)  
+          6 - bezierRefine (Failed)  
+          8 - bezierValidity (Failed)
+``` 
