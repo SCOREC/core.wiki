@@ -152,3 +152,4 @@ git checkout master
 [4]: https://github.com/SCOREC/core/blob/master/ma/LICENSE
 [5]: https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes
 [6]: https://git-scm.com/docs/git-rebase
+[7]: https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection#Short-SHA-1
