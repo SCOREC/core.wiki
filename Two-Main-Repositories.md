@@ -132,7 +132,7 @@ If you have pushed a commit to [core-sim][1] which involves
 only open-source code and should be in [core][0] as well,
 you can simply [cherry-pick][7] it into [core][0],
 which makes a duplicate of it but is not so bad.
-First use `git log` to identify the [short SHA-1][7]
+First use `git log` to identify the [short SHA-1][8]
 (first 7 chars of the hash) of your commit.
 We will assume that you have the setup described [above](#remotes),
 and that your short SHA-1 is `abcd123`:
@@ -152,4 +152,5 @@ git checkout master
 [4]: https://github.com/SCOREC/core/blob/master/ma/LICENSE
 [5]: https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes
 [6]: https://git-scm.com/docs/git-rebase
-[7]: https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection#Short-SHA-1
+[7]: https://git-scm.com/docs/git-cherry-pick
+[8]: https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection#Short-SHA-1
