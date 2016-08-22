@@ -24,7 +24,8 @@ complex, as you will see below:
 
 ## <a name="remotes"></a> Setting up Git Remotes
 
-If this is your situation, try to set up
+The easiest way to coordinate with both repositories
+is to set up
 [Git remotes][5] to both repositories from
 your local copy; this will make your work easier.
 One way to set this up is as follows:
