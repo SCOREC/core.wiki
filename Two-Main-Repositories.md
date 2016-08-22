@@ -31,7 +31,7 @@ One way to set this up is as follows:
 
 ```shell
 git clone git@github.com:SCOREC/core-sim.git
-cd core
+cd core-sim
 git remote add core git@github.com/SCOREC/core.git
 git branch --track core-master core/master
 ```
