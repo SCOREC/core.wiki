@@ -24,7 +24,7 @@ The reason for these aspects is that Git was [originally
 developed][3] to accept changes from thousands of
 developers to the [Linux][4] project.
 The [central maintainer][5] of the Linux project needed
-to delegate the majority of acceptance work to his ``lieutenants",
+to delegate the majority of acceptance work to his "lieutenants",
 so that he could just accept large batches of changes from
 his lieutenants instead of coordinating with thousands of
 developers at once.
@@ -37,7 +37,7 @@ The hierarchy also means that history would look like a tree,
 with thousands of developers at the branches, combining
 branches into thicker ones at the lieutenants, and finally
 combining lieutenant branches into the central maintainer's
-``trunk".
+"trunk".
 But developer branches actually started from an earlier point in the
 trunk, so this is actually a Directed Acyclic Graph.
 
@@ -45,7 +45,7 @@ trunk, so this is actually a Directed Acyclic Graph.
 
 A git repository is really just the contents of the `.git`
 directory.
-It tracks the content of another directory (the ``source directory"),
+It tracks the content of another directory (the "source directory"),
 usually the directory above it.
 A repository contains the full history the source,
 because it may be no other repository to put that history in.
@@ -53,10 +53,10 @@ It also contains configuration settings, branches, remotes, etc.
 
 There are two main kinds of repository:
 
-1. A ``normal" repository which is a `.git` subdirectory of the source
+1. A "normal" repository which is a `.git` subdirectory of the source
 directory. Users run Git commands inside the source directory
 that have effects on the repository.
-2. A ``bare" repository, which is just a `.git` directory.
+2. A "bare" repository, which is just a `.git` directory.
 Bare repositories are what exists on servers like Github.
 They accept pushed changes from normal repositories and
 their contents can be fetched from normal repositories.
@@ -68,15 +68,15 @@ Each commit represents the contents of the source at some point in time,
 along with a descriptive message, and pointers to parent commits.
 A commit can have different numbers of parents:
 
-1. Zero parents: this is the ``root commit", usually just the first
+1. Zero parents: this is the "root commit", usually just the first
 commit ever made in the repository, describing the first version of
 the source.
 2. One parent: most commits are just changes from an old version (the parent commit) to a
 new version (this commit).
 3. Two parents: this is a merge commit, indicating that two versions
 of the source were combined together.
-Order is important: the first parent is the ``trunk" commit,
-and the second parent is the ``incoming" commit being merged into the trunk commit.
+Order is important: the first parent is the "trunk" commit,
+and the second parent is the "incoming" commit being merged into the trunk commit.
 
 ## Commits
 
@@ -120,7 +120,7 @@ progress without making partial commits.
 Git has a staging area called the "index".
 This is temporary storage for the changes that will
 go into a commit.
-The `git add` commands will ``accept" changes from the
+The `git add` commands will "accept" changes from the
 working directory into the index, which can then
 be committed as a whole when ready.
 
