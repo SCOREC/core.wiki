@@ -28,6 +28,7 @@ how Git works before reading this page.
 | `git branch api-work` | Create a branch called `api-work`, by default points to `HEAD` |
 | `git checkout api-work` | Switch the current branch to be `api-work` |
 | `git merge api-work` | Merge the top commit of the `api-work` branch into the current branch |
+| `git merge --no-ff api-work` | Same as `api-work`, but create a merge commit even if fast-forward is possible |
 | `git branch -d api-work` | Delete branch `api-work` after it is merged |
 | `git branch -D api-work` | Delete branch `api-work` even if it is not merged |
 | `git fetch origin` | Download the latest state of the `origin` remote repository |
