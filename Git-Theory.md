@@ -4,6 +4,9 @@ and [Atlassian's documentation][1].
 This page attempts to describe the theoretical
 foundations of Git for the benefit of PUMI developers.
 
+After reviewing the theory, please browse
+our list of useful [Git Commands][11].
+
 ## The Two Main Aspects
 
 When compared with a system like [Subversion][2],
@@ -250,3 +253,4 @@ by default.
 [8]: https://git-scm.com/book/en/v2/Git-on-the-Server-The-Protocols#The-SSH-Protocol
 [9]: https://git-scm.com/book/en/v2/Git-on-the-Server-The-Protocols#The-HTTP-Protocols
 [10]: https://git-scm.com/book/en/v2/Git-on-the-Server-The-Protocols#Local-Protocol
+[11]: https://github.com/SCOREC/core/wiki/Git-Commands
