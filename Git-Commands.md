@@ -1,3 +1,9 @@
+This page lists common Git commands
+that SCOREC developers have used.
+Please review our [Git Theory][0]
+page to help gain an understanding of
+how Git works before reading this page.
+
 | Command    | Description |
 |------------|-------------|
 | `git help` | View summary of common commands |
@@ -18,3 +24,5 @@
 | `git diff` | Show changes between the index and the source directory |
 | `git diff --cached` | Show changes between the index and `HEAD` |
 | `git diff --stat` | Summarize differences as number of lines changed |
+
+[0]: https://github.com/SCOREC/core/wiki/Git-Theory
