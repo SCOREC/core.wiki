@@ -253,3 +253,4 @@ by default.
 [7]: https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection
 [8]: https://git-scm.com/book/en/v2/Git-on-the-Server-The-Protocols#The-SSH-Protocol
 [9]: https://git-scm.com/book/en/v2/Git-on-the-Server-The-Protocols#The-HTTP-Protocols
+[10]: https://git-scm.com/book/en/v2/Git-on-the-Server-The-Protocols#Local-Protocol
