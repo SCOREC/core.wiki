@@ -20,7 +20,10 @@ which retains [SCOREC's non-commercial license][4]...).
 
 The result of having two repositories
 is that certain operations get quite
-complex, as you will see below:
+complex, as you will see below.
+Unless you are a Git expert, please review
+our [Git Theory][10] page before reading
+the following.
 
 ## <a name="remotes"></a> Setting up Git Remotes
 
@@ -154,3 +157,4 @@ git checkout master
 [6]: https://git-scm.com/docs/git-rebase
 [7]: https://git-scm.com/docs/git-cherry-pick
 [8]: https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection#Short-SHA-1
+[10]: https://github.com/SCOREC/core/wiki/Git-Theory

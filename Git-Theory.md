@@ -1,12 +1,8 @@
-# THIS PAGE IS UNDER CONSTRUCTION
-
 There is a lot of good documentation about Git,
 including its [official documentation][0]
 and [Atlassian's documentation][1].
-This page attempts to describe Git yet
-again for the benefit of PUMI developers.
-
-# Git Theory
+This page attempts to describe the theoretical
+foundations of Git for the benefit of PUMI developers.
 
 ## The Two Main Aspects
 
