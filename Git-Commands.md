@@ -24,5 +24,6 @@ how Git works before reading this page.
 | `git diff` | Show changes between the index and the source directory |
 | `git diff --cached` | Show changes between the index and `HEAD` |
 | `git diff --stat` | Summarize differences as number of lines changed |
+| `git cherry-pick abcd123` | Copy commit `abcd123` to the current branch | 
 
 [0]: https://github.com/SCOREC/core/wiki/Git-Theory
