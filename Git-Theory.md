@@ -190,7 +190,7 @@ There are three protocols most commonly used to
 communicate with a remote repository:
 
 1. [SSH protocol][8]: use the same syntax as for
-an `ssh` command, which is `user@machine.domain:path/repo.git`.
+an `scp` command, which is `user@machine.domain:path/repo.git`.
 This protocol can use your SSH key or your password
 for authentication.
 Using your SSH key is good because you will not have
