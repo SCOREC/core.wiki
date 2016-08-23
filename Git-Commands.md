@@ -24,6 +24,19 @@ how Git works before reading this page.
 | `git diff` | Show changes between the index and the source directory |
 | `git diff --cached` | Show changes between the index and `HEAD` |
 | `git diff --stat` | Summarize differences as number of lines changed |
-| `git cherry-pick abcd123` | Copy commit `abcd123` to the current branch | 
+| `git branch` | List the local branches |
+| `git branch api-work` | Create a branch called `api-work`, by default points to `HEAD` |
+| `git checkout api-work` | Switch the current branch to be `api-work` |
+| `git merge api-work` | Merge the top commit of the `api-work` branch into the current branch |
+| `git branch -d api-work` | Delete branch `api-work` after it is merged |
+| `git branch -D api-work` | Delete branch `api-work` even if it is not merged |
+| `git fetch origin` | Download the latest state of the `origin` remote repository |
+| `git merge origin/master` | Merge the latest commit from `origin` into the current local branch |
+| `git pull` | Same as `git fetch origin` followed by `git merge origin/master` |
+| `git push` | Pushes your latest commits to the `origin` remote, tries to fast-forward `origin/master` to your `master` |
+| `git push origin api-work` | Make your new `api-work` branch visible at `origin`; creates `origin/api-work` |
+| `git push -u origin api-work` | Same as `git push origin api-work`, Also sets `api-work` to track `origin/api-work` |
+| `git push origin --delete api-work` | Remove the branch `api-work` from the `origin` remote |
+| `git cherry-pick abcd123` | Add a duplicate of commit `abcd123` to the current branch |
 
 [0]: https://github.com/SCOREC/core/wiki/Git-Theory
