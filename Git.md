@@ -4,7 +4,7 @@ There is a lot of good documentation about Git,
 including its [official documentation][0]
 and [Atlassian's documentation][1].
 This page attempts to describe Git yet
-again from the perspective of PUMI developers.
+again for the benefit of PUMI developers.
 
 # Git Theory
 
@@ -61,11 +61,12 @@ Bare repositories are what exists on servers like Github.
 They accept pushed changes from normal repositories and
 their contents can be fetched from normal repositories.
 
-## History
+## Repository History
 
-The repository history is a collection of commits.
+The repository history is a collection of commits that
+forms a graph, with commits being graph nodes.
 Each commit represents the contents of the source at some point in time,
-along with a descriptive message, and pointers to parent commits.
+along with a descriptive message and pointers to parent commits.
 A commit can have different numbers of parents:
 
 1. Zero parents: this is the "root commit", usually just the first
@@ -114,8 +115,8 @@ for example `3fe9028~` is the first parent of `3fe9028`.
 Developers often make lots of changes in a hurry
 so it can be nice to have a way to commit parts of the
 changes you have made.
-Conversely, you may have to rename a function that gets
-called in many files, and want some way to save your
+Conversely, you may be making extensive changes to many files,
+and want some way to save your
 progress without making partial commits.
 Git has a staging area called the "index".
 This is temporary storage for the changes that will
@@ -157,8 +158,25 @@ The current branch then points to the newly created merge commit.
 2. If there are no changes in the current branch that are not
 known in the incoming commit, then the current branch simply switches
 to point to the incoming commit.
-This is called a "fast-forward" merge, and represents bringing in
-only new information.
+This is called a "fast-forward" merge, and represents just
+"catching up" to the state of a branch that is ahead.
+
+Creating a merge commit is not always automatic.
+There can be merge conflicts, usually when two people change
+the same part of the same file and then try to merge their changes.
+There are many cases in which a developer must resolve conflicts
+by hand. Git leaves annotations in your source files that
+can be resolved with a text editor, like this:
+
+```
+double get_density() {
+<<<<<<< HEAD
+  return 6;
+=======
+  return 0;
+>>>>>>> pauls-branch
+}
+```
 
 ## Remotes
 
@@ -169,6 +187,61 @@ Communication between repositories is done using
 remotes, which are just pointers from one repository
 to another.
 
+There are three protocols most commonly used to
+communicate with a remote repository:
+
+1. [SSH protocol][8]: use the same syntax as for
+an `ssh` command, which is `user@machine.domain:path/repo.git`.
+This protocol can use your SSH key or your password
+for authentication.
+Using your SSH key is good because you will not have
+to type anything in, and it is more secure.
+2. [HTTP protocol][9]: web-page syntax, for example
+`https://github.com/SCOREC/core.git`.
+This will use your Github password for authentication.
+3. [local protocol][10]: you can communicate with
+another repository that is in the same filesystem
+just by using its path: `/home/another_user/their_repo`.
+
+The `git clone` command accepts a remote in one
+of these formats above and creates a new repository
+with the same contents.
+The new repository will have a remote pointer called
+`origin`, which points to the repository that was cloned.
+
+There are three fundamental operations that can be
+done to a remote repository:
+1. `fetch`: Copy commits from the remote repository
+to your repository, if they are not in your repository
+yet. Also record the location of all branches
+in the remote repository.
+2. `pull`: This is just a `fetch` followed by a `merge`
+from one of the remote branches into your branch.
+If you have not made any changes, it is good for this
+to be a fast-forward merge, because you are just catching
+up to changes made in the remote.
+If you do have changes that are not in the remote, then
+a normal merge commit need to be created, and possibly
+conflicts resolved.
+3. `push`: This is most easily defined as a reverse `pull`,
+i.e. telling the remote to pull from you.
+Commits are copied from your repository to the remote
+if they don't exist there yet, and then a remote branch
+is forced to catch up to your branch.
+In other words, the remote branch will carry out a fast-forward
+merge from your branch into itself.
+The reason it must be fast-forward is that the remote
+repository may live on a Github server and have no way
+to resolve complex merge conflicts.
+
+Your branches can be set up to "track" remote branches,
+i.e. a branch can know which remote branch it will push
+to or pull from by default.
+For example, when you clone a repository, your
+`master` branch already "tracks" the `origin/master` remote branch,
+meaning `push` and `pull` will operate between these branches
+by default.
+
 [0]: https://git-scm.com/doc
 [1]: https://www.atlassian.com/git/tutorials/
 [2]: http://svnbook.red-bean.com/
@@ -177,3 +250,5 @@ to another.
 [5]: https://en.wikipedia.org/wiki/Linus_Torvalds
 [6]: https://en.wikipedia.org/wiki/SHA-1
 [7]: https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection
+[8]: https://git-scm.com/book/en/v2/Git-on-the-Server-The-Protocols#The-SSH-Protocol
+[9]: https://git-scm.com/book/en/v2/Git-on-the-Server-The-Protocols#The-HTTP-Protocols
