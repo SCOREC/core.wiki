@@ -211,6 +211,7 @@ The new repository will have a remote pointer called
 
 There are three fundamental operations that can be
 done to a remote repository:
+
 1. `fetch`: Copy commits from the remote repository
 to your repository, if they are not in your repository
 yet. Also record the location of all branches
