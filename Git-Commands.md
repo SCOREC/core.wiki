@@ -9,7 +9,7 @@
 | `git log --oneline --graph --all --decorate` | Show the history graph including where branches point to |
 | `git show abcd123` | Show all the information about commit `abcd123`, including what changes it made |
 | `git add myfile.cpp` | Accept all changes to `myfile.cpp` into the index. If untracked, start tracking. |
-| `git add --patch myfile.cpp` | Interatively accept some changes into the index. |
+| `git add --patch myfile.cpp` | Interactively accept some changes into the index. |
 | `git add -u` | Accept all modifications and removals of tracked files into the index. |
 | `git add -A` | Like `git add -u`, also start tracking all untracked files. |
 | `git commit` | Create a commit from the index, opens environment variable `$EDITOR` to write commit message |
