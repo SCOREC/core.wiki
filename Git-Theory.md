@@ -47,7 +47,7 @@ directory.
 It tracks the content of another directory (the "source directory"),
 usually the directory above it.
 A repository contains the full history the source,
-because it may be no other repository to put that history in.
+because there is not necessarily a separate server to store history.
 It also contains configuration settings, branches, remotes, etc.
 
 There are two main kinds of repository:
