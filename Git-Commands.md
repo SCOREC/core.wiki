@@ -25,6 +25,7 @@ how Git works before reading this page.
 | `git diff --cached` | Show changes between the index and `HEAD` |
 | `git diff --stat` | Summarize differences as number of lines changed |
 | `git branch` | List the local branches |
+| `git branch -vv` | List local branches and what remote branches they track |
 | `git branch api-work` | Create a branch called `api-work`, by default points to `HEAD` |
 | `git checkout api-work` | Switch the current branch to be `api-work` |
 | `git merge api-work` | Merge the top commit of the `api-work` branch into the current branch |
