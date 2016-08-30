@@ -204,5 +204,5 @@ the result back sometime near the weekend.
 [18]: http://www.coverity.com/
 [18]: https://scan.coverity.com/
 [19]: http://valgrind.org/
-[20]: https://github.com/SCOREC/core-wiki/Automation
-[21]: https://github.com/SCOREC/core-wiki/Two-Repositories
+[20]: https://github.com/SCOREC/core/wiki/Automation
+[21]: https://github.com/SCOREC/core/wiki/Two-Repositories
