@@ -1,4 +1,4 @@
-This proposal attempts to balance multiple needs:
+Our automation system attempts to balance multiple needs:
 
 1. Provide developers with minimal workflow restriction
 2. Ensure personal copies are
@@ -6,7 +6,7 @@ merged to a central location
 3. Ensure users receive stable software
 4. Ensure our public and private versions are well coordinated
 
-The proposed software repository system is as follows:
+The software repository setup is as follows:
 
 1. Each repository has exactly two branches: `master` and `develop`.
 2. All developers can modify the `develop` branch at will, without

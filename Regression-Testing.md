@@ -4,8 +4,8 @@ SCOREC/core testing comes in two main forms:
 1. Regression tests that developers are encouraged
    to run locally on their own machines after making
    changes.
-2. Nightly testing which runs those same regression
-   tests and more.
+2. Nightly automation which runs those same regression
+   tests and automatically merges changes if tests pass.
 
 ## CTest and CDash
 
@@ -120,7 +120,8 @@ before pushing changes.
 ## Nightly Testing
 
 The Nightly testing system does a more thorough job
-of testing our software on a daily basis.
+of testing our software on a daily basis,
+and automates merging as described [here][20].
 It is composed of several pieces, and as far as we
 know is a fairly typical setup, similar to what
 is done even at [Kitware][3].
@@ -158,11 +159,11 @@ The difference is contained in [this script][17].
 It indicates to CTest where to upload all results,
 where to store intermediate files,
 and what configurations of our repository to test.
-It currently compiles and tests the following configurations:
-* All open source code
-* All open source and all Simmetrix-based code
-* All open source code under Valgrind
-* All open source and all Simmetrix-based code under Valgrind
+It tests the `develop` and `master` branches of both
+[core and core-sim][21], as well as possible merges
+from one of these branches to another, and pushes
+the merges for which the build and tests pass.
+This process is described in more detail [here][20].
 
 ## Coverity
 
@@ -203,3 +204,5 @@ the result back sometime near the weekend.
 [18]: http://www.coverity.com/
 [18]: https://scan.coverity.com/
 [19]: http://valgrind.org/
+[20]: https://github.com/SCOREC/core-wiki/Automation
+[21]: https://github.com/SCOREC/core-wiki/Two-Repositories
