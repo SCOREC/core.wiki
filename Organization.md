@@ -22,14 +22,14 @@ The People can be grouped into Teams.
 Each Team is simply a subset of the People,
 and a single user can be part of multiple Teams.
 
-Permissions are set between Teams and Repositories,
-not between individual users and Repositories.
+Github has a feature-rich system of [Permissions][5].
+At SCOREC, we typically set Permissions between Teams
+and Repositories, not between individual users and Repositories.
 For a given Team and Repository, that team
 may either read, write, administrate, or know
 nothing about that repository.
-It is probably wise not to let most teams
-administrate repositories (which allows them
-to destroy the repository or do other serious things).
+We tend to avoid giving Administrative permissions
+to a Team.
 
 Github also now offers [branch restrictions][2],
 which basically means that one can choose more
@@ -37,11 +37,12 @@ fine-grained permissions of which Team can
 push to each individual branch of a single Repository.
 We make use of this in our [Automation][3] setup.
 
-Every Organization has a special Team called the Owners,
-which have essentially unlimited permissions to administrate
+Every Organization has a special Role that can be
+given to a subset of People; they are called the Owners,
+and have essentially unlimited permissions to administrate
 the Organization.
-Owners can invite people to the Organization itself
-and then to Teams within the organization.
+One important use of this is that Owners can invite people
+to the Organization itself and then to Teams within the organization.
 
 At SCOREC, we also have a Team called Developers which
 is for people working at SCOREC who need to make changes
@@ -61,3 +62,4 @@ and simply remove the project Team when its lifecycle ends.
 [2]: https://help.github.com/articles/about-branch-restrictions/
 [3]: https://github.com/SCOREC/core/wiki/Automation
 [4]: https://github.com/SCOREC/core
+[5]: https://help.github.com/articles/repository-permission-levels-for-an-organization
