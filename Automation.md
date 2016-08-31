@@ -13,7 +13,7 @@ The software repository setup is as follows:
 restriction.
 3. No developer may directly modify the `master` branch.
 4. Every day, an automated process will perform regression
-tests on both branches, and post the results online.
+tests on both branches, and post the results online [here][0].
 5. Every day, an automated process will merge all changes
 from the `develop` branch to the `master` branch if and only
 if the resulting `master` regression tests pass.
@@ -50,3 +50,5 @@ By default, most work should be pushed to `develop`.
 Forks and other branches can still be maintained for serious refactoring,
 with conscious awareness that each day a version remains separate
 decreases its probability of survival via merging.
+
+[0]: http://my.cdash.org/index.php?project=SCOREC
