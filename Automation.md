@@ -19,10 +19,12 @@ from the `develop` branch to the `master` branch if and only
 if the resulting `master` regression tests pass.
 6. Specific to SCOREC software, an automated process
 will merge all changes from the open-source `master`
-to the private `master`, if and only if the private regression tests pass.
-7. A select group of owners may modify `master` for the limited
-purposes of repairing the automated system, and repairing merge
-conflicts from the open-source to the private repository.
+to the private `develop`, if and only if the private regression tests pass.
+7. A select group of Owners may modify `master` for the limited
+purposes of repairing the automated system.
+8. Automated merge conflicts from open-source to private code
+may be fixed by manually merging into the private
+`develop` branch including manually resolving the conflicts.
 
 The following image illustrates the system:
 
