@@ -61,3 +61,13 @@ cmake \
 -DMPIRUN_PROCFLAG=-n \
 $base/core
 ```
+
+The following tests fail
+```
+4:bezierMesh
+5:bezierMisc
+6:bezierRefine
+7:bezierSubdivision
+8:bezierValidity
+12:qr_test
+```
