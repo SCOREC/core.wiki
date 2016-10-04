@@ -49,6 +49,10 @@ available options:
 * Optional: Set <code>-DCMAKE_INSTALL_PREFIX</code> to the directory where headers, libs, and binary files are installed when 'make install' is ran.
 * Optional: Specifying CMake dependency install locations 
 ** Set <code>-DCMAKE_PREFIX_PATH</code> to the prefix directories for optional components instead of setting the INSTALL_PREFIX for each component.
+* Optional: Enable support for Simmetrix libraries
+** Set <code>-DENABLE_SIMMETRIX=True</code>
+** Set <code>-DSIM_MPI="mpich3.1.2"</code>, this string depends on your Simmetrix installation
+** Set <codE>-DSIM_PARASOLID=True</code> if the Simmetrix Parasolid interface is also desired
 * Optional: Build all executables and prepare for testing
 ** Set <code>-DIS_TESTING=True</code>
 * Optional: Build shared libraries (static libs are built by default)
@@ -61,6 +65,8 @@ available options:
 ** Set <code>-DZOLTAN_INCLUDE_DIR</code> to /path/to/zoltan/include where zoltan.h is located
 * Optional: Enable support for parts with more than ~30M elements 
 ** Set <code>-DMDS_ID_TYPE='long'</code>
+* Optional: Enable support for <code>.smb</code> compression through ZLib
+** Set <code>-DPCU_COMPRESS=True</code>
 
 == Compile ==
 
@@ -68,16 +74,14 @@ To compile all the libraries, use
 
   make -j 4
 
-To compile executables, list them as make targets:
-
-  make split zsplit balance
-
-You can also just set IS_TESTING=True in CMake and
+When IS_TESTING=True in CMake,
 all executables will build by default.
+Otherwise, only the "utility" executables such as partitioners and
+file converters are build by default.
 
 The executables are then available in
 
-  scorec/build/test/
+  core/build/test/
 
 To install the libraries and headers after defining CMAKE_INSTALL_PREFIX, run
 
