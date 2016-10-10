@@ -98,7 +98,7 @@ To install the libraries and headers after defining CMAKE_INSTALL_PREFIX, run
 
 Download and extract the test meshes
 
-  wget https://www.scorec.rpi.edu/pumi/pumi_test_meshes.tar.gz
+  wget https://scorec.rpi.edu/pumi/pumi_test_meshes.tar.gz
   tar xzf pumi_test_meshes.tar.gz
 
 Reconfigure with MESHES and IS_TESTING defined
