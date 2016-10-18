@@ -24,8 +24,7 @@ cmake .. \
   -DCMAKE_C_FLAGS="-O2 -g -qminimaltoc" \
   -DCMAKE_CXX_FLAGS="-O2 -g -qminimaltoc" \
   -DENABLE_ZOLTAN=ON \
-  -DPCU_COMPRESS=ON \
-  -DIS_TESTING=ON
+  -DPCU_COMPRESS=ON 
 ```
 
 make a build directory and run the configure script
