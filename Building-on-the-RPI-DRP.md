@@ -2,7 +2,11 @@
 
 create the file `env-drp.sh` with the following contents
 ```
-module load gcc openmpi simmetrix/simModSuite cmake
+module load \
+  gcc \
+  openmpi 
+  simmetrix/simModSuite 
+  cmake
 ```
 Source the file
 ```
