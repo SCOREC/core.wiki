@@ -1,3 +1,5 @@
+## Automation System
+
 Our automation system attempts to balance multiple needs:
 
 1. Provide developers with minimal workflow restriction
@@ -46,5 +48,23 @@ By default, most work should be pushed to `develop`.
 Forks and other branches can still be maintained for serious refactoring,
 with conscious awareness that each day a version remains separate
 decreases its probability of survival via merging.
+
+## How to Check
+
+Developers should check this website on a daily basis:
+
+http://my.cdash.org/index.php?project=SCOREC
+
+It indicates the health of the `master` and `develop`
+branches as well as the health of the proposed
+merge of the two.
+
+If it is not clear from this page why the merge
+was not accepted, please read this log file:
+
+http://scorec.rpi.edu/~dibanez/nightly_cmake_log.txt
+
+This file will indicate if issues such as warning count
+or merge conflicts are the cause of non-acceptance.
 
 [0]: http://my.cdash.org/index.php?project=SCOREC
