@@ -7,7 +7,7 @@ For more information on compiling the code, see
 [[Build Instructions|General-Build-Instructions]]
 
 To use the code, look over our nightly-generated
-[[API Documentation|http://scorec.rpi.edu/~dibanez/core/index.html]]
+[[API Documentation|http://www.scorec.rpi.edu/~seol/scorec/doxygen]]
 
 To check the nightly CDash status, visit our
 [[CDash page|http://my.cdash.org/index.php?project=SCOREC]]
