@@ -10,10 +10,6 @@ module load \
   simmetrix/simModSuite \
   cmake
 ```
-Source the file
-```
-source env-drp.sh
-```
 
 ## configure
 
@@ -37,7 +33,7 @@ make a build directory and go into it and run the configure script
 ```
 mkdir build
 cd build
-source ../config-drpsh
+source ../config-drp.sh
 ```
 
 ## make
