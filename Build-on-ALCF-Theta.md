@@ -1,3 +1,63 @@
+# GNU
+
+## Setup
+
+gnu-sim.env
+```
+#!/bin/bash
+module swap PrgEnv-intel PrgEnv-gnu
+d=/gpfs/theta-fs1/home/cwsmith/develop
+export CMAKE_PREFIX_PATH=$d/deps/install-gnu:$CMAKE_PREFIX_PATH
+module use $d/deps/modules
+module load simModSuite
+export SIM_MPI=gnucraympich
+```
+
+Source the environment file:
+```
+source gnu-sim.env
+```
+
+## Config
+
+core-config.sh
+```
+#!/bin/bash -ex
+d=/gpfs/theta-fs1/home/cwsmith/develop
+flags="-O3 "
+cmake \
+-DCMAKE_CXX_COMPILER=CC \
+-DCMAKE_C_COMPILER=cc \
+-DSCOREC_EXTRA_CXX_FLAGS="${flags} " \
+-DENABLE_ZOLTAN=ON \
+-DPCU_COMPRESS=ON \
+-DMDS_SET_MAX=1024 \
+-DMDS_ID_TYPE=long \
+-DMPIRUN=$d/core/runTheta.sh \
+-DMPIRUN_PROCFLAG="" \
+-DIS_TESTING=True \
+-DENABLE_SIMMETRIX=ON \
+-DSIM_MPI=$SIM_MPI \
+-DMESHES=$d/pumi-meshes \
+../core
+```
+
+runTheta.sh
+```
+#!/bin/bash -x
+processes=$1
+exe=$2
+myparam=${@:3}
+aprun -n $processes -N $processes -j 1 $exe $myparam
+```
+
+Run cmake:
+```
+./core-config.sh
+```
+
+# Intel
+
 ## Setup
 
 Using Intel Compilers and MPICH (currently the only MPI choice available through modules) and Ben's cmake build:
