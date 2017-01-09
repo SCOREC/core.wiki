@@ -78,6 +78,8 @@ available options:
 ** Set <code>-DMDS_ID_TYPE='long'</code>
 * Optional: Enable support for <code>.smb</code> compression through ZLib
 ** Set <code>-DPCU_COMPRESS=True</code>
+* Optional: (For advanced usage) Maximum buffer size for adjacency computation
+** Set <code>-DMDS_SET_MAX</code> to the desired upper bound
 
 == Compile ==
 
