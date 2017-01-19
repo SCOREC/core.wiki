@@ -12,9 +12,6 @@ To use the code, look over our nightly-generated
 To check the nightly CDash status, visit our
 [[CDash page|http://my.cdash.org/index.php?project=SCOREC]]
 
-New users should read this introductory
-[[document|http://scorec.rpi.edu/~shephard/FEP/notes-2015/pumi_intro.pdf]]
-
 Another useful introduction can be found
 [[here|http://scorec.rpi.edu/~dibanez/crean_intro.pdf]]
 
