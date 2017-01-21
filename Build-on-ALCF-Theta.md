@@ -42,15 +42,6 @@ cmake \
 ../core
 ```
 
-runTheta.sh
-```
-#!/bin/bash -x
-processes=$1
-exe=$2
-myparam=${@:3}
-aprun -n $processes -N $processes -j 1 $exe $myparam
-```
-
 Using address sanitizer:
 core-config-asan.sh
 ```
@@ -75,9 +66,22 @@ cmake \
 ../core
 ```
 
+runTheta.sh
+```
+#!/bin/bash -x
+processes=$1
+exe=$2
+myparam=${@:3}
+aprun -n $processes -N $processes -j 1 $exe $myparam
+```
+
 Run cmake:
 ```
 ./core-config.sh
+```
+or 
+```
+./core-config-asan.sh
 ```
 
 # Intel
