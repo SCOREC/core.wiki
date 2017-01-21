@@ -51,6 +51,30 @@ myparam=${@:3}
 aprun -n $processes -N $processes -j 1 $exe $myparam
 ```
 
+Using address sanitizer:
+core-config-asan.sh
+```
+#!/bin/bash -ex
+d=/gpfs/theta-fs1/home/cwsmith/develop
+flags="-O3 -fsanitize=address "
+cmake \
+-DCMAKE_CXX_COMPILER=CC \
+-DCMAKE_C_COMPILER=cc \
+-DSCOREC_EXTRA_CXX_FLAGS="${flags} " \
+-DCMAKE_EXE_LINKER_FLAGS="-dynamic " \
+-DENABLE_ZOLTAN=ON \
+-DPCU_COMPRESS=ON \
+-DMDS_SET_MAX=1024 \
+-DMDS_ID_TYPE=long \
+-DMPIRUN=$d/core/runTheta.sh \
+-DMPIRUN_PROCFLAG="" \
+-DIS_TESTING=True \
+-DENABLE_SIMMETRIX=ON \
+-DSIM_MPI=$SIM_MPI \
+-DMESHES=$d/pumi-meshes \
+../core
+```
+
 Run cmake:
 ```
 ./core-config.sh
