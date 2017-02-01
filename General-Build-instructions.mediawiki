@@ -62,6 +62,7 @@ available options:
 ** Set <code>-DENABLE_SIMMETRIX=True</code>
 ** Set <code>-DSIM_MPI="mpich3.1.2"</code>, this string depends on your Simmetrix installation
 ** Set <codE>-DSIM_PARASOLID=True</code> if the Simmetrix Parasolid interface is also desired
+** Set <codE>-DSIM_ACIS=True</code> if the Simmetrix Parasolid interface is also desired
 * Optional: Disable building executables
 ** Set <code>-DBUILD_EXES=False</code>
 * Optional: Build all executables and prepare for testing
