@@ -11,7 +11,7 @@ chef's main procedures that require are illustrated below.  Square brackets indi
 ```
 |------------Adapt----------|--------------|-------Phasta--------|
 [ UR ] ----> [ tet ] ------>  [split] ---->  pre-process 
-[ size-field driven adapt]->      
+[ size field driven adapt]->      
 ```
 
 ## Balance and Split Method Control 
