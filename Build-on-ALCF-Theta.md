@@ -141,7 +141,7 @@ CXX=CC
 ## BZip2
 
 ```
-flags="-Wall -Winline -O2 -g -D_FILE_OFFSET_BITS=64 "
+flags="-Wall -Winline -O2 -g "
 make CC=cc clean
 make bzip2 CC=cc CFLAGS="$flags"
 make install PREFIX=$prefix
