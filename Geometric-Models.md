@@ -1,3 +1,14 @@
+## Discrete Models
+
+Use the `mkmodel` tool to generate a discrete `(.dmg)` model from a mesh:
+
+```
+$ module load pumi
+$ mkmodel
+Create a discrete geometric model from a mesh
+Usage: mkmodel <mesh> <out model (.dmg)>
+```
+
 ## Simmetrix GeomSim Models
 
 A `.smd` Simmetrix model file is created by either translating a Parasolid or ACIS model OR by creating a Simmetrix discrete (i.e. topological info + bounding box) model directly.
