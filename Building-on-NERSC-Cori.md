@@ -1,3 +1,5 @@
+The following instructions assume use of the Intel compilers.  Switching the programming environment module should not require changes to the scripts.
+
 ## ParMETIS
 
 Make a script with the following contents and run it.
