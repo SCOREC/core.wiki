@@ -1,5 +1,7 @@
 ## ParMETIS
 
+Make a script with the following contents and run it.
+
 ```
 #!/bin/bash -e
 [ $# -ne 1 ] && echo "Usage: $0 <path to deps install dir>" && exit 1
@@ -23,6 +25,8 @@ export PARMETIS_INSTALL_DIR=${DEPS_INSTALL_DIR}
 ```
 
 ## Zoltan
+
+Make a script with the following contents and run it.
 
 ```
 #!/bin/bash -e
