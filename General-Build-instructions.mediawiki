@@ -121,3 +121,7 @@ Rebuild
 Run CTest
 
   ctest -VV
+
+== How does it work? ==
+
+First, read this page on the [https://cmake.org/cmake/help/v3.0/manual/cmake-buildsystem.7.html#include-directories-and-usage-requirements CMake build-system].  Then, take a look at [https://github.com/SCOREC/core/blob/develop/cmake/bob.cmake bob.cmake] and one of the CMakeLists.txt files in sub-directory.
