@@ -21,3 +21,26 @@ cp metis/include/metis.h include/parmetis.h $DEPS_INSTALL_DIR/include
 cp lib*metis/lib*metis.a $DEPS_INSTALL_DIR/lib/.
 export PARMETIS_INSTALL_DIR=${DEPS_INSTALL_DIR}
 ```
+
+## Zoltan
+
+```
+#!/bin/bash -e
+[ $# -ne 1 ] && echo "Usage: $0 <path to deps install dir>" && exit 1
+DEPS_INSTALL_DIR=$1
+[ ! -e $DEPS_INSTALL_DIR ] &&  echo "ERROR $DEPS_INSTALL_DIR does not exist" && exit 1
+[ ! -e $DEPS_INSTALL_DIR/include/metis.h ] &&
+  echo "ERROR $DEPS_INSTALL_DIR/include/metis.h does not exist.  Install ParMETIS first." && exit 1
+set -x
+version=3.81
+wget http://www.cs.sandia.gov/~kddevin/Zoltan_Distributions/zoltan_distrib_v${version}.tar.gz
+tar xzf zoltan_distrib_v${version}.tar.gz
+cd Zoltan_v${version}
+mkdir buildIntel${NERSC_HOST}
+cd buildIntel${NERSC_HOST}
+unset CXXCPP
+../configure --prefix=$DEPS_INSTALL_DIR --with-parmetis --with-parmetis-libdir=$DEPS_INSTALL_DIR/lib \
+--with-parmetis-incdir=$DEPS_INSTALL_DIR/include --enable-mpi --disable-examples \
+--with-gnumake CXXCPP='CC -E ' CC=cc CXX=CC
+make install -j8
+```
