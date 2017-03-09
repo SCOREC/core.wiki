@@ -63,7 +63,7 @@ Create a build directory
 
 ```
 mkdir build-core-simOn-knl-intel
-cd !$ #bash-foo for the argument to the previous command
+cd !$ #bash-fu for the argument to the previous command
 ```
 
 Make a script with the following contents, edit the paths, and run it.
