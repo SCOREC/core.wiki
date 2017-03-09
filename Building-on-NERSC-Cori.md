@@ -48,3 +48,48 @@ unset CXXCPP
 --with-gnumake CXXCPP='CC -E ' CC=cc CXX=CC
 make install -j8
 ```
+
+## Core
+
+Load the cmake module
+
+```
+module load cmake
+```
+
+Create a build directory
+
+```
+mkdir build-core-simOn-knl-intel
+cd !$ #bash-foo for the argument to the previous command
+```
+
+Make a script with the following contents, edit the paths, and run it.
+
+```
+#!/bin/bash -e
+[ $# -ne 1 ] && echo "Usage: $0 </path/to/core/src/dir>" && exit 1
+src=$1
+[ ! -e $src ] &&  echo "ERROR core source directory $src does not exist" && exit 1
+deps=/path/to/dependencies/install/dir
+sim=/path/to/simmetrix/simModSuite/install/dir
+simlib=$sim/lib/x64_rhel6_gcc44/
+siminc=$sim/include
+simmpi=simmetrixMpiLibrarySuffix
+[ ! -e $deps ] &&  echo "ERROR deps $deps does not exist" && exit 1
+[ ! -e $simlib ] &&  echo "ERROR simlib $simlib does not exist" && exit 1
+[ ! -e $siminc ] &&  echo "ERROR siminc $siminc does not exist" && exit 1
+export CMAKE_PREFIX_PATH=$deps:$simlib:$siminc
+cmake $src \
+-DCMAKE_CXX_COMPILER=CC \
+-DCMAKE_C_COMPILER=cc \
+-DCMAKE_SKIP_INSTALL_RPATH=true \
+-DPCU_COMPRESS=ON \
+-DMDS_ID_TYPE="long" \
+-DMDS_SET_MAX=1024 \
+-DENABLE_ZOLTAN=ON \
+-DPUMI_FORTRAN_INTERFACE=ON \
+-DENABLE_SIMMETRIX=ON \
+-DSIM_MPI=$simmpi \
+-DCMAKE_INSTALL_PREFIX=$PWD/install
+```
