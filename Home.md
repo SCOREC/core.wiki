@@ -18,7 +18,7 @@ Another useful introduction can be found
 New SCOREC people should read
 [[this primer|Getting-Started-at-SCOREC]]
 
-Folks interested in contributing should check out the [Issues](https://github.com/SCOREC/core/issues) page and the [style guide](https://github.com/SCOREC/core/blob/develop/STYLE.md).
+Folks interested in contributing should look at the [[Developer-Guide]].
 
 These presentations cover some of what SCOREC PUMI can do
 * [[ATPESC 2013|https://www.youtube.com/watch?v=-CnzBq2JABs]]
