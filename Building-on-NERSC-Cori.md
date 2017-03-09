@@ -1,5 +1,21 @@
 The following instructions assume use of the Intel compilers.  Switching the programming environment module should not require changes to the scripts.
 
+## Bzip2
+
+Make a script with the following contents and run it.
+
+```
+#!/bin/bash -e
+[ $# -ne 1 ] && echo "Usage: $0 <path to deps install dir>" && exit 1
+DEPS_INSTALL_DIR=$1
+[ ! -e $DEPS_INSTALL_DIR ] &&  echo "ERROR $DEPS_INSTALL_DIR does not exist" && exit 1
+wget http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz
+tar xf bzip2-1.0.6.tar.gz
+cd bzip2-1.0.6
+sed -i 's!CC=gcc!CC=cc!g' Makefile
+make -j4 install PREFIX=$DEPS_INSTALL_DIR
+```
+
 ## ParMETIS
 
 Make a script with the following contents and run it.
