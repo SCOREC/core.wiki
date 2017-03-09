@@ -68,9 +68,11 @@ cd Zoltan_v${version}
 mkdir buildIntel${NERSC_HOST}
 cd buildIntel${NERSC_HOST}
 unset CXXCPP
+module swap craype-mic-knl craype-haswell #HACK to avoid cross-compile config errors
 ../configure --prefix=$DEPS_INSTALL_DIR --with-parmetis --with-parmetis-libdir=$DEPS_INSTALL_DIR/lib \
 --with-parmetis-incdir=$DEPS_INSTALL_DIR/include --enable-mpi --disable-examples \
 --with-gnumake CXXCPP='CC -E ' CC=cc CXX=CC
+module swap craype-haswell craype-mic-knl
 make install -j8
 ```
 
