@@ -55,6 +55,7 @@ available options:
 ** <code>-DSCOREC_CXX_SYMBOLS</code> defaults to <code>ON</code> to set the cxx flags <code>"-g"</code>
 ** <code>-DSCOREC_CXX_WARNINGS</code> defaults to <code>ON</code> to set the cxx flags <code>"-Werror -Wextra -Wall"</code>
 ** Set <code>-DSCOREC_EXTRA_CXX_FLAGS</code> to specify cxx flags in addition to the above
+** Set <code>-DSCOREC_CXX_FLAGS</code> to override all previously set cxx flags
 * Optional: Set <code>-DCMAKE_INSTALL_PREFIX</code> to the directory where headers, libs, and binary files are installed when 'make install' is ran.
 * Optional: Specifying CMake dependency install locations 
 ** Set <code>-DCMAKE_PREFIX_PATH</code> to the prefix directories for optional components instead of setting the INSTALL_PREFIX for each component.
@@ -81,6 +82,8 @@ available options:
 ** Set <code>-DPCU_COMPRESS=True</code>
 * Optional: (For advanced usage) Maximum buffer size for adjacency computation
 ** Set <code>-DMDS_SET_MAX</code> to the desired upper bound
+* Optional: (For advanced usage) Compile a "Release" build
+** Set <code>-DSCOREC_CXX_FLAGS="-O3 -DNDEBUG -Wall -Wextra"</code>
 
 == Compile ==
 
