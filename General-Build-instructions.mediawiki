@@ -84,6 +84,8 @@ available options:
 ** Set <code>-DMDS_SET_MAX</code> to the desired upper bound
 * Optional: (For advanced usage) Compile a "Release" build
 ** Set <code>-DSCOREC_CXX_FLAGS="-O3 -DNDEBUG -Wall -Wextra"</code>
+* Optional: (For level 20 mesh masters) Disable VTK compression if you are working with a huge (> 20M ?) serial mesh
+** Set <code>-DLION_COMPRESS=OFF</code>
 
 == Compile ==
 
