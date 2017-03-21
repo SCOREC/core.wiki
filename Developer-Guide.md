@@ -37,3 +37,5 @@ https://github.com/SCOREC/core/blob/ea65d5fb9e9c7915da289c9106d7b9f7b8c26727/cma
 2) run make and ensure that there are no additional warnings/errors
 3) run ctest to ensure nothing is broken
 4) push the max version # change
+
+[0]:http://my.cdash.org/index.php?project=SCOREC
