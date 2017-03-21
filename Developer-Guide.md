@@ -23,3 +23,17 @@ The above text was taken from the [Automation](https://github.com/SCOREC/core/wi
 ## How does the build-system work?
 
 We use [CMake](https://cmake.org/).  First, read this page on the [CMake build-system](https://cmake.org/cmake/help/v3.0/manual/cmake-buildsystem.7.html#include-directories-and-usage-requirements).  Then, take a look at [bob.cmake](https://github.com/SCOREC/core/blob/develop/cmake/bob.cmake) and one of the [CMakeLists.txt](https://github.com/SCOREC/core/blob/master/mth/CMakeLists.txt) files in sub-directory.
+
+## Simmetrix 
+
+### How do we use Simmetrix SimModSuite?
+
+We use SimModSuite mostly for the interface to geometric modeling kernels.  In some cases apf-sim is used and there is a much stronger dependency (mesh, fields, etc.).
+
+### There is a new version of SimModSuite.  How can I build against it?
+
+1) increase the max version # here:
+https://github.com/SCOREC/core/blob/ea65d5fb9e9c7915da289c9106d7b9f7b8c26727/cmake/FindSimModSuite.cmake#L77
+2) run make and ensure that there are no additional warnings/errors
+3) run ctest to ensure nothing is broken
+4) push the max version # change
