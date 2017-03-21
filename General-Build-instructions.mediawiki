@@ -50,7 +50,7 @@ available options:
 * Required: Set <code>-DCMAKE_CXX_COMPILER</code> to /path/to/C++/mpi/compiler/wrapper
 * Optional: Set C and CXX compiler flags:
 ** Note: <code>-DCMAKE_C_FLAGS</code> does not affect the build.
-** Note: <code>-DCMAKE_CXX_FLAGS</code> doe not affect the build.
+** Note: <code>-DCMAKE_CXX_FLAGS</code> does not affect the build.
 ** <code>-DSCOREC_CXX_OPTIMIZE</code> defaults to <code>ON</code> to set the cxx flag <code>"-O2"</code>
 ** <code>-DSCOREC_CXX_SYMBOLS</code> defaults to <code>ON</code> to set the cxx flags <code>"-g"</code>
 ** <code>-DSCOREC_CXX_WARNINGS</code> defaults to <code>ON</code> to set the cxx flags <code>"-Werror -Wextra -Wall"</code>
@@ -83,7 +83,8 @@ available options:
 * Optional: (For advanced usage) Maximum buffer size for adjacency computation
 ** Set <code>-DMDS_SET_MAX</code> to the desired upper bound
 * Optional: (For advanced usage) Compile a "Release" build
-** Set <code>-DSCOREC_CXX_FLAGS="-O3 -DNDEBUG -Wall -Wextra"</code>
+** Set <code>-DSCOREC_CXX_FLAGS="-O3 -DNDEBUG -Wall -Wextra"</code> or 
+** Set <code>-DCMAKE_BUILD_TYPE=Release</code>
 * Optional: (For level 20 mesh masters) Disable VTK compression if you are working with a huge (> 20M ?) serial mesh
 ** Set <code>-DLION_COMPRESS=OFF</code>
 
@@ -126,4 +127,3 @@ Rebuild
 Run CTest
 
   ctest -VV
-
