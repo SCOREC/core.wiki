@@ -1,5 +1,7 @@
 ## NULL Models
 
+AVOID THIS UNLESS YOU ARE DEBUGGING A MESH ISSUE
+
 Use the `mkmodel` tool to generate a 'null' model from a mesh:
 
 ```
