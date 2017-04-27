@@ -27,7 +27,7 @@ Usage: simTranslate <acis .sat or parasolid .xmt_txt> <output .smd>
        to do the above and combine it with attributes into one file
 ```
 
-The `mdlConvert` tool can create a .dmg file from a Simmetrix model file.
+The `mdlConvert` tool can create a discrete model ('.dmg' file extension) from a Simmetrix model file.
 ```
 $ mdlConvert
 Convert simmetrix smd model to a gmi dmg model
