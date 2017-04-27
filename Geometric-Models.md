@@ -1,6 +1,6 @@
-## Discrete Models
+## NULL Models
 
-Use the `mkmodel` tool to generate a discrete `(.dmg)` model from a mesh:
+Use the `mkmodel` tool to generate a 'null' model from a mesh:
 
 ```
 $ module load pumi
@@ -9,7 +9,7 @@ Create a discrete geometric model from a mesh
 Usage: mkmodel <mesh> <out model (.dmg)>
 ```
 
-Note, the model created with this code only exists to debug mesh related issues.  A dummy model entity is created for the first call to retrieve classification for a given mesh entity.
+Note, the model created with this code only exists to debug mesh related issues.  The null model works by creating a dummy model entity for the first call to retrieve classification for each mesh entity.
 
 ## Simmetrix GeomSim Models
 
