@@ -9,7 +9,7 @@ Create a discrete geometric model from a mesh
 Usage: mkmodel <mesh> <out model (.dmg)>
 ```
 
-Note, the model created with this code has all mesh entities classified on the same geometric model region.
+Note, the model created with this code only exists to debug mesh related issues.  A dummy model entity is created for the first call to retrieve classification for a given mesh entity.
 
 ## Simmetrix GeomSim Models
 
