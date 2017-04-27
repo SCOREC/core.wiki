@@ -9,6 +9,8 @@ Create a discrete geometric model from a mesh
 Usage: mkmodel <mesh> <out model (.dmg)>
 ```
 
+Note, the model created with this code has all mesh entities classified on the same geometric model region.
+
 ## Simmetrix GeomSim Models
 
 A `.smd` Simmetrix model file is created by either translating a Parasolid or ACIS model OR by creating a Simmetrix discrete (i.e. topological info + bounding box) model directly.
