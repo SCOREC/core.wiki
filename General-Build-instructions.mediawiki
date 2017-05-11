@@ -29,7 +29,7 @@ third-party libraries to the environment variable
 
 which will make the following step go a lot smoother
 
-If core is built with <code>SIMMETRIX_ENABLED</code> than an install of [http://www.simmetrix.com/products/SimulationModelingSuite/main.html Simmetrix's SimModSuite] is required.  As of [https://github.com/SCOREC/core/commit/d956b5ab44f40280f012d7284dc6548324f1b9f2 SCOREC/core@d956b5a] SimModSuite version 11.0-170119dev (or newer) is required.
+If core is built with <code>SIMMETRIX_ENABLED</code> than an install of [http://www.simmetrix.com/products/SimulationModelingSuite/main.html Simmetrix's SimModSuite] is required.  As of [https://github.com/SCOREC/core/commit/d956b5ab44f40280f012d7284dc6548324f1b9f2 SCOREC/core@d956b5a] SimModSuite version 11.0.170411dev (or newer) is required.
 
 == Configure ==
 
