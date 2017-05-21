@@ -6,7 +6,8 @@ balance - balance the computational load while reducing inter process communicat
 pre-process - the creation of phasta input data structures
 
 ## Workflow
-chef's main procedures that require are illustrated below.  Square brackets indicate an optional procedure.
+chef's execution is broken into two main stages, adaptation and pre-processing.  During adaptation the mesh can be uniformly refined, tetrahedronized, or can be modified to satisfy a size field.  After adaptation the mesh can be split to increase the number of parts.  Lastly, the PHASTA pre-processor is executed to produce PHASTA inputs. 
+ Square brackets indicate an optional procedure.
 
 ```
 |------------Adapt----------|--------------|-------Phasta--------|
