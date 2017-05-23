@@ -71,6 +71,8 @@ available options:
 ** Set <code>-DIS_TESTING=True</code>
 * Optional: Build shared libraries (static libs are built by default)
 ** Set <code>-DBUILD_SHARED_LIBS=True</code>
+* Optional: Enable the FORTRAN interface for use with PHASTA-Chef (assuming use of GNU compilers)
+** Set <code>-DPUMI_FORTRAN_INTERFACE=ON -DCMAKE_Fortran_COMPILER=gfortran</code>
 * Optional: Specifying ParMETIS and ZOLTAN install locations
 ** Set <code>-DMETIS_LIBRARY</code> to /path/to/lib/libmetis.a
 ** Set <code>-DPARMETIS_LIBRARY</code> to /path/to/lib/libparmetis.a
