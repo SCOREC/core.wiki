@@ -2,6 +2,13 @@
 
 Folks interested in contributing should check out the [Issues](https://github.com/SCOREC/core/issues) page.  There you should find some easy fixes for anyone with some C/C++ experience.  Before making changes take a look at the [style guide](https://github.com/SCOREC/core/blob/develop/STYLE.md).
 
+Additional guidelines:
+* Don't break the build
+* See the `STYLE` file
+* If in doubt, make a branch
+* Run the ctest suite
+* Don't try to force push to `master` or `develop`; it is disabled
+
 ## How are the branches setup?
 
 The software repository setup is as follows:
