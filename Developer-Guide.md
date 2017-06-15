@@ -4,9 +4,8 @@ Folks interested in contributing should check out the [Issues](https://github.co
 
 Additional guidelines:
 * Don't break the build
-* See the `STYLE` file
 * If in doubt, make a branch
-* Run the ctest suite
+* Run the ctest suite - everything must pass
 * Don't try to force push to `master` or `develop`; it is disabled
 
 ## How are the branches setup?
