@@ -14,7 +14,7 @@ MPI is a required third-party library, there are two good implementations:
 
 [http://www.open-mpi.org/ OpenMPI]
 
-Note that when using the jessie version of mpich <code>-lpthread</code> has to be added directly via <code>-DCMAKE_CXX_FLAGS</code>. 
+Note that when using the jessie version of mpich <code>-lpthread</code> has to be added directly via <code>-D-DSCOREC_EXTRA_CXX_FLAGS</code>. 
 
 Zoltan and ParMetis are strongly recommended third-party libraries.  Note, Zoltan must be built against the ParMETIS install and they must both use the same size indices.
 
