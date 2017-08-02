@@ -8,7 +8,7 @@ Adding a sharing argument to `numberOwnedDimension` that defaults to NULL is fin
 To create a global numbering the PUMI API should force the users to first create a local numbering as described for R2.  This requires no changes in APF and should not require too many changes in the PUMI API implementation.
 
 ## R4
-`synchronizeFieldData` and `numberNodes` delete the sharing object that is passed in or created internally.  Deleting the internally created object is fine since the user never had control/awareness of it, but deleting the users object is a side effect that seems unnecessary.
+`synchronizeFieldData` and `numberNodes` delete the sharing object that is passed in or created internally.  Deleting the **internally** created object is fine since the user never had control/awareness of it, but deleting the users object is a side effect that seems unnecessary.
 
 `synchronizeFieldData` (
 [declaration](https://github.com/SCOREC/core/blob/80f97f53dc36ca64cc70cd5c7e8c707cd45f7c22/apf/apfFieldData.cc#L24)
