@@ -1,10 +1,18 @@
+This discussion is trying to address the issues listed below.
+
 ## R1 
+`numberOwnedDimension`  does not support a user defined definition of sharing.  
+
 Adding a sharing argument to `numberOwnedDimension` that defaults to NULL is fine with me.  Since this API didn't have a sharing argument, and with the proposed change in R4, we can pass safely (no memory leaks etc.) pass `delete=true` to `numberNodes` when the user passes a non-NULL sharing object.
 
-## R2 
+## R2
+`makeGlobal` does provide an argument for a user defined sharing object.
+
 `makeGlobal` takes a local numbering object that has only numbered owned nodes.  In this way it can globalize the numbering without being concerned about the specific sharing rule.  No code change is required here, but the documentation of 'makeGlobal' should give an example of the usage to make it a bit more clear.
 
 ## R3 
+PUMI exposes creation of global numbering creation without first creating a local numbering.  This is a problem because of R2.
+
 To create a global numbering the PUMI API should force the users to first create a local numbering as described for R2.  This requires no changes in APF and should not require too many changes in the PUMI API implementation.
 
 ## R4
