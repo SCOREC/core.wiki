@@ -56,14 +56,10 @@ Below is a list of all `SCOREC/core` references and calls to the `synchronize` f
 
 `numberNodes` ( [implementation](https://github.com/SCOREC/core/blob/80f97f53dc36ca64cc70cd5c7e8c707cd45f7c22/apf/apfNumbering.cc#L226-L230) )
 is an internal `apfNumbering.cc` function called by
-`numberOwnedDimension`:
-https://github.com/SCOREC/core/blob/c6e180330a4de4e86d0e33c9ba2b53042dec0b2f/apf/apfNumbering.cc#L254
-`numberOverlapDimension`:
-https://github.com/SCOREC/core/blob/c6e180330a4de4e86d0e33c9ba2b53042dec0b2f/apf/apfNumbering.cc#L261
-`numberOverlapNodes`:
-https://github.com/SCOREC/core/blob/c6e180330a4de4e86d0e33c9ba2b53042dec0b2f/apf/apfNumbering.cc#L273
-and `numberOwnedNodes`:
-https://github.com/SCOREC/core/blob/c6e180330a4de4e86d0e33c9ba2b53042dec0b2f/apf/apfNumbering.cc#L281
+[`numberOwnedDimension`](https://github.com/SCOREC/core/blob/c6e180330a4de4e86d0e33c9ba2b53042dec0b2f/apf/apfNumbering.cc#L254),
+[`numberOverlapDimension`](https://github.com/SCOREC/core/blob/c6e180330a4de4e86d0e33c9ba2b53042dec0b2f/apf/apfNumbering.cc#L261),
+[`numberOverlapNodes`](https://github.com/SCOREC/core/blob/c6e180330a4de4e86d0e33c9ba2b53042dec0b2f/apf/apfNumbering.cc#L273),
+and [`numberOwnedNodes`](https://github.com/SCOREC/core/blob/c6e180330a4de4e86d0e33c9ba2b53042dec0b2f/apf/apfNumbering.cc#L281).
 
 Here is a list of all `SCOREC/core` calls to the above functions:
 ```
