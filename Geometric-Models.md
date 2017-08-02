@@ -15,7 +15,7 @@ Note, the model created with this code only exists to debug mesh related issues.
 
 ## Simmetrix GeomSim Models
 
-A `.smd` Simmetrix model file is created by either translating a Parasolid or ACIS model OR by creating a Simmetrix discrete (i.e. topological info + bounding box) model directly.
+A `.smd` Simmetrix model file is created by either translating a Parasolid or ACIS model OR by creating a Simmetrix discrete (i.e. topological info + bounding box) model from a surface mesh or otherwise.
 
 Note, a Simmetrix `.smd` file can also contain problem definition and mesh generation attributes; e.g. SimModeler saves 'models' this way.
 
@@ -29,7 +29,9 @@ Usage: simTranslate <acis .sat or parasolid .xmt_txt> <output .smd>
        to do the above and combine it with attributes into one file
 ```
 
-The `mdlConvert` tool can create a discrete model ('.dmg' file extension) from a Simmetrix model file.
+## GMI Topological Model
+
+The `mdlConvert` tool can create a topological model ('.dmg' file extension) from a Simmetrix model file.  Note, this discrete model maintains the same classification as the original model, but drops nearly all the geometry info; I believe it maintains a bounding box.
 ```
 $ mdlConvert
 Convert simmetrix smd model to a gmi dmg model
