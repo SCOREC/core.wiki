@@ -12,7 +12,7 @@ To create a global numbering the PUMI API should force the users to first create
 
 `synchronizeFieldData` (
 [declaration](https://github.com/SCOREC/core/blob/80f97f53dc36ca64cc70cd5c7e8c707cd45f7c22/apf/apfFieldData.cc#L24)
-[implementation](https://github.com/SCOREC/core/blob/5198f7de40b78bc96a79f688d7b2aaae61c614a6/apf/apfFieldData.h#L36) ) is called by `synchronize` and `accumulateFieldData`.
+, [implementation](https://github.com/SCOREC/core/blob/5198f7de40b78bc96a79f688d7b2aaae61c614a6/apf/apfFieldData.h#L36) ) is called by `synchronize` and `accumulateFieldData`.
 
 Below is a list of all `SCOREC/core` references and calls to the `synchronize` functions:
 ```
