@@ -69,7 +69,7 @@ is an internal `apfNumbering.cc` function called by
 [`numberOverlapNodes`](https://github.com/SCOREC/core/blob/c6e180330a4de4e86d0e33c9ba2b53042dec0b2f/apf/apfNumbering.cc#L273),
 and [`numberOwnedNodes`](https://github.com/SCOREC/core/blob/c6e180330a4de4e86d0e33c9ba2b53042dec0b2f/apf/apfNumbering.cc#L281).
 
-Here is a list of all `SCOREC/core` calls to the above functions:
+Here is a list of all `SCOREC/core` references and calls to the above functions:
 ```
 apf/apfArrayData.cc://      num_var = numberOverlapNodes(f->getMesh(),name,s);
 apf/apfArrayData.cc:      if (!n) n = numberOverlapNodes(f->getMesh(),name,s);   
