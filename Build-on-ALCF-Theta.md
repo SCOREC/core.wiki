@@ -102,7 +102,7 @@ Currently Loaded Modulefiles:
 
 ## ParMETIS
 
-````
+```
 #!/bin/bash -e
 metis=/gpfs/theta-fs1/projects/UnsAdaptCFD_tesp/cwsmith/develop/deps/parmetis/parmetis-4.0.3/metis/
 cmake \
