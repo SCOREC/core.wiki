@@ -32,4 +32,4 @@ Subscribe to the mailing list:
 
 If you use these tools, please cite the following paper:
 
-Seegyoung Seol; Smith, C.W.; Ibanez, D.A.; Shephard, M.S., [["A Parallel Unstructured Mesh Infrastructure"|https://www.scorec.rpi.edu/reports/view_report.php?id=627]], in High Performance Computing, Networking, Storage and Analysis (SCC), 2012 SC Companion: , vol., no., pp.1124-1132, 10-16 Nov. 2012, doi: 10.1109/SC.Companion.2012.135
+Daniel A. Ibanez, E. Seegyoung Seol, Cameron W. Smith, and Mark S. Shephard. 2016. [[PUMI: Parallel Unstructured Mesh Infrastructure|https://www.scorec.rpi.edu/reports/view_report.php?id=666]]. ACM Trans. Math. Softw. 42, 3, Article 17 (May 2016), 28 pages. DOI: https://doi.org/10.1145/2814935
