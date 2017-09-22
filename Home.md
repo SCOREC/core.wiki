@@ -12,7 +12,7 @@ To use the code, look over our nightly-generated
 To check the nightly CDash status, visit our
 [[CDash page|http://my.cdash.org/index.php?project=SCOREC]]
 
-Developers should refer to [[this document discussing the APIs and their organization|http://scorec.rpi.edu/~dibanez/crean_intro.pdf]].
+Developers should refer to [[this document|http://scorec.rpi.edu/~dibanez/crean_intro.pdf]] discussing the APIs and their organization.
 
 
 New SCOREC people should read
