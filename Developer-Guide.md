@@ -8,6 +8,10 @@ Additional guidelines:
 * Run the ctest suite - everything must pass
 * Don't try to force push to `master` or `develop`; it is disabled
 
+## Internal APIs
+
+Developers should refer to [[this document|http://scorec.rpi.edu/~cwsmith/crean_intro.pdf]] discussing the APIs and their organization.
+
 ## How are the branches setup?
 
 The software repository setup is as follows:
