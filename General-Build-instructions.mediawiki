@@ -4,7 +4,7 @@ The software can be built manually or via [https://github.com/spack/spack spack]
 
 = Spack Install = 
 
-Download spack then run
+Download [https://github.com/spack/spack spack] then run
 
    spack install pumi +zoltan ^zoltan +parmetis -fortran -shared
 
