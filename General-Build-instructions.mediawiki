@@ -1,5 +1,23 @@
 {{toc}}
 
+The software can be built manually or via [https://github.com/spack/spack spack].
+
+= Spack Install = 
+
+Download spack then run
+
+   spack install pumi +zoltan ^zoltan +parmetis -fortran -shared
+
+This breaks down as:
+
+'pumi +zoltan' install pumi with zoltan support
+
+'^zoltan +parmetis -fortran -shared' - install zoltan with parmetis support, disable the fortran interface, and disable shared libraries
+
+Note, using zoltan shared libraries also works if needed; remove '-shared'.
+
+= Manual Install = 
+
 == Download the code ==
 
 You will need `git` installed for this.
