@@ -22,3 +22,9 @@ This will produce two files per processor:
 2. `linearQTable_0.dat` holding the metric qualities
 
 ## `visualizeAnisoSizes`
+To visualize the anisotropic size field the user can execute the following
+
+`visualizeAnisoSizes <mesh.smb> <output_prefix> <scale field name><frames field name> <n_u> <n_v> <scale>
+`
+where the first four argument are the same as the first four arguments of `measureAnisoStats`, `n_u` and `n_v` are resolutions in the paramerization of the ellipsoid, and `scale` is an scaling factor. This will produce a paraview mesh in which an ellipsoid is drawn at each vertrex of the mesh. 
+
