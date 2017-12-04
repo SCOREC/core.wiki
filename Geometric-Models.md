@@ -37,3 +37,7 @@ $ mdlConvert
 Convert simmetrix smd model to a gmi dmg model
 Usage: mdlConvert <simmetrix smd model> <gmi dmg model>
 ```
+
+## Creating a GMI model instance from a Simmetrix GeomSim model
+
+See https://github.com/SCOREC/core/blob/0b6940649ccf6e928bdcbb411eb6df7de5cb96e1/test/generate.cc#L243
