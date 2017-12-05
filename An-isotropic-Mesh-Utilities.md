@@ -2,6 +2,7 @@
 In our tool-set under the test folder, there are a few utilities for the visualization and measurement of anisotropic meshes. These are
 * `measureAnisoStats`
 * `visualizeAnisoSizes`
+* `runSimxAnisoAdapt`
 
 # How to use
 These utilities require an input `.smb` mesh which has two nodal fields. 
@@ -28,4 +29,9 @@ To visualize the anisotropic size field the user can execute the following
 `
 
 where the first four arguments are the same as the first four arguments of `measureAnisoStats`, `<n_u>` and `<n_v>` are resolutions for the parameterization of the ellipsoid, and `<scale>` is a scaling factor. This will produce a Paraview mesh in which an ellipsoid is drawn at each vertex in the mesh. 
+
+## `runSimxAnisoAdapt`
+To run a simmetrix adapt for comparision purposes the used can execute the following
+
+`runSimxAnisoAdapt <model.dmg> <mesh.smb> <prefix><scale field name> <frame field name>`
 
