@@ -9,7 +9,7 @@ These utilities require an input `.smb` mesh which has two nodal fields.
 1. Field of type `apf::VECTOR` which holds the principal scales/sizes at each node (vertex for linear meshes)
 2. Field of type `apf::MATRIX` which holds the principal directions at each node (vertex for linear meshes).
 
-The name of these fields must be passed to the executable `measureAnisoStats` and `visualizeAnisoSizes`, as will be explained next.
+The name of these fields must be passed to the executable `measureAnisoStats`, `visualizeAnisoSizes` and `runSimxAnisoAdapt`, as will be explained next.
 
 ## `measureAnisoStats`
 To measure the statistic (in metric space) for an anisotropic mesh the user can execute the following
@@ -35,3 +35,4 @@ To run a simmetrix adapt for comparision purposes the used can execute the follo
 
 `runSimxAnisoAdapt <model.dmg> <mesh.smb> <prefix><scale field name> <frame field name>`
 
+This will produce a `.smd` model `prefix.smd`, the initial mesh in simmetrix format `simx_initial.sms`, the adapted mesh in simmetrix format `simx_adapted.sms`, and the adapted mesh in PUMI format `simx_adapted0.smb`
