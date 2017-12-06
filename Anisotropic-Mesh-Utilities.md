@@ -16,11 +16,13 @@ To measure the statistic (in metric space) for an anisotropic mesh the user can 
 
 `measureAnisoStats <mesh.smb> <output_prefix> <scale field name> <frames field name>`
 
-where `<mesh.smb>` is the input (anisotropic) mesh, `<output_prefix>` is the name of the folder were the results will be written to, and 0`<scale field name>`/`<frame field name>` are, respectively, the name of the scales and frames fields in the mesh.
+where `<mesh.smb>` is the input (anisotropic) mesh, `<output_prefix>` is the name of the folder were the results will be written to, and `<scale field name>`/`<frame field name>` are, respectively, the name of the scales and frames fields in the mesh.
 
 This will produce two files per processor:
 1. `linearETable_N.dat` holding the metric edge lengths
-2. `linearQTable_0.dat` holding the metric qualities
+2. `linearQTable_N.dat` holding the metric qualities
+
+And one vtk file `mesh_quality_vis` in which we can see the distribution of the mesh quality.
 
 ## `visualizeAnisoSizes`
 To visualize the anisotropic size field the user can execute the following
