@@ -92,4 +92,10 @@ To profile a mpi only program:
   
 The last line of the above outputs average and std deviation statistics over five runs.  These stats include instructions per cycle, stall counts, branch counts, and cache misses.
 
-# Linux __gprof__ with __gprof2dot.py__
+# _gprof_ with _gprof2dot.py_
+
+Compile the stack with '-pg' flag. After executing your program there will be a `gmon.out`.
+
+`gprof path2executable gmon.out > analysis.txt`
+
+ 
