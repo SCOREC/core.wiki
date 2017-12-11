@@ -91,3 +91,5 @@ To profile a mpi only program:
     perf stat -r 5 -d --output ${case}.stats $run
   
 The last line of the above outputs average and std deviation statistics over five runs.  These stats include instructions per cycle, stall counts, branch counts, and cache misses.
+
+# Linux __gprof__ with __gprof2dot.py__
