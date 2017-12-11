@@ -97,7 +97,7 @@ The last line of the above outputs average and std deviation statistics over fiv
 Compile the stack with `-pg` flag. After executing your program there will be a `gmon.out`. To create the call graph follow these steps:
 
      gprof path2executable gmon.out > analysis.txt
-     path to gprof2dot.py analysis.txt > analysis.dot
+     path2gprof2dot.py/gprof2dot.py analysis.txt > analysis.dot
      dot -Tpdf -o analysis.pdf analysis.dot
 
 `gprof2dot.py` can be downloaded from here [gprof2dot](git@github.com:jrfonseca/gprof2dot.git).
