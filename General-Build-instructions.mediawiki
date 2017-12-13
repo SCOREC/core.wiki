@@ -4,6 +4,8 @@ The software can be built manually or via [https://github.com/spack/spack spack]
 
 = Spack Install = 
 
+This is only recommended for use on a laptop or system without pre-installed libraries/components that you wish to use (like a workstation or cluster).
+
 Download [https://github.com/spack/spack spack] then run
 
    spack install pumi +zoltan ^zoltan +parmetis -fortran -shared
