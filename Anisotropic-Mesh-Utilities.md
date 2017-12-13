@@ -16,13 +16,26 @@ To measure the statistic (in metric space) for an anisotropic mesh the user can 
 
 `measureAnisoStats <mesh.smb> <output_prefix> <scale field name> <frames field name>`
 
-where `<mesh.smb>` is the input (anisotropic) mesh, `<output_prefix>` is the name of the folder were the results will be written to, and `<scale field name>`/`<frame field name>` are, respectively, the name of the scales and frames fields in the mesh.
+where `<mesh.smb>` is the input (anisotropic) mesh, `<output_prefix>` is the name of the folder where the results will be written to, and `<scale field name>`/`<frame field name>` are, respectively, the name of the scales and frames fields in the mesh. 
 
 This will produce two files per processor:
 1. `linearETable_N.dat` holding the metric edge lengths
 2. `linearQTable_N.dat` holding the metric qualities
 
-And one vtk file `mesh_quality_vis` in which we can see the distribution of the mesh quality.
+And one vtk file `mesh_quality_vis` in which we can see the distribution of the mesh quality. 
+
+Note that the input mesh is the adapted mesh whereas the size fields and frames are based on the pre-adapted mesh. These size fields and frames will be destroyed along with the `ma::Input*` object unless a copy of the fields are made: 
+
+```
+apf::Field* adaptSize  = apf::createFieldOn(m, "adapt_size", apf::VECTOR);
+apf::Field* adaptFrame = apf::createFieldOn(m, "adapt_frame", apf::MATRIX);
+
+apf::copyData(adaptSize, sizes);
+apf::copyData(adaptFrame, frames);
+
+ma::Input* in = ma::configure(m,adaptSize,adaptFrame);
+```
+In this example, the `adaptSize` and `adaptFrame` fields will be destroyed but the original `sizes` and `frames` field will be transferred to the adapted mesh at which point you can use the `measureAnisoStats` utility.
 
 ## `visualizeAnisoSizes`
 To visualize the anisotropic size field the user can execute the following
