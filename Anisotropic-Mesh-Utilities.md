@@ -16,7 +16,7 @@ To measure the statistic (in metric space) for an anisotropic mesh the user can 
 
 `measureAnisoStats <mesh.smb> <output_prefix> <scale field name> <frames field name>`
 
-where `<mesh.smb>` is the input (anisotropic) mesh, `<output_prefix>` is the name of the folder where the results will be written to, and `<scale field name>`/`<frame field name>` are, respectively, the name of the scales and frames fields in the mesh. 
+where `<mesh.smb>` is the input (anisotropic) mesh, `<output_prefix>` is the name of the folder where the results will be written to, and `<scale field name>`/`<frame field name>` are, respectively, the name of the scales and frames fields in the mesh. Note that, the input mesh can be non-simplex mesh. But the non-simplex mesh elements will be ignored for now. 
 
 This will produce two files per processor:
 1. `linearETable_N.dat` holding the metric edge lengths
