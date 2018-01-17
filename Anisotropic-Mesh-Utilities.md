@@ -9,7 +9,7 @@ These utilities require an input `.smb` mesh which has two nodal fields:
 1. Field of type `apf::VECTOR` which holds the principal scales/sizes at each node (vertex for linear meshes)
 2. Field of type `apf::MATRIX` which holds the principal directions at each node (vertex for linear meshes).
 
-**or** an input `.sms` mesh which may or may not have the above two nodal fields. In case of there are not these two nodal fields, the size field is obtained by using `V_size`.
+**OR** an input `.sms` mesh which may or may not have the above two nodal fields. In case of there are not these two nodal fields, the size field is obtained by using `V_size`.
 
 The name of these fields must be passed to the executable `measureAnisoStats`, `visualizeAnisoSizes` and `runSimxAnisoAdapt`, as will be explained next.
 
