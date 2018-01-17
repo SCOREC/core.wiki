@@ -5,18 +5,20 @@ In our tool-set under the test folder, there are a few utilities for the visuali
 * `runSimxAnisoAdapt`
 
 # How to use
-These utilities require an input `.smb` mesh which has two nodal fields. 
+These utilities require an input `.smb` mesh which has two nodal fields:
 1. Field of type `apf::VECTOR` which holds the principal scales/sizes at each node (vertex for linear meshes)
 2. Field of type `apf::MATRIX` which holds the principal directions at each node (vertex for linear meshes).
+
+or an input `.sms` mesh which may or may not have the above two nodal fields. In case of there are not these two nodal fields, the size field is obtained by using `V_size`.
 
 The name of these fields must be passed to the executable `measureAnisoStats`, `visualizeAnisoSizes` and `runSimxAnisoAdapt`, as will be explained next.
 
 ## `measureAnisoStats`
 To measure the statistic (in metric space) for an anisotropic mesh the user can execute the following
 
-`measureAnisoStats <mesh.smb> <output_prefix> <scale field name> <frames field name>`
+`measureAnisoStats <mesh.smb/sms> <output_prefix> <scale field name> <frames field name>`
 
-where `<mesh.smb>` is the input (anisotropic) mesh, `<output_prefix>` is the name of the folder where the results will be written to, and `<scale field name>`/`<frame field name>` are, respectively, the name of the scales and frames fields in the mesh. Note that, the input mesh can be non-simplex mesh. But the non-simplex mesh elements will be ignored for now. 
+where `<mesh.smb/sms>` is the input (anisotropic) mesh, `<output_prefix>` is the name of the folder where the results will be written to, and `<scale field name>`/`<frame field name>` are, respectively, the name of the scales and frames fields in the mesh. Note that, the input mesh can be non-simplex mesh. But the non-simplex mesh elements will be ignored for now. 
 
 This will produce two files per processor:
 1. `linearETable_N.dat` holding the metric edge lengths
@@ -40,7 +42,7 @@ In this example, the `adaptSize` and `adaptFrame` fields will be destroyed but t
 ## `visualizeAnisoSizes`
 To visualize the anisotropic size field the user can execute the following
 
-`visualizeAnisoSizes <mesh.smb> <output_prefix> <scale field name><frames field name> <n_u> <n_v> <scale>
+`visualizeAnisoSizes <mesh.smb/sms> <output_prefix> <scale field name><frames field name> <n_u> <n_v> <scale>
 `
 
 where the first four arguments are the same as the first four arguments of `measureAnisoStats`, `<n_u>` and `<n_v>` are resolutions for the parameterization of the ellipsoid, and `<scale>` is a scaling factor. This will produce a Paraview mesh in which an ellipsoid is drawn at each vertex in the mesh. 
