@@ -13,6 +13,12 @@ Usage: mkmodel <mesh> <out model (.dmg)>
 
 Note, the model created with this code only exists to debug mesh related issues.  The null model works by creating a dummy model entity for the first call to retrieve classification for each mesh entity.
 
+## Parasolid and ACIS Models
+
+Parasolid and ACIS Models are supported through use of the Simmetrix SimModSuite GeomSim APIs (note that this interface is different from the GeomSim Models discussed next).
+
+Parasolid and ACIS are commercial/closed-source kernels that are only available on x86 gnu/linux systems.  This means that Parasolid and ACIS models cannot be used on IBM Power systems and or the BlueGene/Q.
+
 ## Simmetrix GeomSim Models
 
 A `.smd` Simmetrix model file is created by either translating a Parasolid or ACIS model OR by creating a Simmetrix discrete (i.e. topological info + bounding box) model from a surface mesh or otherwise.
