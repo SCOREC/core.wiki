@@ -4,7 +4,7 @@ The software can be built manually or via [https://github.com/spack/spack spack]
 
 = Spack Install = 
 
-This is only recommended for use on a laptop or system without pre-installed libraries/components that you wish to use (like a workstation or cluster).
+Spack is a bit tricky to configure on a system with many pre-installed libraries/components that you wish to use (cmake, mpi, etc.).  Thus, for folks new to Spack, using spack is not recommended for a workstation or cluster.  This procedure is also not recommended for folks who wish to edit the PUMI source code.  For developers, installing `zoltan` and `parmetis` through Spack is a good idea.
 
 Download [https://github.com/spack/spack spack] then run
 
