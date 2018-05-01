@@ -38,4 +38,6 @@ options:
   --native-model=/path/to/model   Load the native Parasolid or ACIS model that the GeomSim model uses
 ```
 
+Be aware that there is often an existing `convert` in your `PATH` so be certain you are calling the correct binary.
+
 
