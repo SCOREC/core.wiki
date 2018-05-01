@@ -2,6 +2,12 @@
 
 See https://github.com/SCOREC/gmshToPumi.
 
+### conversion to an MDS `.smb` mesh
+
+Use the `from_gmsh` utility to convert a `.msh` mesh classified on a `.dmg` model (from gmodel - see link above) to a `.smb` mesh:
+
+`from_gmsh <in model .dmg> <in .msh> <out .smb>`
+
 ## Simmetrix
 
 ### Serial Generation
@@ -17,5 +23,19 @@ module load pumi
 mpirun -np <number_of_processes> generate <model (.smd)> <mesh_case_name>
 ```
 
+This process generates an `.smb` mesh with the name `<mesh_case_name>`.
+
+### Conversion to an MDS `.smb` mesh
+
+Use the `convert` utility to convert a `.sms` mesh classified on a GeomSim, Parasolid or ACIS model (`.smd`,`.x_t`, `.sat`) to a `.smb` mesh:
+
+```
+convert [options] <model file> <simmetrix mesh> <scorec mesh>
+options:
+  --no-pyramid-fix                Disable quad-connected pyramid tetrahedronization
+  --attach-order                  Attach the Simmetrix element order as a Numbering
+  --enable-log                    Enable Simmetrix logging
+  --native-model=/path/to/model   Load the native Parasolid or ACIS model that the GeomSim model uses
+```
 
 
