@@ -1,3 +1,9 @@
+## ANSYS
+ 
+Use the `from_ansys` utility to load ANSYS `.node` and `.elem` mesh files and create an `.smb` mesh and `.dmg` discrete model.
+
+`from_ansys <in .node> <in .elem> <out .dmg> <out .smb>`
+
 ## Gmsh
 
 See https://github.com/SCOREC/gmshToPumi.
