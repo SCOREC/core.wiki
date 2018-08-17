@@ -42,8 +42,8 @@ cd build
 source ../config-rsa.sh
 ```
 
-## make
+## make and install
 
 ```
-make -j8
+make install -j8
 ```
