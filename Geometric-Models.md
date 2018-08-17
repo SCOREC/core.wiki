@@ -13,6 +13,10 @@ Usage: mkmodel <mesh> <out model (.dmg)>
 
 Note, the model created with this code only exists to debug mesh related issues.  The null model works by creating a dummy model entity for the first call to retrieve classification for each mesh entity.
 
+## GModels
+
+See https://github.com/SCOREC/core/wiki/Mesh-Generation#gmsh
+
 ## Parasolid and ACIS Models
 
 Parasolid and ACIS Models are supported through use of the Simmetrix SimModSuite GeomSim APIs (note that this interface is different from the GeomSim Models discussed next).
