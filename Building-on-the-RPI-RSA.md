@@ -1,4 +1,4 @@
-# Compile with mvapich
+# Compile with mvapich2
 ## environment file
 
 create the file `env-rsa.sh` with the following contents
