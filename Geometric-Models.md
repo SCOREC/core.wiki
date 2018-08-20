@@ -43,11 +43,11 @@ Usage: simTranslate <acis .sat or parasolid .xmt_txt> <output .smd>
 
 The `mktopomodel` tool can create a topological model ('.dmg' file extension) from a mesh.  The underlying call to [`deriveMdsModel(...)`](https://github.com/SCOREC/core/blob/ecc64db4e488b64d39a7439d50f711e8cdc7f1c6/mds/apfMDS.h#L102-L107) "will classify all interior entities onto a model region and all boundary entities onto a boundary model entity, as defined by mesh upward adjacencies."
 
-The `mdlConvert` tool can create a topological model from a Simmetrix model file.  Note, this discrete model maintains the same classification as the original model, but drops nearly all the geometry info; I believe it maintains a bounding box.
+The `mdlConvert` tool can create a topological model from a Parasolid or Simmetrix GeomSim file.  Note, this discrete model maintains the same classification as the original model, but drops nearly all the geometry info; I believe it maintains a bounding box.
 ```
 $ mdlConvert
-Convert simmetrix smd model to a gmi dmg model
-Usage: mdlConvert <simmetrix smd model> <gmi dmg model>
+Convert parasolid or simmetrix geomsim model to a gmi topological model
+Usage: ./mdlConvert <input model> <output model prefix>.dmg
 ```
 
 ## Creating a GMI model instance from a Simmetrix GeomSim model
