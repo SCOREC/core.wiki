@@ -52,15 +52,16 @@ make install -j8
 
 # Compile with openmpi
 
-Please note that we don't have Zoltan for openmpi on RSA yet. So we have to turn Zoltan off when configuring. 
-
 ## environment file
 
 create the file `env-rsa.sh` with the following contents
 ```
 module load \
   gcc/6.3.0_1 \
-  openmpi/2.1.1_1 \ 
+  openmpi/2.1.1_1 \
+  parmetis \
+  zoltan \
+  pumi \
   simmetrix/simModSuite/12.0-180811 \
   cmake/3.9.1
 ```
@@ -78,7 +79,7 @@ cmake .. \
   -DCMAKE_C_COMPILER="mpicc" \
   -DCMAKE_CXX_COMPILER="mpicxx" \
   -DSIM_MPI="openmpi2" \
-  -DENABLE_ZOLTAN=OFF \
+  -DENABLE_ZOLTAN=ON \
   -DCMAKE_INSTALL_PREFIX=$PWD/install/ \
   -DENABLE_SIMMETRIX=True \
   -DENABLE_FIELDSIM=True \
