@@ -9,7 +9,8 @@ module load cmake
 
 ## Bzip2
 
-Make a script with the following contents and run it.
+Make a script with the following contents and run it:
+NOTE: As of 09/17/18 the bzip.org website is unregistered, try ```https://fossies.org/linux/misc/bzip2-1.0.6.tar.gz``` instead.
 
 ```
 #!/bin/bash -e
