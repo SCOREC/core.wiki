@@ -10,14 +10,15 @@ module load cmake
 ## Bzip2
 
 Make a script with the following contents and run it:
-NOTE: As of 09/17/18 the bzip.org website is unregistered, try ```https://fossies.org/linux/misc/bzip2-1.0.6.tar.gz``` instead.
+
+NOTE: As of 09/17/18 the bzip.org website is unregistered, so the ```http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz``` file is unobtainable. The script has been switched to use ```https://fossies.org/linux/misc/bzip2-1.0.6.tar.gz``` instead.
 
 ```
 #!/bin/bash -e
 [ $# -ne 1 ] && echo "Usage: $0 <path to deps install dir>" && exit 1
 DEPS_INSTALL_DIR=$1
 [ ! -e $DEPS_INSTALL_DIR ] &&  echo "ERROR $DEPS_INSTALL_DIR does not exist" && exit 1
-wget http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz
+wget https://fossies.org/linux/misc/bzip2-1.0.6.tar.gz
 tar xf bzip2-1.0.6.tar.gz
 cd bzip2-1.0.6
 sed -i 's!CC=gcc!CC=cc!g' Makefile
