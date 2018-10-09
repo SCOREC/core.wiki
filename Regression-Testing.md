@@ -1,7 +1,7 @@
 Testing is crucial to developing reliable software.
 SCOREC/core testing comes in two main forms:
 
-0. Continuous integration tests using Travis CI.
+0. Continuous integration tests using [Travis CI](https://www.google.com/url?q=https://travis-ci.com/SCOREC/core&sa=D&source=hangouts&ust=1539192285817000&usg=AFQjCNGhhIJMvXkir9aNLfvrthzt42SMkQ).
 1. Regression tests that developers are encouraged
    to run locally on their own machines after making
    changes.
