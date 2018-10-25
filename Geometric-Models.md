@@ -1,3 +1,7 @@
+## Support for adaptation
+
+Improving the approximation of the mesh to the geometric model during mesh adaptation ('snapping') is only supported with the analytic, Parasolid, Acis, and GeomSim models; they provide parametric representations of the boundary.  When there is adaptation on a model without snapping then the spatial position of the boundary is defined by the positions of the original mesh entities.  Note, the topology on the boundary can still change (e.g., vertices added along a facet). 
+
 ## NULL Models
 
 AVOID THIS UNLESS YOU ARE DEBUGGING A MESH ISSUE
@@ -12,6 +16,14 @@ Usage: mkmodel <mesh> <out model (.dmg)>
 ```
 
 Note, the model created with this code only exists to debug mesh related issues.  The null model works by creating a dummy model entity for the first call to retrieve classification for each mesh entity.
+
+## Analytic
+
+Analytic models are defined by closed form expressions defined via APIs.  API documentation is here:
+https://github.com/SCOREC/core/blob/master/gmi/gmi_analytic.h
+and an example is here:
+https://github.com/SCOREC/core/blob/59d03165714ac2c2069f4de6a3d08bd3ba041d20/test/bezierSubdivision.cc#L57-L71
+
 
 ## GModels
 
