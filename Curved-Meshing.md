@@ -137,6 +137,11 @@ As can be seen in the figures, even though Paraview shows the mid-edge nodes in 
 
 ![Face_Subdivision](https://github.com/SCOREC/core/wiki/images/curved_visualization/curved_face_subdivision.svg.png) 
 
+
+## Visualization (wire-frames)
+`writeCurvedWireFrame (apf::Mesh *m, int n, const char *prefix)` is used to write a curved wire-frame file. This file can be loaded in Paraview on top of the output from `writeCurvedVtuFiles (apf::Mesh *m, int type, int n, const char *prefix)` to get a better visualization for the curved mesh. Note that turning on the "surface with edge option" for the mesh outputted by `writeCurvedVtuFiles (apf::Mesh *m, int type, int n, const char *prefix)` will show the edges on all the subdivided triangles or tets, and that is not always desired. 
+
+
 ## Tests
 
 There are currently 6 main test files, which contain examples of code usage:
