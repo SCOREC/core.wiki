@@ -1,3 +1,7 @@
+A **local partitioner** partitions the mesh elements assigned to each process independently of the other processes.  For Zoltan, ParMETIS, and our geometric partitioners we run one instance of the partitioner per process using the MPI_COMM_SELF communicator; the partitioner runs in serial on each process.  A **global partitioner** partitions the mesh elements assigned to all processes. For Zoltan, ParMETIS, and our geometric partitioners we run one instance of the partitioner across all processes; the partitioner runs in parallel.  
+
+`zsplit` is a local partitioner that calls the ParMETIS multi-level part k-way graph method.  When it is run on a serial mesh it is effectively operating a as global partitioner as it sees all the mesh elements.  
+
 ## ptnParma
 
 The ptnParma tool from [SCOREC/core](https://github.com/SCOREC/core/blob/master/test/ptnParma.cc) provides a command line tool to partition and load balance a mesh using Zoltan and ParMA.
