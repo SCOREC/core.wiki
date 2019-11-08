@@ -8,6 +8,12 @@ A **local partitioner** partitions the mesh elements assigned to each process in
 
 Global and local partitioners have a lower bound on memory cost that is N + N(1-1/T); N is the memory cost of a part on a given process and T is the split factor (i.e., the number of target parts each part will be divided into).  This cost is due to the replication of mesh elements before they are sent to the destination processes.  For example, to split a mesh from one part to four 3/4 of the mesh elements need to be copied then sent to the new processes; mesh elements are removed from the source/original part after they are copied.  Note, **global** multi-level graph based partitioning methods (e.g., ParMETIS Part K-way) may hit peak memory usage during the partition computation (which precedes the element migration procedure) for process counts at or above 16 thousand.
 
+## Available Tools in PUMI/core
+
+* `split` - recursive inertial bisection local partitioner
+* `zsplit` - ParMETIS Part K-way global partitioner
+
+
 ## ptnParma
 
 The ptnParma tool from [SCOREC/core](https://github.com/SCOREC/core/blob/master/test/ptnParma.cc) provides a command line tool to partition and load balance a mesh using Zoltan and ParMA.
