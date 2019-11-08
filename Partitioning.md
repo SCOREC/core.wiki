@@ -4,15 +4,18 @@ A **local partitioner** partitions the mesh elements assigned to each process in
 
 `zsplit` is a local partitioner that calls the ParMETIS multi-level part k-way graph method.  `split` is also a local partitioner; it uses a recursive inertial bisection method.  When either is run on a serial mesh it is effectively operating a as global partitioner as it sees all the mesh elements.
 
+A load balancer operates on existing parts to improve their balance; no additional parts are created.
+
 ## Memory Usage
 
 Global and local partitioners have a lower bound on memory cost that is N + N(1-1/T); N is the memory cost of a part on a given process and T is the split factor (i.e., the number of target parts each part will be divided into).  This cost is due to the replication of mesh elements before they are sent to the destination processes.  For example, to split a mesh from one part to four 3/4 of the mesh elements need to be copied then sent to the new processes; mesh elements are removed from the source/original part after they are copied.  Note, **global** multi-level graph based partitioning methods (e.g., ParMETIS Part K-way) may hit peak memory usage during the partition computation (which precedes the element migration procedure) for process counts at or above 16 thousand.
 
-## Available Tools in PUMI/core
+## Available Partitioning Tools in PUMI/core
 
 * `split` - recursive inertial bisection local partitioner
-* `zsplit` - ParMETIS Part K-way global partitioner
-
+* `zsplit` - ParMETIS Part K-way local partitioner
+* `ptnParma` - combines partitioning with load balancing - see below for details
+* `zbalance` - ParMETIS Part K-way global load balancer
 
 ## ptnParma
 
