@@ -22,7 +22,7 @@ Note, using zoltan shared libraries also works if needed; remove '-shared'.
 
 You will need `git` installed for this.
 
-  git clone https://github.com/SCOREC/core.git scorec
+  git clone https://github.com/SCOREC/core.git core
 
 == Install dependencies ==
 
@@ -56,7 +56,7 @@ You will need `cmake` installed for this.
 An example configure script is provided
 
 <pre>
-cd scorec
+cd core
 mkdir build
 cd build
 source ../example_config.sh
@@ -132,7 +132,7 @@ To install the libraries and headers after defining CMAKE_INSTALL_PREFIX, run
 
 Download the test meshes
 
-  git clone git@github.com:SCOREC/pumi-meshes.git
+  git clone https://github.com/SCOREC/pumi-meshes.git
 
 Reconfigure with MESHES and IS_TESTING defined
 
