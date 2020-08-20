@@ -1,5 +1,3 @@
-{{toc}}
-
 The software can be built manually or via [https://github.com/spack/spack spack].
 
 = Spack Install = 
