@@ -3,8 +3,9 @@
 2. create a github issue documenting significant release changes and updates
 ```
 This issue is to document functionality and features added to PUMI since the #.#.# release (SHA1):
-    <feature> (SHA1,issueNumber)
-    <otherfeature> (SHA1,issueNumber)
+
+ - <feature> (SHA1,issueNumber)
+ - <otherfeature> (SHA1,issueNumber)
 ```
 3. push to github and include the issue # in the commit message
 4. merge develop to master
