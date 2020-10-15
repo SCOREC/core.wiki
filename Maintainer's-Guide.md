@@ -12,6 +12,9 @@ This issue is to document functionality and features added to PUMI since the #.#
 5. create tag
 ```
 git checkout master
+git pull
+# sanity check that the version commit is present!
+git log -10 --decorate --oneline
 git tag -a v#.#.# -m "PUMI version #.#.#"
 git push origin v#.#.#
 ```
