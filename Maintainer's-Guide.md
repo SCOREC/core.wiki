@@ -34,7 +34,7 @@ git checkout -b pumi####
 
 2. Edit `pumi/package.py` and be sure to change both the
 
-- version number
+- version number and 
 - commit hash
 
 3. As of spack 0.15.4 the following script will build and install pumi:
