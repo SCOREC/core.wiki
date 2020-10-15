@@ -25,19 +25,19 @@ git push origin v#.#.#
 
 ## Updating the spack version
 
-Create a branch of spack `develop`
+1. Create a branch of spack `develop`
 
 ```
 git checkout develop
 git checkout -b pumi#### 
 ```
 
-Edit `pumi/package.py` and be sure to change both the
+2. Edit `pumi/package.py` and be sure to change both the
 
 - version number
 - commit hash
 
-As of spack 0.15.4 the following script will build and install pumi:
+3. As of spack 0.15.4 the following script will build and install pumi:
 
 ```
 #!/bin/bash -x
@@ -72,4 +72,4 @@ spack spec -I $spec
 spack install $spec
 ```
 
-Push the branch to `SCOREC/spack` and create a PR to Spack `develop`.
+4. Push the branch to `SCOREC/spack` and create a PR to Spack `develop`.
