@@ -15,3 +15,54 @@ git checkout master
 git tag -a v#.#.# -m "PUMI version #.#.#"
 git push origin v#.#.#
 ```
+
+## Updating the spack version
+
+Create a branch of spack `develop`
+
+```
+git checkout develop
+git checkout -b pumi#### 
+```
+
+Edit `pumi/package.py` and be sure to change both the
+
+- version number
+- commit hash
+
+As of spack 0.15.4 the following script will build and install pumi:
+
+```
+#!/bin/bash -x
+date=`date +%F-%H-%M`
+pumiSpackDir=$HOME/pumiSpack_${date}
+mkdir -p $pumiSpackDir
+cd $pumiSpackDir
+git clone -b pumi224 https://github.com/SCOREC/spack.git
+cd spack
+export SPACK_ROOT=$PWD
+source $SPACK_ROOT/share/spack/setup-env.sh
+which spack # sanity check
+
+#yaml files
+spack external find --not-buildable --scope site
+
+# setup scratch space for spack
+spackScratch=$pumiSpackDir/spack_scratch
+mkdir -p $spackScratch
+(
+cat <<APPEND_HEREDOC
+config:
+  build_stage:
+   - \$tempdir/\$user/spack-stage
+   - $spackScratch
+   - ~/.spack/stage
+APPEND_HEREDOC
+) >> $SPACK_ROOT/etc/spack/config.yaml
+
+spec="pumi" 
+spack spec -I $spec
+spack install $spec
+```
+
+Push the branch to `SCOREC/spack` and create a PR to Spack `develop`.
