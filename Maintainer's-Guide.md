@@ -1,6 +1,6 @@
 ## Creating a Release
 
-1. create a github issue documenting significant release changes and updates
+1. create a github issue documenting significant release changes; review the commit log and closed issues to find them
 
 ```
 This issue is to document functionality and features added to PUMI since the #.#.# release (SHA1):
