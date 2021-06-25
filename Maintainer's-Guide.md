@@ -16,7 +16,7 @@ This issue is to document functionality and features added to PUMI since the #.#
 ```
 pumi version #.#.#                                                                                                                                                                                                                                                                                                           
                                                                                                                                                                                                                                                                                                                              
-see issue #abcd 
+see issue #<###>
 ```
 
 5. push
