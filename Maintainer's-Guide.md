@@ -50,12 +50,15 @@ git push -u scorec pumi####
 4. As of spack 0.15.4 the following script will build and install pumi:
 
 ```
-#!/bin/bash -x
+#!/bin/bash
+[[ $# -ne 1 ]] && echo "Test a PUMI Spack build." && echo "Usage: $0 <branch name>" && exit 1
+set -x
+branch=$1
 date=`date +%F-%H-%M`
-pumiSpackDir=$HOME/pumiSpack_${date}
+pumiSpackDir=$PWD/pumiSpack_${date}
 mkdir -p $pumiSpackDir
 cd $pumiSpackDir
-git clone -b pumi### https://github.com/SCOREC/spack.git #edit this line
+git clone -b ${branch} git@github.com:SCOREC/spack.git
 cd spack
 export SPACK_ROOT=$PWD
 source $SPACK_ROOT/share/spack/setup-env.sh
