@@ -47,7 +47,9 @@ source share/spack/setup-env.sh
 git push -u scorec pumi####
 ```
 
-4. As of spack 0.16.2 (develop@03f54ea4bb) the following script will build and install pumi
+4. As of spack 0.16.2 (develop@03f54ea4bb) the following script will build and install pumi.
+
+Create a file named `testSpackPumi.sh`:
 
 ```
 #!/bin/bash
@@ -88,7 +90,8 @@ spack install $spec
 Run the script:
 
 ```
-chmod +x test
+chmod +x testSpackPumi.sh
+./testSpackPumi.sh pumi####
 ```
 
 5. Create a PR to Spack `develop`.
