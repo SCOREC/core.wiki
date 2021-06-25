@@ -29,14 +29,16 @@ see issue #<###>
 1. Create a branch of spack `develop`
 
 ```
-git checkout develop
+git clone -b develop git@github.com:spack/spack.git 
 git checkout -b pumi#### 
+cd spack
+source share/spack/setup-env.sh
 ```
 
-2. Edit `pumi/package.py` and be sure to change both the
+2. Run `spack edit pumi` to edit `pumi/package.py` and change both the
 
 - version number and 
-- commit hash
+- commit hash which changes the pumi version (step 4 above)
 
 3. As of spack 0.15.4 the following script will build and install pumi:
 
