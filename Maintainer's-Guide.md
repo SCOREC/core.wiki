@@ -32,6 +32,7 @@ see issue #<###>
 git clone -b develop git@github.com:spack/spack.git 
 git checkout -b pumi#### 
 cd spack
+git remote add scorec git@github.com:SCOREC/spack.git # add scorec remote for the new branch
 source share/spack/setup-env.sh
 ```
 
@@ -40,7 +41,13 @@ source share/spack/setup-env.sh
 - version number and 
 - commit hash which changes the pumi version (step 4 above)
 
-3. As of spack 0.15.4 the following script will build and install pumi:
+3. Push the new branch
+
+```
+git push -u scorec pumi####
+```
+
+4. As of spack 0.15.4 the following script will build and install pumi:
 
 ```
 #!/bin/bash -x
@@ -48,7 +55,7 @@ date=`date +%F-%H-%M`
 pumiSpackDir=$HOME/pumiSpack_${date}
 mkdir -p $pumiSpackDir
 cd $pumiSpackDir
-git clone -b pumi224 https://github.com/SCOREC/spack.git
+git clone -b pumi### https://github.com/SCOREC/spack.git #edit this line
 cd spack
 export SPACK_ROOT=$PWD
 source $SPACK_ROOT/share/spack/setup-env.sh
@@ -75,4 +82,4 @@ spack spec -I $spec
 spack install $spec
 ```
 
-4. Push the branch to `SCOREC/spack` and create a PR to Spack `develop`.
+5. Create a PR to Spack `develop`.
