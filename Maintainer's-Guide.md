@@ -12,6 +12,13 @@ This issue is to document functionality and features added to PUMI since the #.#
 2. apply the issue/PR label 'v#.#.#' to significant issues and PR that are part of the release
 3. increase the pumi version # in [CMakeLists.txt](https://github.com/SCOREC/core/blob/d200cb366813695d0f18b514d8d8ecc382cb79fc/CMakeLists.txt#L9) in the `develop` branch
 4. commit; include the issue # in the commit message
+
+```
+pumi version #.#.#                                                                                                                                                                                                                                                                                                           
+                                                                                                                                                                                                                                                                                                                             
+see issue #abcd 
+```
+
 5. push
 6. create the tag `git tag -a v#.#.# -m "PUMI version #.#.#"`
 7. push the tag `git push origin v#.#.#`
