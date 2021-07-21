@@ -12,7 +12,7 @@ Global and local partitioners have a lower bound on memory cost that is N + N(1-
 
 ## Available Partitioning Tools in PUMI/core
 
-* `split` - recursive inertial bisection local partitioner, requires that the increase in part count power is a power of 2 (i.e., 2, 4, 8, ...)
+* `split` - recursive inertial bisection local partitioner, requires that the split factor (F=T/S, where T and S are the target and source part counts, respectively) is a power of 2 (i.e., 2, 4, 8, ...)
 * `zsplit` - ParMETIS Part K-way local partitioner
 * `ptnParma` - combines partitioning with load balancing - see below for details
 * `zbalance` - ParMETIS Part K-way global load balancer
