@@ -1,3 +1,12 @@
+# SCOREC use in Albany as of August 2021
+
+- In Albany there is a commit that renames the most recent albany-scorec 'AMP' project to 'TDM':
+https://github.com/SNLComputation/Albany/commit/df7349b370e546f1a85b2ae330a6784f45e2c34d
+then a commit that removes the TDM project:
+https://github.com/SNLComputation/Albany/commit/0277ceadb599848aeed768847ff2efe5f3bc3f02
+- In the commit before TDM was remove there was a src/adapt directory which does not exist in master.
+- SCOREC was removed from Albany nightly testing here: https://github.com/SNLComputation/Albany/commit/83cc5e825ee54823d65953bbcb5b02aeb11726f5
+
 # Evaluator System
 
 Albany has a flexible system of “evaluators” which is how it builds different kinds of solvers. An evaluator is just a function that takes some fields as input and outputs other fields. Example evaluators are:
