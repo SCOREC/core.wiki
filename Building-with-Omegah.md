@@ -1,5 +1,4 @@
-On a SCOREC RHEL7 system:
-
+The following was tested on a SCOREC RHEL7 system with SCOREC/omega_h master@[9174a9](https://github.com/SCOREC/omega_h/commit/9174a9eec682385b80a8c7dc7d8fcd8bd14714c8) and SCOREC/core develop@[babf73](https://github.com/SCOREC/core/commit/babf73b8c8ee5ef46f49f2c9dd5ff7e5a3e907bd).
 
 ## build omegah
 
