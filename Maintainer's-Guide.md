@@ -30,8 +30,8 @@ see issue #<###>
 
 ```
 git clone -b develop git@github.com:spack/spack.git 
-git checkout -b pumi#### 
 cd spack
+git checkout -b pumi#### 
 git remote add scorec git@github.com:SCOREC/spack.git # add scorec remote for the new branch
 source share/spack/setup-env.sh
 ```
