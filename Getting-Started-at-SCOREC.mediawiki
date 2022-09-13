@@ -6,7 +6,13 @@ After getting an account on SCOREC systems you should have a username and passwo
 
   ssh myusername@jumpgate.scorec.rpi.edu
 
-Enter your password at the prompt and you should end up logged into jumpgate. From here you can log in to any other SCOREC workstation. A list of workstations and their specs can be found here: https://www.scorec.rpi.edu/wiki/List_of_Computers.
+Enter your password at the prompt and you should end up logged into jumpgate. 
+
+If you are off campus (not on the RPI network) use the jumpgate multi-factor authentication gateway machine:
+
+  ssh myusername@jumpgate-mfa.scorec.rpi.edu
+
+From here you can log in to any other SCOREC workstation. A list of workstations and their specs can be found here: https://www.scorec.rpi.edu/wiki/List_of_Computers.
 
 Since you're already inside SCOREC systems, you don't need to repeat your username or scorec.rpi.edu.
 
@@ -36,9 +42,13 @@ Similarly, to copy the same file from your SCOREC home directory onto your home 
 
 As you can see, scp is a lot like cp except the source and destination files can be on different machines.
 
+Replace `jumpgate` with `jumpgate-mfa` in the above commands if you are off campus.
+
 == Modules ==
 
-There are several pieces of third-party software required to compile SCOREC code, as well as other programs that you may find useful in development. For various reasons these are not available by default, and need to be activated through the module system. We have prepared a basic set of modules necessary to compile the code. This script should be executed once right after logging in to a workstation.
+There are several pieces of third-party software required to compile SCOREC code, as well as other programs that you may find useful in development. For various reasons these are not available by default, and need to be activated through the module system. 
+
+For building PUMI, We have prepared a basic set of modules necessary to compile the code.  This script should be executed once right after logging in to a workstation.
 
   source env-scorec.sh
 
@@ -51,7 +61,9 @@ the next step:
 
 Git is SCOREC's source code repository management program. It is used to synchronize changes made by programmers to and from a central source code repository, as well as individual distributed copies of it. A great interactive tutorial is here https://pcottle.github.io/learnGitBranching/ .
 
-Github is SCOREC's project hosting provider. It provides web pages, wikis, permission control, and activity logs for each SCOREC project, and contains each project's source code repository. Here is the command that will checkout a copy of all the code from git. It is recommended that you run this in your /lore directory on a SCOREC workstation.
+Github is SCOREC's project hosting provider. It provides web pages, wikis, permission control, and activity logs for each SCOREC project, and contains each project's source code repository. Here is the command that will checkout a copy of all the code from git. 
+
+To clone PUMI, run this in your /lore directory on a SCOREC workstation.
 
   git clone https://github.com/SCOREC/core.git core
 
