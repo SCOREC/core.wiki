@@ -38,8 +38,6 @@ As you can see, scp is a lot like cp except the source and destination files can
 
 == Modules ==
 
-Currently we are transitioning from Debian 6/8 to Red Hat Enterprise Linux 7 (RHEL7). If your machine is running RHEL7 look here: https://wiki.scorec.rpi.edu/wiki/Red_Hat_Environment (SCOREC login required) for information on setting up your environment to use the correct modules, otherwise continue below.
-
 There are several pieces of third-party software required to compile SCOREC code, as well as other programs that you may find useful in development. For various reasons these are not available by default, and need to be activated through the module system. We have prepared a basic set of modules necessary to compile the code. This script should be executed once right after logging in to a workstation.
 
   source env-scorec.sh
