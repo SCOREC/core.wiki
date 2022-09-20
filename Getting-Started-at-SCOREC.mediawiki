@@ -65,16 +65,16 @@ Github is SCOREC's project hosting provider. It provides web pages, wikis, permi
 
 === SSH protocol ===
 
-The SSH protocol can be used for communicating with GitHub on the command line (e.g., commands like `git clone git@github.com:<repo>`).  The alternative is to use HTTPS.  SSH supports running pull/push/etc. commands without typing my password each time and avoids authentication tokens needed by password-less HTTPS access.  If you want to setup SSH based communications running the following commands on **SCOREC**.  Note, they assume that you do not have an existing default SSH keypair (run `ls ~/.ssh` and look for `id_rsa[.pub]`).
+The SSH protocol can be used for communicating with GitHub on the command line (e.g., commands like 'git clone git@github.com:<repo>').  The alternative is to use HTTPS.  SSH supports running pull/push/etc. commands without typing my password each time and avoids authentication tokens needed by password-less HTTPS access.  If you want to setup SSH based communications running the following commands on SCOREC.  Note, they assume that you do not have an existing default SSH keypair (run 'ls ~/.ssh' and look for 'id_rsa[.pub]').
 
 ```
 ssh-keygen #accept all the defaults by hitting enter at each prompt
 cat ~/.ssh/id_rsa.pub
 ```
 
-In your browser login to GitHub, click your profile icon in the top right, then 'Settings'.  In the page that appears select the 'SSH and GPG keys' menu item on the left.  In the top right corner of the middle frame there will be a big green 'New SSH Key'.  Paste your key (everything output from `cat`) into the `key` field, set the title to 'SCOREC' and leave 'key type' as 'Authentication key'.
+In your browser login to GitHub, click your profile icon in the top right, then 'Settings'.  In the page that appears select the 'SSH and GPG keys' menu item on the left.  In the top right corner of the middle frame there will be a big green 'New SSH Key'.  Paste your key (everything output from 'cat') into the 'key' field, set the title to 'SCOREC' and leave 'key type' as 'Authentication key'.
 
-Once this is done you should be able to clone/push/pull via SSH (`git@github.com:....`) without entering your password.
+Once this is done you should be able to clone/push/pull via SSH ('git@github.com:....') without entering your password.
 
 === Cloning PUMI ===
 
