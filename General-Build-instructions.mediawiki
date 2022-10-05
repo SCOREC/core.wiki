@@ -36,9 +36,9 @@ Note that when using the jessie version of mpich <code>-lpthread</code> has to b
 
 Zoltan and ParMetis are strongly recommended third-party libraries.  Note, Zoltan must be built against the ParMETIS install and they must both use the same size indices.
 
-[http://glaros.dtc.umn.edu/gkhome/metis/parmetis/download ParMetis]
+[https://github.com/KarypisLab/ParMETIS ParMetis]
 
-[http://www.cs.sandia.gov/~web1400/1400_download.html Zoltan]
+[https://github.com/sandialabs/Zoltan/releases Zoltan]
 
 It is recommended that you add the installation paths of
 third-party libraries to the environment variable
