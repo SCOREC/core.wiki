@@ -2,7 +2,7 @@ Welcome to the SCOREC **P**arallel **U**nstructured **M**esh **I**nfrastructure,
 
 [[PUMI Software overview|http://www.scorec.rpi.edu/pumi/]]
 
-[[PUMI User's Guide|http://scorec.rpi.edu/~seol/PUMI.pdf]] - good for first-time users 
+[[PUMI User's Guide|https://scorec.rpi.edu/pumi/PUMI.pdf]] - good for first-time users 
 
 [[Doxygen API Documentation|https://www.scorec.rpi.edu/pumi/doxygen/index.html]]
 
