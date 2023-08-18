@@ -12,7 +12,7 @@ If you are off campus (not on the RPI network) use the jumpgate multi-factor aut
 
   ssh myusername@jumpgate-mfa.scorec.rpi.edu
 
-From here you can log in to any other SCOREC workstation. A list of workstations and their specs can be found here: https://www.scorec.rpi.edu/wiki/List_of_Computers.
+From here you can log in to any other SCOREC workstation. A list of workstations and their specs can be found here: https://wiki.scorec.rpi.edu/wiki/index.php/List_of_Computers .
 
 Since you're already inside SCOREC systems, you don't need to repeat your username or scorec.rpi.edu.
 
