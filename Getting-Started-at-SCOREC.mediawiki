@@ -46,7 +46,9 @@ Replace `jumpgate` with `jumpgate-mfa` in the above commands if you are off camp
 
 == Modules ==
 
-There are several pieces of third-party software required to compile SCOREC code, as well as other programs that you may find useful in development. For various reasons these are not available by default, and need to be activated through the module system. 
+There are several pieces of third-party software required to compile SCOREC code, as well as other programs that you may find useful in development. For various reasons these are not available by default, and need to be activated through the module system.
+
+First setup the module environment for RedHat. Instructions here: https://wiki.scorec.rpi.edu/wiki/index.php/Red_Hat_Environment
 
 For building PUMI, We have prepared a basic set of modules necessary to compile the code.  This script should be executed once right after logging in to a workstation.
 
