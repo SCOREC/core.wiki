@@ -16,7 +16,7 @@ From here you can log in to any other SCOREC workstation. A list of workstations
 
 Since you're already inside SCOREC systems, you don't need to repeat your username or scorec.rpi.edu.
 
-  ssh othello
+  ssh mastermind
 
 == File Systems ==
 
