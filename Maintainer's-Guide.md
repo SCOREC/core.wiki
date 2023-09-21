@@ -47,44 +47,48 @@ source share/spack/setup-env.sh
 git push -u scorec pumi####
 ```
 
-4. As of spack 0.16.2 (develop@03f54ea4bb) the following script will build and install pumi.
+4. As of spack 0.21.0 (develop@abad16c) the following script will build and install pumi.
 
 Create a file named `testSpackPumi.sh`:
 
 ```
-#!/bin/bash
-[[ $# -ne 1 ]] && echo "Test a PUMI Spack build." && echo "Usage: $0 <branch name>" && exit 1
-set -x
-branch=$1
-date=`date +%F-%H-%M`
-pumiSpackDir=$PWD/pumiSpack_${date}
-mkdir -p $pumiSpackDir
-cd $pumiSpackDir
-git clone -b ${branch} git@github.com:SCOREC/spack.git
-cd spack
-export SPACK_ROOT=$PWD
-source $SPACK_ROOT/share/spack/setup-env.sh
-which spack # sanity check
-
-#yaml files
-spack external find --not-buildable --scope site
-
-# setup scratch space for spack
-spackScratch=$pumiSpackDir/spack_scratch
-mkdir -p $spackScratch
-(
+#!/bin/bash                                                                                                                                                                                                                                                                                                                  
+[[ $# -ne 1 ]] && echo "Test a PUMI Spack build." && echo "Usage: $0 <branch name>" && exit 1                                                                                                                                                                                                                                
+set -x                                                                                                                                                                                                                                                                                                                       
+branch=$1                                                                                                                                                                                                                                                                                                                    
+date=`date +%F-%H-%M`                                                                                                                                                                                                                                                                                                        
+pumiSpackDir=$PWD/pumiSpack_${date}                                                                                                                                                                                                                                                                                          
+mkdir -p $pumiSpackDir                                                                                                                                                                                                                                                                                                       
+cd $pumiSpackDir                                                                                                                                                                                                                                                                                                             
+git clone -b ${branch} git@github.com:SCOREC/spack.git                                                                                                                                                                                                                                                                       
+cd spack                                                                                                                                                                                                                                                                                                                     
+                                                                                                                                                                                                                                                                                                                             
+# setup scratch space for spack                                                                                                                                                                                                                                                                                              
+spackScratch=$pumiSpackDir/spack_scratch                                                                                                                                                                                                                                                                                     
+mkdir -p $spackScratch                                                                                                                                                                                                                                                                                                       
+export SPACK_USER_CACHE_PATH=$spackScratch                                                                                                                                                                                                                                                                                   
+export SPACK_DISABLE_LOCAL_CONFIG=true #disable use of user and system config files                                                                                                                                                                                                                                          
+                                                                                                                                                                                                                                                                                                                             
+export SPACK_ROOT=$PWD                                                                                                                                                                                                                                                                                                       
+source $SPACK_ROOT/share/spack/setup-env.sh                                                                                                                                                                                                                                                                                  
+which spack # sanity check                                                                                                                                                                                                                                                                                                   
+                                                                                                                                                                                                                                                                                                                             
+#specify upstream                                                                                                                                                                                                                                                                                                            
+(                                                                                                                                                                                                                                                                                                                            
 cat <<APPEND_HEREDOC
-config:
-  build_stage:
-   - \$tempdir/\$user/spack-stage
-   - $spackScratch
-   - ~/.spack/stage
+upstreams:
+  spack-instance-1:
+      install_tree: /path/to/spack/package/install/dir
 APPEND_HEREDOC
-) >> $SPACK_ROOT/etc/spack/config.yaml
-
-spec="pumi" 
-spack spec -I $spec
-spack install $spec
+) >> $SPACK_ROOT/etc/spack/upstreams.yaml                                                                                                                                                                                                                                                                       
+                                                                                                                                                                                                                                                                                                                             
+#add compiler                                                                                                                                                                                                                                                                                                                
+spack compiler add /path/to/compiler/install/dir                                                                                                                                                                                               
+                                                                                                                                                                                                                                                                                                                             
+spack find #sanity check that the upstream was found                                                                                                                                                                                                                                                                                                                  
+spec="pumi"                                                                                                                                                                                                                                                                                                                  
+spack spec -I $spec                                                                                                                                                                                                                                                                                                          
+spack install --fail-fast $spec   
 ```
 
 Run the script:
