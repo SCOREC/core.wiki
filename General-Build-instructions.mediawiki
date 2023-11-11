@@ -50,6 +50,8 @@ which will make the following step go a lot smoother
 If core is built with <code>SIMMETRIX_ENABLED</code> than an install of [http://www.simmetrix.com/products/SimulationModelingSuite/main.html Simmetrix's SimModSuite] is required.  As of [https://github.com/SCOREC/core/commit/88b247ad98257631595e28f261e4631a41fb9af91ee2654 SCOREC/core@88b247a] SimModSuite version 11.0.170411dev (or newer) is required.
 If you want to build and install your own version of <code>libSimPartitionWrapper-<suffix>.a</code> then you need to (1) prepend <code>CMAKE_PREFIX_PATH</code> with the libraries parent directory (i.e., <code>/path/to/code/PartitionWrapper/lib</code>) and (2) set <code>SIM_MPI</code> to the chosen <code><suffix></code>.
 
+If core is built with <code>CAPSTONE_ENABLED</code> then an install of CREATE-MG is required. You need to (1) append <code>CMAKE_PREFIX_PATH</code> with the libraries directory (i.e. <code>/path/to/create/lib</code>) and (2) may need to add <code>-D_GLIBCXX_USE_CXX11_ABI=0</code> to <code>SCOREC_EXTRA_CXX_FLAGS</code> if you experience linker errors.
+
 == Configure ==
 
 You will need `cmake` installed for this.
