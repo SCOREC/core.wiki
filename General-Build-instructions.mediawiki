@@ -86,7 +86,7 @@ available options:
 ** Set <codE>-DSIM_PARASOLID=True</code> if the Simmetrix Parasolid interface is also desired
 ** Set <codE>-DSIM_ACIS=True</code> if the Simmetrix ACIS interface is also desired
 * Optional: Enable support for CREATE-MG libraries
-** Set <code>-DENABLE_CAPSTONE=True
+** Set <code>-DENABLE_CAPSTONE=True</code>
 * Optional: Disable building executables
 ** Set <code>-DBUILD_EXES=False</code>
 * Optional: Build all executables and prepare for testing
