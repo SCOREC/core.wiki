@@ -120,12 +120,14 @@ available options:
 ** Set <code>-DBUILD_SHARED_LIBS=True</code>
 * Optional: Enable the FORTRAN interface for use with PHASTA-Chef (assuming use of GNU compilers)
 ** Set <code>-DPUMI_FORTRAN_INTERFACE=ON -DCMAKE_Fortran_COMPILER=gfortran</code>
-* Optional: Specifying ParMETIS and ZOLTAN install locations
-** Set <code>-DMETIS_LIBRARY</code> to /path/to/lib/libmetis.a
-** Set <code>-DPARMETIS_LIBRARY</code> to /path/to/lib/libparmetis.a
-** Set <code>-DPARMETIS_INCLUDE_DIR</code> to /path/to/parmetis/include where parmetis.h is located
-** Set <code>-DZOLTAN_LIBRARY</code> to /path/to/lib/libzoltan.a
-** Set <code>-DZOLTAN_INCLUDE_DIR</code> to /path/to/zoltan/include where zoltan.h is located
+* Optional: Enable Zoltan
+** <code>-DENABLE_ZOLTAN=True</code>
+** If the Zoltan, METIS and ParMETIS paths are not listed in `CMAKE_PREFIX_PATH`, then specify ParMETIS and ZOLTAN install locations
+*** Set <code>-DMETIS_LIBRARY</code> to /path/to/lib/libmetis.a
+*** Set <code>-DPARMETIS_LIBRARY</code> to /path/to/lib/libparmetis.a
+*** Set <code>-DPARMETIS_INCLUDE_DIR</code> to /path/to/parmetis/include where parmetis.h is located
+*** Set <code>-DZOLTAN_LIBRARY</code> to /path/to/lib/libzoltan.a
+*** Set <code>-DZOLTAN_INCLUDE_DIR</code> to /path/to/zoltan/include where zoltan.h is located
 * Optional: Enable support for parts with more than ~30M elements 
 ** Set <code>-DMDS_ID_TYPE='long'</code>
 * Optional: Enable support for <code>.smb</code> compression through ZLib
