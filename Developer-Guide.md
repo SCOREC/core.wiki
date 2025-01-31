@@ -49,3 +49,17 @@ https://github.com/SCOREC/core/blob/ea65d5fb9e9c7915da289c9106d7b9f7b8c26727/cma
 4) push the max version # change
 
 [0]:http://my.cdash.org/index.php?project=SCOREC
+
+## Building Developer Documentation
+
+Using https://github.com/SCOREC/core/blob/master/Doxyfile_internal.in more documentation on both internal and external APIs will be generated. 
+
+- Install Doxygen 
+  - on SCOREC RHEL9 systems the following modules will provide it:
+```
+module use /opt/scorec/spack/rhel9/v0201_4/lmod/linux-rhel9-x86_64/Core/
+module load gcc/12.3.0-iil3lno mpich/4.1.1-xpoyz4t
+module load doxygen/1.9.6-5ppxahb
+```
+- Run CMake
+- Build documentation: `cmake --build /path/to/build/dir --target docInternal` or `cd /path/to/build/dir; make docInternal`
