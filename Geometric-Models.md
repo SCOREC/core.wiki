@@ -65,3 +65,16 @@ Usage: ./mdlConvert <input model> <output model prefix>.dmg
 ## Creating a GMI model instance from a Simmetrix GeomSim model
 
 See https://github.com/SCOREC/core/blob/0b6940649ccf6e928bdcbb411eb6df7de5cb96e1/test/generate.cc#L243
+
+## Creating a GMI model instance from a Capstone model
+
+First, register gmi_cap:
+
+```
+gmi_cap_start();
+gmi_register_cap();
+```
+
+Then the model can be imported with [`gmi_import_cap()`](https://github.com/SCOREC/core/blob/17ad033da30c8079a69e8142486ce01892c562b8/gmi_cap/gmi_cap.h#L32) or [`apf::createMesh(MeshDatabaseInterface*, GeometryDatabaseInterface*, pcu::PCU *)`](https://github.com/SCOREC/core/blob/17ad033da30c8079a69e8142486ce01892c562b8/apf_cap/apfCAP.h#L23-L28) to import the mesh simultaneously.
+
+The `gmi_cap_stop()` function should be called before the end of program execution.
