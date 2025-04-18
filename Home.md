@@ -1,10 +1,10 @@
 Welcome to the SCOREC **P**arallel **U**nstructured **M**esh **I**nfrastructure, wiki!
 
-[[PUMI Software overview|http://www.scorec.rpi.edu/pumi/]]
+[[PUMI Software overview|http://old-www.scorec.rpi.edu/pumi/]]
 
-[[PUMI User's Guide|https://scorec.rpi.edu/pumi/PUMI.pdf]] - good for first-time users 
+[[PUMI User's Guide|https://old-www.scorec.rpi.edu/pumi/PUMI.pdf]] - good for first-time users 
 
-[[Doxygen API Documentation|https://www.scorec.rpi.edu/pumi/doxygen/index.html]]
+[[Doxygen API Documentation|https://old-www.www.scorec.rpi.edu/pumi/doxygen/index.html]]
 
 For more information on compiling the code, see
 [[Build Instructions|General-Build-Instructions]]
@@ -12,7 +12,7 @@ For more information on compiling the code, see
 To check the nightly CDash status, visit our
 [[CDash page|http://my.cdash.org/index.php?project=SCOREC]]
 
-Developers should refer to [[this document|http://scorec.rpi.edu/~cwsmith/crean_intro.pdf]] discussing the APIs and their organization.
+Developers should refer to [[this document|http://old-www.scorec.rpi.edu/~cwsmith/crean_intro.pdf]] discussing the APIs and their organization.
 
 
 New SCOREC people should read
@@ -32,6 +32,6 @@ Subscribe to the mailing list:
 
 If you use these tools, please cite the following paper:
 
-Daniel A. Ibanez, E. Seegyoung Seol, Cameron W. Smith, and Mark S. Shephard. 2016. [[PUMI: Parallel Unstructured Mesh Infrastructure|https://www.scorec.rpi.edu/reports/view_report.php?id=666]]. ACM Trans. Math. Softw. 42, 3, Article 17 (May 2016), 28 pages. DOI: https://doi.org/10.1145/2814935
+Daniel A. Ibanez, E. Seegyoung Seol, Cameron W. Smith, and Mark S. Shephard. 2016. [[PUMI: Parallel Unstructured Mesh Infrastructure|https://old-www.scorec.rpi.edu/reports/view_report.php?id=666]]. ACM Trans. Math. Softw. 42, 3, Article 17 (May 2016), 28 pages. DOI: https://doi.org/10.1145/2814935
 
 We would be happy to provide feedback on journal submissions using PUMI prior to publication.
