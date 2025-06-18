@@ -26,6 +26,8 @@ see issue #<###>
 
 ## Updating the spack version
 
+_**WARNING: with the Spack 1.0 release the following process needs to change.**_
+
 1. Create a branch of spack `develop`
 
 ```
