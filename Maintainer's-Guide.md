@@ -99,3 +99,5 @@ chmod +x testSpackPumi.sh
 ```
 
 5. Create a PR to Spack `develop`.
+
+6. Create a highlight slide for releases that include significant new functionality. <template coming soon>
