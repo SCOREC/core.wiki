@@ -51,6 +51,10 @@ Usage: simTranslate <acis .sat or parasolid .xmt_txt> <output .smd>
        to do the above and combine it with attributes into one file
 ```
 
+## Conversion of Simmetrix GeomSim Model to Parasolid
+
+See this utility: https://github.com/LACES-LAB/simmetrixModel2Parasolid/tree/main
+
 ## GMI Topological Model
 
 The `mktopomodel` tool can create a topological model ('.dmg' file extension) from a mesh.  The underlying call to [`deriveMdsModel(...)`](https://github.com/SCOREC/core/blob/ecc64db4e488b64d39a7439d50f711e8cdc7f1c6/mds/apfMDS.h#L102-L107) "will classify all interior entities onto a model region and all boundary entities onto a boundary model entity, as defined by mesh upward adjacencies."
