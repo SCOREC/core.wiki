@@ -1,3 +1,10 @@
+Version numbers follow https://semver.org/:
+
+> Given a version number MAJOR.MINOR.PATCH, increment the:
+> - MAJOR version when you make incompatible API changes
+> - MINOR version when you add functionality in a backward compatible manner
+> - PATCH version when you make backward compatible bug fixes
+
 ## Creating a Release
 
 1. create a github issue documenting significant release changes; review the commit log and closed issues to find them
