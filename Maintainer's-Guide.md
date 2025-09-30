@@ -74,7 +74,7 @@ git commit -am "pumi: add version #.#.#"
 git push -u scorec pumi####
 ```
 
-4. As of spack 0.21.0 (develop@abad16c) the following script will build and install pumi.
+4. As of spack 1.1.0.dev0 (develop@f09c960) the following script will build and install pumi.
 
 Create a file named `testSpackPumi.sh`:
 
@@ -112,7 +112,7 @@ chmod +x testSpackPumi.sh
 ./testSpackPumi.sh pumi####
 ```
 
-5. Create a PR to Spack `develop`.
+5. Create a PR to spack-packages `develop`.
 
 6. Create a highlight slide (using the [ASCR Highlight Template 2025-FASTMath.pptx](https://github.com/user-attachments/files/20801676/ASCR.Highlight.Template.2025-FASTMath.pptx)) for releases that include significant new functionality. 
 
