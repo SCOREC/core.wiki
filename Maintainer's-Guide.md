@@ -48,16 +48,18 @@ see issue #<###>
 
 ## Updating the spack version
 
-_**WARNING: with the Spack 1.0 release the following process needs to change.**_
+Updated for spack 1.0 as of 9/30/2025.
 
-1. Create a branch of spack `develop`
+1. Clone spack and spack-packages then create a branch of spack-packages
 
 ```
-git clone -b develop git@github.com:spack/spack.git 
-cd spack
+git clone -b develop --depth=2 git@github.com:spack/spack.git
+git clone git@github.com:spack/spack-packages.git
+source spack/share/spack/setup-env.sh
+spack repo set --destination $PWD/spack-packages builtin
+pushd spack-packages
 git checkout -b pumi#### 
-git remote add scorec git@github.com:SCOREC/spack.git # add scorec remote for the new branch
-source share/spack/setup-env.sh
+git remote add scorec git@github.com:SCOREC/spack-packages.git # add scorec remote for the new branch
 ```
 
 2. Run `spack edit pumi` to edit `pumi/package.py` and change both the
@@ -65,9 +67,10 @@ source share/spack/setup-env.sh
 - version number and 
 - commit hash which changes the pumi version (step 4 above)
 
-3. Push the new branch
+3. Commit and push the new branch
 
 ```
+git commit -am "pumi: add version #.#.#"
 git push -u scorec pumi####
 ```
 
