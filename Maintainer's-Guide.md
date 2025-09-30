@@ -79,43 +79,30 @@ git push -u scorec pumi####
 Create a file named `testSpackPumi.sh`:
 
 ```
-#!/bin/bash                                                                                                                                                                                                                                                                                                                  
-[[ $# -ne 1 ]] && echo "Test a PUMI Spack build." && echo "Usage: $0 <branch name>" && exit 1                                                                                                                                                                                                                                
-set -x                                                                                                                                                                                                                                                                                                                       
-branch=$1                                                                                                                                                                                                                                                                                                                    
-date=`date +%F-%H-%M`                                                                                                                                                                                                                                                                                                        
-pumiSpackDir=$PWD/pumiSpack_${date}                                                                                                                                                                                                                                                                                          
-mkdir -p $pumiSpackDir                                                                                                                                                                                                                                                                                                       
-cd $pumiSpackDir                                                                                                                                                                                                                                                                                                             
-git clone -b ${branch} git@github.com:SCOREC/spack.git                                                                                                                                                                                                                                                                       
-cd spack                                                                                                                                                                                                                                                                                                                     
-                                                                                                                                                                                                                                                                                                                             
-# setup scratch space for spack                                                                                                                                                                                                                                                                                              
-spackScratch=$pumiSpackDir/spack_scratch                                                                                                                                                                                                                                                                                     
-mkdir -p $spackScratch                                                                                                                                                                                                                                                                                                       
-export SPACK_USER_CACHE_PATH=$spackScratch                                                                                                                                                                                                                                                                                   
-export SPACK_DISABLE_LOCAL_CONFIG=true #disable use of user and system config files                                                                                                                                                                                                                                          
-                                                                                                                                                                                                                                                                                                                             
-export SPACK_ROOT=$PWD                                                                                                                                                                                                                                                                                                       
-source $SPACK_ROOT/share/spack/setup-env.sh                                                                                                                                                                                                                                                                                  
-which spack # sanity check                                                                                                                                                                                                                                                                                                   
-                                                                                                                                                                                                                                                                                                                             
-#specify upstream                                                                                                                                                                                                                                                                                                            
-(                                                                                                                                                                                                                                                                                                                            
-cat <<APPEND_HEREDOC
-upstreams:
-  spack-instance-1:
-      install_tree: /path/to/spack/package/install/dir
-APPEND_HEREDOC
-) >> $SPACK_ROOT/etc/spack/upstreams.yaml                                                                                                                                                                                                                                                                       
-                                                                                                                                                                                                                                                                                                                             
-#add compiler                                                                                                                                                                                                                                                                                                                
-spack compiler add /path/to/compiler/install/dir                                                                                                                                                                                               
-                                                                                                                                                                                                                                                                                                                             
-spack find #sanity check that the upstream was found                                                                                                                                                                                                                                                                                                                  
-spec="pumi"                                                                                                                                                                                                                                                                                                                  
-spack spec -I $spec                                                                                                                                                                                                                                                                                                          
-spack install --fail-fast $spec   
+#!/bin/bash
+set -x
+date=`date +%F-%H-%M`
+pumiSpackDir=$PWD/pumiSpack_${date}
+mkdir -p $pumiSpackDir
+cp -r spack $pumiSpackDir
+cp -r spack-packages $pumiSpackDir
+
+# setup scratch space for spack
+spackScratch=$pumiSpackDir/spack_scratch
+mkdir -p $spackScratch
+export SPACK_USER_CACHE_PATH=$spackScratch
+export SPACK_DISABLE_LOCAL_CONFIG=true #disable use of user and system config files
+
+export SPACK_ROOT=$pumiSpackDir/spack
+source $SPACK_ROOT/share/spack/setup-env.sh
+which spack # sanity check
+spack repo set --destination $pumiSpackDir/spack-packages builtin
+#avoid permission errors
+spack config add "config:allow_sgid:false"
+
+spec="pumi"
+spack spec -I $spec
+spack install --fail-fast $spec
 ```
 
 Run the script:
