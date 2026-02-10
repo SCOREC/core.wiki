@@ -27,7 +27,7 @@ https://github.com/SCOREC/core/blob/59d03165714ac2c2069f4de6a3d08bd3ba041d20/tes
 
 ## GModels
 
-See https://github.com/SCOREC/core/wiki/Mesh-Generation#gmsh
+See https://github.com/SCOREC/core/wiki/Mesh-Generation#gmsh and https://github.com/SCOREC/gmshToPumi.
 
 ## Parasolid and ACIS Models
 
